@@ -41,6 +41,19 @@ const IDLE={
  wordle:['Las letras están esperando. Escribe cualquier palabra de cinco letras. «QUESO», por ejemplo. Es un buen comienzo.'],
  epic:['La Navidad no se salva sola, heroína. Aunque yo podría intentarlo. No, mentira, me da pereza.']};
 const MASH=[d=>`¡${d.n} toques en ${d.s} segundos! ¿Le estás haciendo masajes a la pantalla?`,d=>`${d.n} toques seguidos. El celular me escribió pidiendo ayuda.`,d=>`Tocas como si la pantalla te debiera plata. ${d.n} veces. Las conté.`,d=>`Calma, calma. ${d.n} toques en ${d.s} segundos no te hacen ganar más rápido. Solo te hacen ver más chistosa.`];
+/* tocar como loca solo tiene sentido como burla en juegos de pensar, no en los de reflejos */
+const MASHG={
+ dnd:[d=>`${d.n} toques en dos segundos. Los dados no ruedan más rápido porque los apures, y el monstruo sigue esperando su turno.`],
+ rushhour:[d=>`${d.n} toques seguidos. Don Quesito no se mueve a golpes: arrastra las piezas, con cariño.`],
+ sokoban:[d=>`${d.n} toques seguidos. La rata se mareó. Los quesos se empujan pensando, no a lo loco.`],
+ match3:[d=>`${d.n} toques en dos segundos. Los chocolates se derriten más rápido si los apachurras así.`],
+ words:[d=>`${d.n} toques seguidos en las letras. El espejo no adivina palabras por cantidad.`],
+ clue:[d=>`${d.n} toques seguidos. Un detective no golpea las puertas, Pokiesota. Las investiga.`],
+ dial:[d=>`${d.n} toques seguidos a los candados. La nevera de limonada no se abre a la fuerza.`],
+ wordle:[d=>`${d.n} toques seguidos al teclado. La palabra secreta no sale a la suerte.`],
+ ice:[d=>`${d.n} toques seguidos. El pingüino se marea. En el hielo cada movimiento cuenta.`],
+ simon:[d=>`${d.n} notas en dos segundos. Eso no es una melodía, es un pingüino pisando la ocarina.`],
+ story:[d=>`${d.n} toques seguidos. Las historias se leen, no se aplauden. Bueno, al final sí.`]};
 const DEAD=[d=>`Tocaste ${d.where}. Ahí no hay nada. Solo mis migajas de queso.`,d=>`¿Por qué tocas ${d.where}? Ese no es el juego. El juego está en el centro, mi amor.`,d=>`Tocaste ${d.where} tres veces. Yo también busco cosas donde no están. Las llaves, por ejemplo.`];
 const CONF=[d=>`Tres errores en ${d.s} segundos. ¿Estás confundida o es una estrategia secreta que no entiendo?`,d=>`Voy contando: ${d.n} errores seguidos en «${d.t}». Respira. Bebe agua. Después vuelve a equivocarte, pero con calma.`,d=>`Error, error, error. Si fuera una canción ya tendría coro.`];
 const SLOW=[d=>`Llevas ${d.s} segundos sin hacer nada en «${d.t}». ${d.st?'Vas en «'+d.st+'». ':''}¿Me estás ignorando?`,d=>`${d.s} segundos de silencio. ${d.st?'«'+d.st+'» no avanza solo. ':''}Voy a empezar a contar ovejas.`,d=>`Hola, ¿hay alguien? Hace ${d.s} segundos que no tocas nada. Ya me comí medio queso de la ansiedad.`];
@@ -57,24 +70,32 @@ function small(text,mood='laugh'){if(busy()||Date.now()-lastSmall<7000)return;la
 function say(list,data,bigOne,m){let t=null;for(const f of list){const v=typeof f==='function'?f(data):f;if(fresh([v])){t=v;break;}}if(!t)return;m=m||['laugh','smug','laugh'][Math.floor(Math.random()*3)];if(bigOne)big(t,m);else small(t,m);}
 
 /* ---------- Observación de toques ---------- */
-let lastIn=Date.now(),taps=[],dead=[],bads=[],idleLevel=0,offerAt=0,offered={};
+let lastIn=Date.now(),taps=[],dead=[],bads=[],idleLevel=0,offerAt=0,offered={},lastBadBurst=0;
 addEventListener('pointerdown',e=>{if(!playing())return;const now=Date.now();lastIn=now;idleLevel=0;
   if(busy())return;
   taps.push(now);taps=taps.filter(t=>now-t<1800);
-  if(taps.length>=11&&started()){const n=taps.length;taps=[];say(MASH,{n,s:'dos'},Math.random()<.4,'shock');}
-  const tg=e.target;const inGame=tg.closest&&tg.closest('#stage canvas,#stage button,#stage .board,#stage .car,#stage .hole,#stage .ik,#stage input,.dpad,.a3-btn,.btn');
+  if(taps.length>=11&&started()&&MASHG[game()]){const n=taps.length;taps=[];say(MASHG[game()].concat(MASH),{n,s:'dos'},Math.random()<.4,'shock');}
+  const tg=e.target;const inGame=tg.closest&&tg.closest('#stage,.dpad,.a3-btn,.a3-joy,.joy,.btn,button,input,.talkbox,.toast,#tree');
   if(!inGame&&tg.closest&&!tg.closest('.talkbox,#mute,.back,header')){const r=innerHeight,y=e.clientY,x=e.clientX;const where=y<r*.25?'arriba, en el título':y>r*.82?'abajo, donde no hay nada':x<innerWidth/2?'el borde izquierdo':'el borde derecho';
     dead.push(now);dead=dead.filter(t=>now-t<6000);if(dead.length>=3){dead=[];say(DEAD,{where},false,'smug');}}
 },true);
 addEventListener('keydown',()=>{lastIn=Date.now();idleLevel=0;},true);
+let mvT=0;addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch'){const n=Date.now();if(n-mvT>300){mvT=n;lastIn=n;idleLevel=0;}}},true);
+const NOIDLE=new Set(['story','epic','adv6','adv9','adv11','adv14','adv19']);const THINK=new Set(['clue','words','dial','wordle','dnd','sokoban','rushhour','ice']);
 /* errores seguidos: escucha los eventos de los juegos */
-const BAD=new Set(['bad','wrong','hit','bump','miss2','dog','fakedog','fumble','f_any','wordbad','fall','nightmare','crow_ate','drawer_empty','cushion_empty','snowman_empty','pullwall','limit','hurt','lost','combolost']);
-const w0=G.watch;G.watch=function(evt,data){try{if(playing()&&BAD.has(evt)){const now=Date.now();bads.push(now);bads=bads.filter(t=>now-t<12000);if(bads.length>=3){const s=Math.round((now-bads[0])/1000)||1;bads=[];if(!busy()){say(CONF,{s,n:3,t:title()},Math.random()<.5,'laugh');return;}}}}catch(e){}return w0.apply(this,arguments);};
+const BAD=new Set(['bad','wrong','hit','miss2','fumble','wordbad','fall','nightmare','crow_ate','limit','hurt','lost']);
+const ERRW={catcats:'perros',runner:'golpes',darkmaze:'sustos con las sombras',dnd:'golpes recibidos',sokoban:'empujones contra la pared',monkeys:'golpes con copos y carámbanos',breakout:'bolas perdidas',
+  shield:'ataques que te dieron',simon:'notas equivocadas',ice:'chapuzones',words:'palabras que no existen',dial:'combinaciones fallidas',adv14:'sandías mordidas por cuervos',adv19:'pesadillas que te tocaron'};
+const SEC=s=>s<=1?'un segundo':s+' segundos';
+const CONFG=[d=>`${d.n} ${d.w} en ${SEC(d.s)} en «${d.t}». ¿Estás confundida o es una estrategia secreta que no entiendo?`,d=>`Voy contando: ${d.n} ${d.w} en ${SEC(d.s)}. Respira, bebe agua y vuelve a intentarlo con calma.`,d=>`${d.w[0].toUpperCase()+d.w.slice(1)}: ${d.n} en ${SEC(d.s)}. Si fuera una canción ya tendría coro.`];
+const w0=G.watch;G.watch=function(evt,data){try{if(playing()&&BAD.has(evt)){const now=Date.now();bads.push(now);bads=bads.filter(t=>now-t<12000);if(bads.length>=3){const s=Math.round((now-bads[0])/1000)||1;bads=[];lastBadBurst=now;if(!busy()){const w=ERRW[game()];if(w)say(CONFG,{s,n:3,w,t:title()},Math.random()<.5,'laugh');return;}}}}catch(e){}return w0.apply(this,arguments);};
 /* tiempo quieta */
 let lastSt='';setInterval(()=>{const cs=status();if(cs!==lastSt){lastSt=cs;lastIn=Date.now();idleLevel=0;}},700);
 setInterval(()=>{if(!playing()||busy()){lastIn=Math.max(lastIn,Date.now()-9000);return;}const s=Math.round((Date.now()-lastIn)/1000);
-  if(s>=14&&idleLevel===0){idleLevel=1;const L=IDLE[game()]||[];const pick=L.find(x=>fresh([x])===x);if(pick)small(pick,'laugh');else say(SLOW,{s,t:title(),st:status()},false,'smug');}
-  else if(s>=30&&idleLevel===1){idleLevel=2;say(SLOW,{s,t:title(),st:status()},true,'angry');}
+  if(NOIDLE.has(game())){maybeOffer();return;}
+  const lim=THINK.has(game())?25:14;
+  if(s>=lim&&idleLevel===0){idleLevel=1;const L=IDLE[game()]||[];const pick=L.find(x=>fresh([x])===x);if(pick)small(pick,'laugh');else say(SLOW,{s,t:title(),st:status()},false,'smug');}
+  else if(s>=(THINK.has(game())?60:32)&&idleLevel===1){idleLevel=2;say(SLOW,{s,t:title(),st:status()},!THINK.has(game()),THINK.has(game())?'smug':'angry');}
   maybeOffer();},1000);
 
 /* ---------- La oferta tramposa: «Sí» y «No» que se intercambian ---------- */
@@ -82,10 +103,12 @@ const OFFERS=[
  {q:'¿Quieres una pista secreta?',yes:()=>{const hint=(window.HINTS_ALL||{})[game()];return hint?['¡Pista de verdad! '+hint,'No te acostumbres. Mañana te cobro en queso.']:['La pista secreta es… ¡ganar! Jajaja. Bueno, en serio: lee bien las reglas de arriba.','De nada. Acepto pagos en queso.'];},no:['¿No? Qué orgullosa. Me gusta. Igual me río un poquito.']},
  {q:'¿Le bajo la dificultad un poquito?',yes:()=>['Listo, la bajé…','…a la altura de mi respeto por ti si aceptas ayuda. Jajaja. No bajé nada. Sigue.'],no:['¡Eso! Una heroína no pide rebajas. Excepto en diciembre.']},
  {q:'¿Hacemos una pausa para un abrazo de ratón?',yes:()=>['¡Abrazo apretado! Huele a queso y a cariño.','Listo. Ahora sí, a ganar.'],no:['¿Nooo? Me dolió. Me voy a mi ratonera a llorar. Bueno, sigue jugando.']},
- {q:'¿Quieres que te diga qué estás haciendo mal?',yes:()=>[`Todo. Jajaja. No, en serio: ${status()?'vas en «'+status()+'» y ':''}lo estás haciendo bien. Solo te faltan ganas de ganarme.`],no:['¿No quieres saber? Entonces vives feliz en la ignorancia. Como yo.']},
+ {q:'¿Quieres que te diga qué estás haciendo mal?',yes:()=>{const hint=(window.HINTS_ALL||{})[game()];return [`Todo. Jajaja. No, en serio${status()?', vas en «'+status()+'»':''}.`,hint?'Mi consejo: '+hint:'Lee otra vez la regla de arriba. Ahí está el truco, te lo juro por mi queso.'];},no:['¿No quieres saber? Entonces vives feliz en la ignorancia. Como yo.']},
  {q:'¿Te rindes? Te doy el regalo ya mismo.',trap:true,no:['Bien hecho. Eso era una trampa. Y tú la esquivaste. Qué rabia.']}];
 function maybeOffer(){const cur=C().cur;if(!cur||!started()||busy())return;const d=cur.d;const st=C().state||{};if(offered[d]||(st.easy&&st.easy[d]))return;
-  if(!offerAt)offerAt=Date.now()+(35000+Math.random()*40000);if(Date.now()<offerAt)return;offered[d]=1;offerAt=0;
+  const fails=(st.fails&&st.fails[d])||0,stuck=Date.now()-lastIn>20000,struggling=Date.now()-lastBadBurst<15000;
+  if(!(fails>=1||struggling||stuck))return;
+  if(!offerAt)offerAt=Date.now()+(6000+Math.random()*9000);if(Date.now()<offerAt)return;offered[d]=1;offerAt=0;
   const O=PK(OFFERS.filter(o=>!o.trap||!(st.done&&st.done[d])));offer(O);}
 function offer(O){const bd=h('div',{class:'buddy drx-face sm'});bd.innerHTML=window.G_BUDDY||'';bd.dataset.mood='smug';
   const p=h('p',{},O.q);const yes=h('button',{class:'btn primary'},'Sí'),no=h('button',{class:'btn ghost'},'No');const row=h('div',{class:'sheet-btns drx-row'},yes,no);
@@ -99,6 +122,7 @@ function offer(O){const bd=h('div',{class:'buddy drx-face sm'});bd.innerHTML=win
       const pages=saidYes?O.yes():O.no;G.dialog(pages,{mood:saidYes?'cheer':'laugh'});},260);};
   [yes,no].forEach(b=>{b.addEventListener('pointerdown',e=>{if(dodge(e))return;},true);b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')dodge(e);});b.addEventListener('click',e=>{e.stopPropagation();if(Date.now()-(b._block||0)<450)return;choose(b===yes);});});
   document.body.append(ov);C().syncPause&&C().syncPause();tone(700,.08,'triangle',.06);tone(900,.08,'triangle',.06,.1);}
+try{for(const g in IDLE)if(/^adv/.test(g)&&window.DLG&&DLG[g]&&DLG[g].ev)DLG[g].ev.idle=IDLE[g].slice();}catch(e){}
 G.drx={big,small,offer:i=>offer(OFFERS[i||0]),OFFERS};
 /* pistas de todos los juegos para la oferta */
 window.HINTS_ALL=Object.assign({adv6:'si una caja queda pegada a la pared, usa «Acción» para jalarla.',adv9:'el niño topo tiene un hilo: busca su botón dorado en los muñecos de nieve.',adv11:'lo alto del estante se alcanza subiendo a la caja.',adv14:'riega apenas veas la gotita azul y espanta a los cuervos corriendo hacia ellos.',adv19:'ponte del lado contrario al corral y camina hacia la oveja.',words:'empieza por las palabras cortas y usa «Mezclar».',clue:'revisa todos los cuartos dos veces: las pistas tachan solas en la libreta.',ice:'el hielo con dos grietas no aguanta otra pasada; a veces hay que alejarse para llegar.',catcats:'el perro te quita tres pegatinas: mira bien antes de tocar.',match3:'busca hacer filas de cuatro: explotan la línea entera.',rhythm:'toca cuando la miga cruce la línea, no antes.',simon:'agrupa las notas de tres en tres.',shield:'mira el círculo rosado: avisa por dónde viene el ataque.',breakout:'atrapa los poderes amarillos: agrandan tu barra.',monkeys:'el plátano dorado te da escudo.'},window.HINT||{});

@@ -205,7 +205,7 @@ G.games.runner=cx=>{
     else if(k==='pencil')obs.push({x:W+20,w:20,h:52,k:'pencil'});
     else obs.push({x:W+20,w:30,h:28,k:'rock'});
     nextObs=clamp((HARD?380:440)-prog*140,HARD?230:270,460)+Math.random()*170;}
-  function hurt(msg){if(inv>0||star>0)return;lives--;inv=1.4;G.sfx.bad();fl.add(x,y-56,msg,'#ff6b9d');G.watch('hit');say();
+  function hurt(msg,kind){if(inv>0||star>0)return;lives--;inv=1.4;G.sfx.bad();fl.add(x,y-56,msg,'#ff6b9d');G.watch('hit',{kind:kind||(msg==='¡Al pozo!'?'pit':'')});say();
     if(lives<=0){A.end();const cp=lastCP;
       cx.lose('El hámster se cansó',`Llegaste a ${Math.floor(dist)} m. ${cp?`Tu último punto de control fue a los ${cp} m.`:'Todavía no llegaste a ningún punto de control.'}`,()=>mountFrom(0),
         {retryLabel:'Empezar desde el inicio',buttons:[...(cp?[[`Volver al punto de control (${cp} m)`,'primary',()=>mountFrom(cp)]]:[]),['Ya no puedo: dame el regalo','ghost sm',()=>cx.trap()]]});}}
@@ -283,7 +283,7 @@ G.games.runner=cx=>{
       const hh=slide>0?20:38;
       obs.forEach(o=>{o.x-=mv+(o.vx||0)*dt;if(o.k==='pit'||o.hitDone)return;
         const top=o.k==='bird'?o.fy-o.h/2:GY-o.h,bot=o.k==='bird'?o.fy+o.h/2:GY;
-        if(x+13>o.x&&x-15<o.x+o.w&&y-hh<bot&&y>top+4){o.hitDone=true;hurt(o.k==='bird'?'¡Pájaro!':'¡Auch!');}});
+        if(x+13>o.x&&x-15<o.x+o.w&&y-hh<bot&&y>top+4){o.hitDone=true;hurt(o.k==='bird'?'¡Pájaro!':'¡Auch!',o.k);}});
       seeds.forEach(s=>{s.x-=mv;if(!s.got&&Math.hypot(s.x-x,s.y-(y-20))<26){s.got=true;seedsN++;G.tone(880,.05,'sine',.08);if(seedsN%10===0){G.watch('seed10');if(lives<LIVES){lives++;fl.add(x,y-60,'+1 vida','#ff6b9d');}}say();}});
       stars.forEach(s=>{s.x-=mv;if(!s.got&&Math.hypot(s.x-x,s.y-(y-20))<30){s.got=true;star=4.5;G.sfx.ok();G.watch('star');fl.add(x,y-60,'¡Estrella!','#ffcf33');}});
       obs=obs.filter(o=>o.x>-120);seeds=seeds.filter(s=>s.x>-20&&!s.got);stars=stars.filter(s=>s.x>-20&&!s.got);

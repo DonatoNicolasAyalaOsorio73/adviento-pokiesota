@@ -97,8 +97,11 @@ const BADEV=new Set(['miss2','ignored','talkfail','stolen','waste','giftweird','
 const FREQ=new Set(['ok','bad','hit','push','move','slide','pair','flag','row','wrong','undo']);
 function watch(evt,data={}){if($('#play').hidden||won||!current)return;const now=Date.now();evCount[evt]=(evCount[evt]||0)+1;data.count=evCount[evt];
   if(FREQ.has(evt)){if(now-lastReact<6500||Math.random()>.4)return;}else if(now-lastReact<2200)return;
-  const L=((window.DLG||{})[current.game]||{}).ev||{};
-  const t=fresh(L[evt],data)||((evt==='ok'||evt==='bad'||evt.startsWith('streak'))?fresh((window.GEN||{})[evt],data):null);
+  const DG=((window.DLG||{})[current.game]||{}),L=DG.ev||{};
+  // solo frases del juego que se está jugando; nada genérico
+  let pool=L[evt]||((evt==='ok'||evt==='bad'||evt.startsWith('streak'))?DG[evt]:null);
+  if(pool&&data.count<2)pool=pool.filter(x=>{try{const v=typeof x==='function'?x(data):x;return !v||!/\b(otro|otra|otra vez|de nuevo)\b/i.test(v);}catch(e){return true;}});
+  const t=fresh(pool,data);
   if(!t)return;lastReact=now;talk(t,BADEV.has(evt)||evt.startsWith('f_')||evt==='hit'&&current.game==='runner'?'laugh':'cheer',2900);}
 G.watch=watch;G.fresh=fresh;
 let prankedNow=false;
@@ -145,7 +148,7 @@ function startGame(def){current=def;nowPlaying(def);startedAt=Date.now();restart
     dialog(pages,{done:()=>{if(current===def&&!$('#play').hidden)mount();}});return;}
   mount();if(def.game==='epic')return;
   if(hr>=23||hr<5)setTimeout(()=>talk('¿A esta hora jugando? Gana rápido y a dormir, Pokiesota.'),700);
-  else{const t=fresh(['Otra vez por aquí. Esta vez sí, ¿no?','Ya sabes cómo va. Yo miro y me río.','Volviste. Sabía que no te ibas a rendir.','Día '+def.d+', intento '+((state.fails[def.d]||0)+1)+'. Yo llevo la cuenta.','Bienvenida otra vez. Te guardé el puesto.','Hoy tengo un presentimiento. Bueno o malo, no sé.']);if(t)setTimeout(()=>talk(t),700);}}
+  else{const f=state.fails[def.d]||0,n=f+1;const pool=state.done[def.d]?['Ya ganaste este reto. ¿Vienes a presumir?','Repetición de «'+def.title+'». Esta vez sin presión… mentira, te estoy mirando.']:f>0?['Intento '+n+' de «'+def.title+'». Yo llevo la cuenta.','Volviste después de perder '+(f===1?'una vez':f+' veces')+'. Eso es tener carácter.','Otra vez por aquí. Esta vez sí, ¿no?']:['Volviste a «'+def.title+'». Sabía que no te ibas a rendir.','Bienvenida otra vez. Te guardé el puesto.'];const t=fresh(pool);if(t)setTimeout(()=>talk(t),700);}}
 function say(t){$('#status').textContent=t||'';}
 function mount(){
   prankedNow=false;cleanup();won=false;mood('');const stage=$('#stage');stage.innerHTML='';stage.scrollTop=0;say('');

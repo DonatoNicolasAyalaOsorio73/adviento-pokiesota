@@ -204,7 +204,7 @@ function intensityLoop(){clearInterval(timer);timer=setInterval(()=>{if(!playing
   const exp=((ac.currentTime-tense.t0)%tense.buf.duration+tense.buf.duration)%tense.buf.duration,real=(el.currentTime||0)%tense.buf.duration;let drift=Math.abs(exp-real);drift=Math.min(drift,tense.buf.duration-drift);
   if(drift>.08)syncTense(tense.buf);try{tense.g.gain.setTargetAtTime(G.muted?0.0001:tenseLvl*.9*duck,ac.currentTime,.4);}catch(e){}},500);}
 function swapTo(url,fadeIn=1400){const old=el;el=(elB&&elB!==old)?elB:mkEl();elB=old;el.loop=true;el.src=url;el.muted=!!G.muted;try{el.volume=volOK?0:VOL;}catch(e){}
-  const p=el.play();if(old)fadeOutStop(old,fadeIn);fadeEl(el,target(),fadeIn);return p;}
+  const p=el.play();if(p&&p.catch)p.catch(()=>{});if(old)fadeOutStop(old,fadeIn);fadeEl(el,target(),fadeIn);return p;}
 G.music={
   start(name,day){const wasPlaying=el&&!el.paused;want=null;clearInterval(timer);playingNew=false;if(tense&&ac){try{tense.g.gain.setTargetAtTime(0.0001,ac.currentTime,.2);tense.s.stop(ac.currentTime+1);}catch(e){}tense=null;}
     if(!name){stopAll();return;}try{A();}catch(e){}duck=1;const {st,seed,cfg}=songFor(name,day);const token={};want=token;cur={st,seed,cfg};

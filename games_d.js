@@ -87,7 +87,7 @@ G.games.darkmaze=cx=>{
   const R=cell*2.9;
   const spikeOn=(s,t)=>((t+s.ph)%2800)<1000;const spikeWarn=(s,t)=>{const k=(t+s.ph)%2800;return k>2300;};
   const info=()=>cx.say(`Vidas ${'♥'.repeat(lives)}${'♡'.repeat(Math.max(0,LIVES-lives))} · ${hasKey?'Tienes la llave':'Busca la llave'} · Pasos ${steps}`);
-  function hurt(why){if(inv>performance.now()||!alive)return;lives--;G.sfx.bad();G.watch('hurt');hurtFx=1;inv=performance.now()+1400;
+  function hurt(why){if(inv>performance.now()||!alive)return;lives--;G.sfx.bad();G.watch('hurt',{why});hurtFx=1;inv=performance.now()+1400;
     if(lives<=0){alive=false;cx.lose(why==='ghost'?'Te atrapó una sombra':'Pisaste las púas','Las sombras te persiguen cuando te ven de cerca: usa los caminos alternos para perderlas. Las púas suben y bajan, espera su ritmo.');info();return;}
     cx.toast(why==='ghost'?'¡Una sombra te tocó! Vuelves al inicio':'¡Auch, púas! Vuelves al inicio');
     p=[0,0];ghosts=ghostSpawn.map(([r,c])=>({r,c,x:c*cell+cell/2,y:r*cell+cell/2,last:null,chase:false}));info();}
