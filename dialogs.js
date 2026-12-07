@@ -1,8 +1,8 @@
 /* Diálogos de DonaRta para cada juego: inicio, aciertos, errores y victoria */
 window.DLG={
- catcats:{intro:['¡Pokiesota! Los gatitos del pueblo se escondieron en cajas de regalo.','Tócalos apenas asomen la cabeza para ganarte sus pegatinas. El dorado vale triple.','Y ojo con el perro gruñón: si lo tocas, te muerde tres pegatinas. Lo sé por experiencia.'],
+ catcats:{intro:['¡Pokiesota! Los gatitos del pueblo se escondieron en cajas de regalo.','Tócalos apenas asomen la cabeza para ganarte sus pegatinas. Todos los gatitos cuentan: blancos, naranjas, negros y grises. El dorado vale triple.','Pero en las cajas también se esconden cosas que NO son gatos: el perro gruñón, un pato de goma, un ovillo, un pescado… Esos te quitan cinco. Y tocar una caja vacía te quita una.'],
    ok:['¡Atrapado! Ese gatito ni lo vio venir.','Muy rápida. ¿Segura que no eres un gato?','Eso es. Los gatitos te respetan.','¡Miau! Digo… ¡bien hecho!'],
-   bad:['¡Era el perro! Jajaja, te lo advertí.','El perro gruñón te mira con rencor.','Uy, ese perro ahora te sigue en redes.'],
+   bad:[],
    win:['¡Juntaste todas las pegatinas! Los gatitos ya te consideran de la familia.']},
  runner:{intro:['El hámster del pueblo quiere correr la gran maratón navideña.','Toca para saltar. Si tocas otra vez en el aire, salta doble. Desliza hacia abajo para agacharte bajo los pájaros.','Hay cuatro paisajes y una bandera de control cada 250 metros. Los pozos no perdonan. Corre, pequeña bola de pelos.'],
    ok:['¡Qué salto! Parece un hámster olímpico.','Semilla para la bolsa.','Va como un rayo con cachetes.'],
@@ -69,7 +69,7 @@ window.DLG={
  fishing:{intro:[],ok:[],bad:[],win:[]},
  epic:{intro:[],ok:['¡Eso!','Así se salva la Navidad.','¡Bien, heroína!'],bad:['Jajaja, Don Escarcha se está riendo también.','Uy. Respira, que esto es largo.','Casi, casi.'],win:['Salvaste la Navidad. Y mi corazón de ratón, también.']}
 };
-window.PUNISH={catcats:{goal:40},runner:{goal:1200,hard:true},darkmaze:{ghosts:4,lives:3},dnd:{hard:true},beads:{goal:28},match3:{goal:1500},monkeys:{goal:36},rhythm:{need:.74},breakout:{lives:3},minesweeper:{shields:0},simon:{len:10},wordle:{tries:5},shield:{goal:42,lives:3}};
+window.PUNISH={catcats:{goal:78},runner:{goal:1200,hard:true},darkmaze:{ghosts:4,lives:3},dnd:{hard:true},beads:{goal:28},match3:{goal:1500},monkeys:{goal:36},rhythm:{need:.74},breakout:{lives:3},minesweeper:{shields:0},simon:{len:10},wordle:{tries:5},shield:{goal:42,lives:3}};
 /* Eventos que DonaRta observa. Cada frase sale una sola vez en toda la aventura. */
 (function(){const D=window.DLG;
 D.catcats.ev={
@@ -161,7 +161,7 @@ D.dial.ev={};
 })();
 /* Trampas de DonaRta cuando ya casi ganas (una vez por día) */
 window.PRANKS={
- catcats:['¡Me robé cuatro pegatinas! Jajaja. Ya ibas a ganar y me dio envidia. Te devolví unos segunditos, tranquila.','Ups, se me cayeron cuatro de tus pegatinas en mi bolsillo. Qué torpe soy. Jijiji.'],
+ catcats:['¡Me metí en las cajas! Ya ibas a ganar y me dio envidia. Si me tocas, pierdes cinco. Jijiji.','Sorpresa: ahora hay un ratón con gorro en las cajas. Ese soy yo. No me toques, que no soy gato.'],
  runner:['¡Sorpresa! Puse una roca, un pozo y un pájaro juntos. Ya casi llegabas… jajaja.','El último tramo lo decoré yo. Con obstáculos. Feliz Navidad.'],
  beads:['¡Moví todas las ranuras y aceleré las cuentas! Ya casi terminabas. Jajaja, perdón. No, mentira, no perdón.','Shhh. Le di una patadita al estuche. Ahora todo está en otro lugar.'],
  match3:['Revolví todos los chocolates y me comí un movimiento. Ñam. Ya casi ganabas, ¿no?','Ay, me tropecé con la mesa de los chocolates. Todo cambió de lugar. Jejeje.'],

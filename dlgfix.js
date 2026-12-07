@@ -23,7 +23,7 @@ ev('adv14','crow',[at(1,'¡Un cuervo! Viene por tus sandías. Corre hacia él.')
 ev('adv9','cloud_escape',[at(1,'Se escapó. La nube tiene más reflejos que yo.'),from(2,'Se fue otra vez. Ni modo, vuelve a bajar. Las nubes son curiosas.')]);
 // rachas por juego: 5 aciertos seguidos o 3 errores seguidos
 const S={
- catcats:[['Cinco gatitos seguidos. Te deberían dar trabajo en la tienda de pegatinas.'],['Tres perros seguidos. Te quitaron nueve pegatinas y ni se disculparon.']],
+ catcats:[['Cinco gatitos seguidos. Te deberían dar trabajo en la tienda de pegatinas.'],['Tres cosas que no eran gatos, seguidas. Quince pegatinas menos. Solo gatos, Pokiesota. Gatos.']],
  runner:[['Cinco saltos limpios. Ese hámster ya tiene patrocinador.'],['Tres golpes seguidos. El hámster pide casco.']],
  darkmaze:[['Vas avanzando sin un susto. Las sombras están molestas.'],['Tres sustos seguidos. El gato negro ya se puso nervioso por ti.']],
  dnd:[['Cinco aciertos seguidos. El monstruo está pensando en cambiar de oficio.'],['Te dieron tres golpes seguidos. Defiéndete o tómate una poción, heroína.']],
@@ -59,4 +59,9 @@ const K={pit:['¡Al pozo! El hámster salió con tierra hasta en las orejas.','E
   rock:['¡Pum! Contra la roca. El hámster vio estrellitas.','Esa roca no se movió. El hámster sí. Hacia atrás.'],snow:['¡Bola de nieve en la cara! Venía rodando, eh.','Esa bola de nieve tenía nombre y apellido: el tuyo.'],
   pencil:['Se chocó con el lápiz gigante. Escribió «auch».'],'':['Ay, sus cachetitos.','Eso dolió hasta aquí.']};
 D.runner.ev.hit=Object.keys(K).flatMap(k=>K[k].map(t=>d=>((d.kind||'')===k||(!K[d.kind||'']&&k===''))?t:null));
+})();
+(function(){const D=window.DLG;if(!D||!D.catcats)return;
+D.catcats.ev.decoy=[d=>d.kind==='duck'?'¡Era un pato de goma! Hace cuac, no miau. Menos cinco.':null,d=>d.kind==='yarn'?'Tocaste el ovillo. Eso es lo que persiguen los gatos, no un gato. Jajaja.':null,
+  d=>d.kind==='fish'?'¡El pescado! Es la comida de los gatos, no un gato. Cinco pegatinas al agua.':null,d=>d.kind==='dona'?'¡Me tocaste a mí! Soy ratón, no gato. Me quedo con tus cinco pegatinas. Jijiji.':null];
+D.catcats.ev.dog=[d=>`¡Jajaja, era el perro! Menos cinco. Te quedan ${d.score}.`,'Ese perro ahora te mira feo. Y tú con cinco pegatinas menos.','El perro dice «grr». Yo digo «jajaja».'];
 })();

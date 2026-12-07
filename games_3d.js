@@ -221,11 +221,13 @@ function mount3D(cx,LEVEL){
       HS.vy-=20*dt;HS.y+=HS.vy*dt;let gnd=0;for(const s of solids){const b=box(s);if(nx>b.minx-.15&&nx<b.maxx+.15&&nz>b.minz-.15&&nz<b.maxz+.15&&s.top<=HS.y+.38&&s.top>gnd)gnd=s.top;}
       if(HS.y<=gnd){if(!HS.ground&&HS.vy<-6)G.tone(220,.05,'sine',.05);HS.y=gnd;HS.vy=0;HS.ground=true;}else if(HS.y>gnd+.05)HS.ground=false;
       HS.mode=HS.stun>0?'scared':!HS.ground?'air':pushing&&HS.push>.22?'push':world.carry?'carry':L>.1?'walk':'idle';}
-    function frame(ts){raf=requestAnimationFrame(frame);const dt=Math.min(.04,(ts-(last||ts))/1000);last=ts;t+=dt;
-      const live=running&&!G.paused&&!ended;
+    function frame(ts){raf=requestAnimationFrame(frame);const real=Math.min(.25,(ts-(last||ts))/1000);last=ts;
+      // pasos fijos: en celulares lentos el juego no se pone en cámara lenta
+      const nSub=Math.max(1,Math.ceil(real/.04)),dt=real/nSub;let live=false;for(let si=0;si<nSub;si++){t+=dt;
+      live=running&&!G.paused&&!ended;
       if(live){HS.stun=Math.max(0,HS.stun-dt);physics(dt);if(!world.cele){timeLeft-=dt;const sec=Math.ceil(timeLeft);if(sec!==secShown){secShown=sec;cx.say(LV.status()+` · ⏱ ${fmt(timeLeft)}`);if(sec===60)G.watch('time60');}
         if(timeLeft<=0){world.end(false,'Se acabó el tiempo',LV.timeout());}}else{world.celeT+=dt;HS.face=Math.sin(world.celeT*3)*.6;}}
-      if(LV.update)LV.update(dt,t,live);
+      if(LV.update)LV.update(dt,t,live);}
       hero.position.set(HS.x,HS.y,HS.z);const df=((HS.face-hero.rotation.y+Math.PI*3)%TT)-Math.PI;hero.rotation.y+=df*Math.min(1,dt*12);
       K.animHero(hero,t,world.cele?'dance':HS.mode,HS.spd);if(world.carry){world.carry.rotation.y+=dt*1.5;}
       near=null;if(live&&!world.cele){let bd=1e9;for(const a of acts){if(a.off)continue;const q=Math.hypot(a.x()-HS.x,a.z()-HS.z);if(q<(a.r||1.2)&&q<bd&&Math.abs((a.y?a.y():0)-HS.y)<1.4){bd=q;near=a;}}}
