@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#cfe8ff">
+<title>Adviento de la Pokiesota</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="games.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <svg class="cl a" viewBox="0 0 140 70"><g fill="#fff"><circle cx="40" cy="44" r="22"/><circle cx="70" cy="32" r="28"/><circle cx="104" cy="44" r="22"/><rect x="30" y="44" width="86" height="22" rx="11"/></g></svg>
+  <svg class="cl b" viewBox="0 0 140 70"><g fill="#fff"><circle cx="40" cy="44" r="22"/><circle cx="70" cy="32" r="28"/><circle cx="104" cy="44" r="22"/><rect x="30" y="44" width="86" height="22" rx="11"/></g></svg>
+  <svg class="cl c" viewBox="0 0 140 70"><g fill="#fff"><circle cx="40" cy="44" r="22"/><circle cx="70" cy="32" r="28"/><circle cx="104" cy="44" r="22"/><rect x="30" y="44" width="86" height="22" rx="11"/></g></svg>
+  <i class="snowf" style="left:0%;--d:9s;--dl:-0.0s;--s:3px"></i><i class="snowf" style="left:53%;--d:16s;--dl:-3.1s;--s:3px"></i><i class="snowf" style="left:6%;--d:14s;--dl:-6.2s;--s:3px"></i><i class="snowf" style="left:59%;--d:12s;--dl:-9.3s;--s:3px"></i><i class="snowf" style="left:12%;--d:10s;--dl:-0.4s;--s:3px"></i><i class="snowf" style="left:65%;--d:17s;--dl:-3.5s;--s:3px"></i><i class="snowf" style="left:18%;--d:15s;--dl:-6.6s;--s:3px"></i><i class="snowf" style="left:71%;--d:13s;--dl:-9.7s;--s:3px"></i><i class="snowf" style="left:24%;--d:11s;--dl:-0.8s;--s:3px"></i><i class="snowf" style="left:77%;--d:9s;--dl:-3.9s;--s:3px"></i><i class="snowf" style="left:30%;--d:16s;--dl:-7.0s;--s:3px"></i><i class="snowf" style="left:83%;--d:14s;--dl:-10.1s;--s:3px"></i><i class="snowf" style="left:36%;--d:12s;--dl:-1.2s;--s:3px"></i><i class="snowf" style="left:89%;--d:10s;--dl:-4.3s;--s:3px"></i><i class="snowf" style="left:42%;--d:17s;--dl:-7.4s;--s:3px"></i><i class="snowf" style="left:95%;--d:15s;--dl:-10.5s;--s:3px"></i><i class="snowf" style="left:48%;--d:13s;--dl:-1.6s;--s:3px"></i><i class="snowf" style="left:1%;--d:11s;--dl:-4.7s;--s:3px"></i><i class="snowf" style="left:54%;--d:9s;--dl:-7.8s;--s:3px"></i><i class="snowf" style="left:7%;--d:16s;--dl:-10.9s;--s:3px"></i><i class="snowf" style="left:60%;--d:14s;--dl:-2.0s;--s:3px"></i><i class="snowf" style="left:13%;--d:12s;--dl:-5.1s;--s:3px"></i><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i><i class="sp s4"></i><i class="sp s5"></i><i class="sp s6"></i><i class="sp s7"></i>
+</div>
+<svg class="hills" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path d="M0 70C60 40 120 40 190 62S330 78 400 48V120H0Z" fill="#f2f7ff"/>
+  <path d="M0 92C80 66 150 70 220 84S340 96 400 76V120H0Z" fill="#ffffff"/>
+  <g fill="#7cc79a"><path d="M30 78l10-24 10 24z"/><path d="M34 66l6-14 6 14z"/><path d="M362 74l9-22 9 22z"/><path d="M366 62l5-12 5 12z"/><path d="M300 82l7-17 7 17z"/></g><g><circle cx="40" cy="52" r="3" fill="#ffd36b"/><circle cx="371" cy="50" r="3" fill="#ffd36b"/></g><g><circle cx="52" cy="86" r="4.5" fill="#fff"/><circle cx="52" cy="86" r="1.8" fill="#ffd36b"/><circle cx="150" cy="92" r="4.5" fill="#ffc2da"/><circle cx="150" cy="92" r="1.8" fill="#fff"/><circle cx="262" cy="94" r="4.5" fill="#fff"/><circle cx="262" cy="94" r="1.8" fill="#ffd36b"/><circle cx="352" cy="82" r="4.5" fill="#d9ccff"/><circle cx="352" cy="82" r="1.8" fill="#fff"/><circle cx="104" cy="103" r="3.6" fill="#ffc2da"/><circle cx="318" cy="106" r="3.6" fill="#fff"/></g>
+</svg>
+
+<div id="app">
+  <section id="home" aria-label="Calendario">
+    <header class="top">
+      <div class="hero">
+        <div class="hero-t">
+          <p class="eyebrow">Navidad 2026</p>
+          <h1 id="title">Adviento de la Pokiesota</h1>
+        </div>
+        <div class="buddy big" id="homeBuddy"></div>
+      </div>
+      <p class="sub" id="sub"></p>
+      <div class="meter" aria-hidden="true"><i id="meterFill"></i></div>
+      <p class="count" id="count"></p>
+    </header>
+    <div id="tree" class="tree"></div>
+    <div class="doors" id="doors"></div>
+    <p class="foot">Cada reto se abre en su fecha. Gana el juego y reclama tu premio conmigo.</p>
+  </section>
+
+  <section id="play" hidden>
+    <header class="bar">
+      <button class="icon" id="back" aria-label="Volver al calendario">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="ttl"><span id="pDay"></span><b id="pTitle"></b></div>
+      <button class="icon" id="mute" aria-label="Sonido">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="muteWave" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>
+      </button>
+    </header>
+    <div class="talk">
+      <div class="buddy" id="playBuddy"></div>
+      <p class="rule bubble" id="rule"></p>
+    </div>
+    <div class="chips"><button class="np" id="np" hidden></button><span class="spicy" id="spicy" hidden></span></div>
+    <p class="status" id="status" aria-live="polite"></p>
+    <div id="stage"></div>
+    <footer class="actions">
+      <button class="btn ghost" id="restart">Reiniciar reto</button>
+    </footer>
+  </section>
+
+  <section id="prize" hidden>
+    <canvas id="confetti"></canvas>
+    <div class="burst" aria-hidden="true"></div>
+    <div class="ticket">
+      <div class="buddy big cheer" id="prizeBuddy"></div>
+      <p class="eyebrow" id="prDay"></p>
+      <h2>¡Conseguiste un premio!</h2>
+      <p class="lead">Tu premio de hoy es</p>
+      <p class="item" id="prItem"></p>
+      <p class="secret" id="prSecret" hidden></p>
+      <p class="prmeme" id="prMeme"></p>
+      <p class="claimline">Ven a reclamarlo conmigo.</p>
+      <button class="btn primary" id="claim">Ya lo reclamé</button>
+      <button class="btn ghost" id="prBack">Volver al calendario</button>
+    </div>
+  </section>
+
+  <div id="toast" role="status"></div>
+</div>
+<script src="core.js"></script>
+<script src="dialogs.js"></script>
+<script src="games_a.js"></script>
+<script src="games_b.js"></script>
+<script src="games_c.js"></script>
+<script src="games_d.js"></script>
+<script src="games_e.js"></script>
+<script src="games_f.js"></script>
+<script src="games_h.js"></script>
+<script src="games_g.js"></script>
+<script src="games_3d.js"></script>
+<script src="games_3dl.js"></script>
+<script src="games_k.js"></script>
+<script src="buddy.js"></script>
+<script src="boot.js"></script>
+<script src="buddy3d.js"></script>
+<script src="portraits.js"></script>
+<script src="director.js"></script>
+<script src="music.js"></script>
+<script src="cloud.js"></script>
+</body>
+</html>
