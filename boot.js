@@ -126,10 +126,11 @@ function renderHome(){
     if(!open)b.insertAdjacentHTML('beforeend',LOCK);else if(claimed)b.insertAdjacentHTML('beforeend','<span class="stamp">'+STAR.replace('<svg','<svg width="15" height="15"')+'</span>');else if(done)b.insertAdjacentHTML('beforeend','<span class="stamp">'+CHECK.replace('<svg','<svg width="15" height="15"')+'</span>');
     b.addEventListener('click',()=>{
       if(!isOpen(d)){toast(`Este reto se abre el ${d} de diciembre`);return;}
-      if(done){showPrize(def);return;}
-      startGame(def);});
-    box.append(b);});
-  const tr=$('#tree');if(tr){tr.innerHTML=treeSVG()+`<div class="tree-txt"><b>Árbol de la isla</b><small>${Object.keys(state.done).length} de 24 luces encendidas</small></div>`;}
+      b.classList.add('go');G.tone(660,.06,'triangle',.05);try{navigator.vibrate&&navigator.vibrate(8);}catch(e){}
+      setTimeout(()=>{b.classList.remove('go');if(done)showPrize(def);else startGame(def);},240);});
+    b.style.setProperty('--i',d-1);box.append(b);});
+  if(!box.dataset.in){box.dataset.in=1;box.classList.add('enter');setTimeout(()=>box.classList.remove('enter'),1800);}
+  const tr=$('#tree');if(tr&&G.tree3d&&G.tree3d.ok){G.tree3d.update();}else if(tr){tr.innerHTML=treeSVG()+`<div class="tree-txt"><b>Árbol de la isla</b><small>${Object.keys(state.done).length} de 24 luces encendidas</small></div>`;}
   $('#count').textContent=`${nDone} de 24 retos superados · ${Object.keys(state.claimed).length} premios reclamados`;
   $('#meterFill').style.width=(nDone/24*100)+'%';
 }
@@ -220,13 +221,35 @@ function showPrize(def){
   let rp=$('#replayBtn');if(!rp){rp=h('button',{id:'replayBtn',class:'btn ghost'},'Volver a jugar este reto');btn.after(rp);}rp.onclick=()=>{$('#prize').hidden=true;startGame(def);};
   $('#home').hidden=true;$('#prize').hidden=false;$('#play').hidden=true;confetti();
 }
-function chestGet(n,done){const ov=h('div',{class:'chest'});
-  ov.innerHTML=`<div class="rays"></div><svg class="chest-svg" viewBox="0 0 120 100"><ellipse cx="60" cy="94" rx="44" ry="5" fill="#0003"/><rect x="18" y="48" width="84" height="42" rx="8" fill="#b8743f"/><rect x="18" y="48" width="84" height="10" fill="#9a5c2e"/><rect x="54" y="48" width="12" height="42" fill="#ffcf33"/><rect x="50" y="58" width="20" height="14" rx="3" fill="#ffd966" stroke="#c98f1a" stroke-width="2"/>
-  <g class="lid"><path d="M18 50V38q0-18 42-18t42 18v12z" fill="#c98549"/><rect x="54" y="20" width="12" height="30" fill="#ffcf33"/></g>
-  <g class="item"><circle cx="60" cy="40" r="12" fill="#fff6c2"/><path d="M60 26l3.5 9 9.5.5-7.4 6 2.5 9.3L60 45.5l-8.1 5.3 2.5-9.3-7.4-6 9.5-.5z" fill="#ffcf33" stroke="#e0a100" stroke-width="1.5"/></g></svg>
-  <div class="chest-txt"><b>¡Conseguiste una Luz del Árbol!</b><small>${n} de 24 · El árbol de la isla brilla un poco más</small></div>`;
-  document.body.append(ov);syncPause();[523,659,784,988,1319].forEach((f,i)=>G.tone(f,.22,'triangle',.12,.55+i*.12));
-  let gone=false;const end=()=>{if(gone)return;gone=true;ov.classList.add('out');setTimeout(()=>{ov.remove();syncPause();},300);done();};ov.onclick=end;setTimeout(end,3200);}
+/* Cinemática de recompensa: el regalo cae, rebota, tiembla, explota en luz y revela la luz del árbol y el premio */
+function chestGet(n,done){const def=current||{};const COLS=['#ff4d6d','#ffd23f','#3ee0a6','#4fb6ff','#c38bff','#ff8f3d'],col=COLS[((def.d||1)-1)%COLS.length];
+  const ov=h('div',{class:'rw'});ov.style.setProperty('--c',col);
+  const conf=[...Array(26)].map((_,i)=>`<i style="--a:${i*360/26}deg;--d:${120+Math.random()*120}px;--r:${Math.random()*720-360}deg;--h:${['#ff6fae','#ffd23f','#7fe0c0','#8fd0ff','#c9b8ff'][i%5]};--t:${(Math.random()*.25).toFixed(2)}s"></i>`).join('');
+  ov.innerHTML=`<div class="rw-bg"></div><div class="rw-rays"></div><div class="rw-stage">
+    <div class="rw-gift"><div class="rw-shadow"></div>
+      <svg class="rw-box" viewBox="0 0 160 150"><defs><linearGradient id="rwb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5c86"/><stop offset="1" stop-color="#d42a5a"/></linearGradient><linearGradient id="rwl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7aa0"/><stop offset="1" stop-color="#e83a6a"/></linearGradient><linearGradient id="rwr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe27a"/><stop offset=".5" stop-color="#fff3b8"/><stop offset="1" stop-color="#f2b81c"/></linearGradient></defs>
+        <rect x="20" y="62" width="120" height="80" rx="12" fill="url(#rwb)"/><rect x="20" y="62" width="120" height="14" fill="#b81f4a" opacity=".45"/><rect x="70" y="62" width="20" height="80" fill="url(#rwr)"/>
+        <path d="M30 78 h20 M28 96 h14 M110 120 h18" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".25"/></svg>
+      <svg class="rw-lid" viewBox="0 0 160 150"><rect x="12" y="44" width="136" height="26" rx="10" fill="url(#rwl)"/><rect x="70" y="44" width="20" height="26" fill="url(#rwr)"/>
+        <path d="M80 46 C60 18 34 22 44 38 C50 48 70 46 80 46 Z" fill="url(#rwr)" stroke="#d99a10" stroke-width="2"/><path d="M80 46 C100 18 126 22 116 38 C110 48 90 46 80 46 Z" fill="url(#rwr)" stroke="#d99a10" stroke-width="2"/><circle cx="80" cy="45" r="8" fill="#ffd23f" stroke="#d99a10" stroke-width="2"/></svg>
+    </div>
+    <div class="rw-orb"><span></span></div><div class="rw-conf">${conf}</div>
+  </div>
+  <div class="rw-card"><small class="rw-kick">Día ${def.d||''} superado</small><b class="rw-title">¡Ganaste una luz del árbol!</b>
+    <div class="rw-prize"><em>${def.secret?'Regalo sorpresa':(def.prize||'')}</em></div>
+    <div class="rw-pills"><span class="rw-pill">+1 luz</span><span class="rw-pill rw-cnt"><b>${Math.max(0,n-1)}</b>/24</span></div>
+    <button class="btn primary rw-go">Ver mi premio</button></div>
+  <button class="rw-skip">Saltar</button>`;
+  document.body.append(ov);syncPause();
+  const T=(ms,f)=>setTimeout(()=>{if(!gone)f();},ms);let gone=false;
+  // sonido: caída, temblores, explosión y fanfarria
+  T(380,()=>{G.tone(180,.12,'sine',.12);try{navigator.vibrate&&navigator.vibrate(14);}catch(e){}});
+  [900,1250,1550].forEach((ms,i)=>T(ms,()=>{G.tone(300+i*90,.06,'square',.04);try{navigator.vibrate&&navigator.vibrate(10+i*6);}catch(e){}}));
+  T(1900,()=>{G.tone(880,.25,'triangle',.1);[523,659,784,1047,1319].forEach((f,i)=>G.tone(f,.25,'triangle',.09,.08+i*.09));try{navigator.vibrate&&navigator.vibrate([24,30,40]);}catch(e){}});
+  T(2700,()=>{const c=ov.querySelector('.rw-cnt b');c.textContent=n;c.parentNode.classList.add('tick');G.tone(1568,.15,'sine',.05);});
+  const end=()=>{if(gone)return;gone=true;ov.classList.add('out');setTimeout(()=>{ov.remove();syncPause();},380);done();};
+  ov.querySelector('.rw-go').onclick=e=>{e.stopPropagation();end();};ov.querySelector('.rw-skip').onclick=e=>{e.stopPropagation();end();};
+  setTimeout(end,9000);}
 function treeSVG(){const lit=Object.keys(state.done).map(Number);let bulbs='';const pos=[];
   for(let r=0;r<6;r++){const n=r+2;for(let k=0;k<n&&pos.length<24;k++)pos.push([60+(k-(n-1)/2)*(16+r*1.5),26+r*15+(k%2)*3]);}
   while(pos.length<24)pos.push([60+(pos.length-21)*14,118]);
@@ -250,7 +273,7 @@ $('#prBack').addEventListener('click',()=>{show('home');renderHome();});
 $('#mute').addEventListener('click',()=>{G.muted=!G.muted;G.music&&G.music.mute(G.muted);$('#muteWave').style.display=G.muted?'none':'';toast(G.muted?'Sonido apagado':'Sonido encendido');});
 let taps=0,tt=0;
 $('#title').addEventListener('click',()=>{clearTimeout(tt);taps++;tt=setTimeout(()=>taps=0,1200);if(taps>=7){taps=0;testMode=!testMode;toast(testMode?'Modo prueba: todos los días abiertos':'Modo prueba apagado');renderHome();}});
-window.ADV={start:d=>{testMode=true;startGame(DAYS[d-1]);},prize:d=>showPrize(DAYS[d-1]),win:()=>win()};
+window.ADV={days:DAYS,start:d=>{testMode=true;startGame(DAYS[d-1]);},prize:d=>showPrize(DAYS[d-1]),win:()=>win()};
 renderHome();show('home');
 addEventListener('pointerdown',()=>{clearTimeout(idleT);idleT=setTimeout(()=>{if(!$('#play').hidden&&!won)0;},50000);},true);
 {$('#homeBuddy').addEventListener('click',()=>{$('#homeBuddy').dataset.mood='cheer';clearTimeout(window._hb);window._hb=setTimeout(()=>{$('#homeBuddy').dataset.mood='';},1600);const t=fresh(HOME_LINES.concat(['Me haces cosquillas.','¿Otra vez? Me vas a despeinar el gorro.','Si me sigues tocando, te cobro un queso.','Estoy ocupado contando regalos. Uno, dos…','Ya, ya, ya. Ve a jugar.']));if(t)talk(t,'');});}
