@@ -29,10 +29,11 @@ const DAYS=[
  {d:23,game:'wordle',title:'Palabra de la isla',rule:'Adivina la palabra secreta de la isla en seis intentos.',opts:{word:'FOSIL',hint:'Se desentierra con la pala y se lo llevas al búho del museo.'},prize:'Estuche de Nintendo Switch 2 de Animal Crossing',secret:'Pista: viene de la isla de los vecinos animalitos y cuida algo que llevas a todas partes.'},
  {d:24,game:'epic',title:'La noche en que se apagó la Navidad',rule:'La gran aventura final: cinco capítulos, decisiones que cambian el final y un jefe. Tu progreso se guarda en cada capítulo.',opts:{},prize:'Juego de Animal Crossing',secret:'Pista: la isla te espera… pero esta vez la construyes tú.'}
 ];
-DAYS.sort((a,b)=>a.d-b.d);
+const ORDER=window.DAYMAP.order;
+DAYS.forEach(x=>{x.d=ORDER.indexOf(x.game)+1;});DAYS.sort((a,b)=>a.d-b.d);
 window.DAYS=DAYS;
 const SONG={1:['Stray Cat Strut','Stray Cats'],2:['Snow (Hey Oh)','Red Hot Chili Peppers'],3:['Do I Wanna Know?','Arctic Monkeys'],4:['Brianstorm','Arctic Monkeys'],5:['Fluorescent Adolescent','Arctic Monkeys'],6:['Around the World','Red Hot Chili Peppers'],7:['Under the Bridge','Red Hot Chili Peppers'],8:['Teddy Picker','Arctic Monkeys'],9:["Why'd You Only Call Me When You're High?",'Arctic Monkeys'],10:['505','Arctic Monkeys'],11:['Give It Away','Red Hot Chili Peppers'],12:["Can't Stop",'Red Hot Chili Peppers'],13:['R U Mine?','Arctic Monkeys'],14:['Watermelon Sugar','Harry Styles'],15:['By the Way','Red Hot Chili Peppers'],16:['Californication','Red Hot Chili Peppers'],17:['I Bet You Look Good on the Dancefloor','Arctic Monkeys'],18:['Crying Lightning','Arctic Monkeys'],19:['Mardy Bum','Arctic Monkeys'],20:['Dale Zelda dale','ganonrosario'],21:['Scar Tissue','Red Hot Chili Peppers'],22:['Cornerstone','Arctic Monkeys'],23:['Tranquility Base Hotel & Casino','Arctic Monkeys'],24:['Otherside','Red Hot Chili Peppers']};
-const MUSIC={14:'suspense',10:'action',3:'suspense',21:'action',17:'suspense',22:'dream'};
+const MUSIC={};
 const EASY={ice:{bonusMoves:6},adv6:{time:600},adv9:{time:660},adv11:{time:660},adv14:{time:660},adv19:{time:660},words:{time:480},clue:{time:600},epic:{easy:true},dnd:{easy:true},catcats:{goal:45,pen:3},runner:{goal:650,lives:5},beads:{goal:15,lives:5},match3:{goal:1100,moves:28},breakout:{lives:7},shield:{goal:24,lives:7},memory:{errors:16},darkmaze:{ghosts:1,spikes:3,lives:6,ghostMs:800},dice:{lives:12},monkeys:{goal:24,lives:5},rhythm:{need:.6},mastermind:{tries:12},minesweeper:{mines:8},g2048:{goal:256},simon:{len:8},wordle:{tries:8},chomp:{err:.65},sliding:{n:3},pipes:{cols:4,rows:5},watersort:{colors:5},flow:{n:5,k:5},lightsout:{cols:3,rows:4}};
 const MEMES_L=['Uy, casi. Bueno, no tan casi.','Juego 1, Pokiesota 0. Por ahora.','Hasta los héroes pierden la primera vez.','Eso fue el calentamiento, ¿cierto?','La nube no vio nada. Otra vez.','Respira profundo. Tú puedes.','Plot twist: el juego te ganó esta vez.','Nadie nace sabiendo. Bueno, casi nadie.'];
 const MEMES_W=['¡Eso, Pokiesota!','Impecable.','Ni la nube se lo esperaba.','Qué nivel, de verdad.','Así se hace.','Lo hiciste ver fácil.'];
@@ -42,7 +43,12 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 /* ---------- Estado ---------- */
 let state={done:{},claimed:{},fails:{},mocked:{},easy:{},seen:{},punished:{},offered:{},bribe:{},cheese:{}};
 try{const s=JSON.parse(localStorage.getItem('adv26')||'{}');if(s&&typeof s==='object')state=Object.assign(state,s);}catch(e){}
-(function migrate(){try{if(state.v>=2)return;[1,3,5,6,13,14,15,16,18,21].forEach(d=>{['seen','fails','mocked','easy','punished','offered','bribe','cheese','pf','pranked'].forEach(k=>{if(state[k])delete state[k][d];});});state.v=2;localStorage.setItem('adv26',JSON.stringify(state));}catch(e){}})();
+(function migrate(){try{const prev={1:['catcats','runner','darkmaze','dnd','rushhour','adv6','match3','sokoban','adv9','monkeys','adv11','rhythm','breakout','adv14','words','clue','dial','shield','adv19','simon','ice','story','wordle','epic'],
+    2:['breakout','runner','adv14','dnd','shield','ice','match3','sokoban','adv9','monkeys','adv11','rhythm','catcats','darkmaze','rushhour','adv6','dial','words','adv19','simon','clue','story','wordle','epic']};
+  const v=state.v||1;if(v>=3)return;const from=prev[v>=2?2:1],to=window.DAYMAP.order;
+  const cl={};Object.keys(state.claimed||{}).forEach(d=>{const g=from[d-1];if(g)cl[to.indexOf(g)+1]=state.claimed[d];});state.claimed=cl;
+  for(let d=1;d<=24;d++){if(from[d-1]!==to[d-1])['seen','fails','mocked','easy','punished','offered','bribe','cheese','pf','pranked'].forEach(k=>{if(state[k])delete state[k][d];});}
+  state.v=3;localStorage.setItem('adv26',JSON.stringify(state));}catch(e){}})();
 const save=(o)=>{try{localStorage.setItem('adv26',JSON.stringify(state));if(!(o&&o.quiet))localStorage.setItem('adv26ts',String(Date.now()));}catch(e){}if(!(o&&o.quiet))G.cloudSave&&G.cloudSave();};
 let startedAt=0,restarts=[],idleT=0,testMode=false,current=null,cleanups=[],won=false,gen=0;
 
@@ -160,7 +166,7 @@ function mount(){
   const cx={host:stage,opts,day:def.d,say:live(say),toast,on:f=>cleanups.push(f),win:live(win),lose:live(lose),trap:live(()=>giftTrap())};
   const st=def.d in MUSIC?MUSIC[def.d]:'cute';if(st&&G.music)G.music.start(st,def.d);
   $('#spicy').hidden=!(state.mocked[def.d]||state.punished[def.d]);$('#spicy').textContent=state.easy[def.d]?'Modo fácil':state.punished[def.d]?'Castigo: Modo difícil':'Modo difícil';
-  if([1,2,3,6,7,9,10,11,15,16,19,21].includes(def.d)&&!state.offered[def.d]&&!state.done[def.d]&&!state.easy[def.d]){const my2=gen;setTimeout(()=>{if(my2===gen&&!won&&!$('#play').hidden&&!document.querySelector('.sheet,.dlg,.veil.lose'))shortcut();},22000);}
+  if(['runner','rushhour','adv6','match3','adv9','monkeys','adv11','breakout','adv14','ice','adv19','clue'].includes(def.game)&&!state.offered[def.d]&&!state.done[def.d]&&!state.easy[def.d]){const my2=gen;setTimeout(()=>{if(my2===gen&&!won&&!$('#play').hidden&&!document.querySelector('.sheet,.dlg,.veil.lose'))shortcut();},22000);}
   try{G.games[def.game](cx);}catch(err){console.error(err);stage.append(h('p',{class:'err'},'Este reto no pudo cargar. Avísame y lo arreglo.'));}
 }
 function nowPlaying(def){$('#np').hidden=true;return;const sg=SONG[def.d],np=$('#np');if(!sg){np.hidden=true;return;}np.hidden=false;
