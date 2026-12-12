@@ -241,3 +241,37 @@ Object.assign(window.QUEST,{
  17:[['Don Cítrico','¡Ay, Pokiesota! Escondí mis limoncitos de la suerte en la nevera de limonada y le puse TRES candados.'],['Don Cítrico','Y ahora no me acuerdo de las claves. Solo dejé acertijos de limones. Piensa con calma: lápiz, papel y un poquito de acidez.']],
  21:[['Pingüino Patinador','¡Qué antojo! La barra de mantequilla más rica del Polo quedó congelada en medio del lago.'],['Pingüino Patinador','El hielo es resbaloso y frágil: si paso tres veces por el mismo sitio, se rompe. Guíame con cuidado. Son tres lagos.']]});
 window.DLG.dial.intro=['Una nevera de limonada con tres candados y acertijos de limones. Mi tipo de problema favorito: ácido.','Si te equivocas, los limones se ríen. Yo también.'];
+
+/* ===== Día 2 · El carnaval de la máscara errante ===== */
+(function(){const D=window.DLG,COM=D.adv19&&D.adv19.ev?{time60:D.adv19.ev.time60||[]}:{};
+D.adv2={intro:['Carnaval, faroles y una máscara con forma de corazón que muerde. Como un primer amor, pero con plumas.','Hoy toca aventura. Yo me quedo cuidando las crispetas.'],
+ win:['¡Máscara calmada y carnaval salvado! Ese corazón ahora es tuyo. Cuídalo, que muerde poquito.','Ganaste. La máscara ya no vuela, ya no muerde, ya no grita. Igualita a mí después del almuerzo.'],
+ ev:Object.assign({},COM,{
+  latido:[d=>d.tag==='roof'?'¡Latido del toldo! Saltaste sobre cajas de feria como si fuera tu trabajo. Tu seguro médico respira.':null,
+   d=>d.tag==='tower'?'¡Latido de la torre del reloj! Desde ahí arriba se ve todo el carnaval. Y tu peinado, que está terrible.':null,
+   d=>d.tag==='kids'?'Los niños te dieron su latido. Ni yo me dejo atrapar tan fácil. Bueno, sí.':null,
+   d=>d.tag==='lanterns'?'¡El latido salió de la fuente! Los faroles cantaron y todo. Qué espectáculo tan cursi. Me encantó.':null,
+   d=>d.n===3?'Tres latidos. Falta uno. Lo dice el contador, no yo, pero yo lo repito con más drama.':null,
+   d=>d.n===4?'¡Los cuatro! Escucho un latido enojado allá arriba… ay, mamá.':null],
+  kid:[d=>d.n===1?'¡Atrapaste al primer niño enmascarado! Se quitó la máscara y era… otro niño. Qué decepción.':null,
+   d=>d.n===2?'Van dos niños. El tercero se está escondiendo mal, por cierto. Igual que yo en las fiestas.':null,
+   d=>d.n===3?'¡Los tres! Ahora te deben un favor. Y un dulce. Y un latido.':null],
+  kids_done:['Los niños dejaron un latido junto a la carpa de rayas. Corre antes de que se arrepientan.'],
+  lantern_ok:[d=>d.n===1?'¡Primer farol encendido! El sol sale primero, como dice la canción. Y como tú nunca, a las siete de la mañana.':null,
+   d=>d.n===2?'Dos faroles. Va tomando forma la canción. Yo la tarareo mal, pero con sentimiento.':null,
+   d=>d.n===3?'Tres faroles. Uno más y la fuente explota de alegría. No literalmente. Espero.':null],
+  lanterns_done:['¡Los cuatro faroles! La fuente brilla y escupió un latido. Las fuentes de este pueblo tienen muchos secretos.'],
+  lantern_bad:[d=>`¿El farol ${d.c||'ese'}? No, no, no. Se apagaron todos. La canción no dice eso. La canción dice sol, hoja, corazón y cielo.`,
+   d=>`Farol ${d.c||'equivocado'}. Los cuatro se apagaron de la vergüenza. Pregúntale al Mascarero la canción completa.`],
+  mask_aim:['¡Círculo rojo! Sal de ahí. ¡Sal de ahí!','La máscara te está apuntando. Muévete, que esa mirada no es de amor.','Va a caer en picada. Corre hacia un lado como si te debiera plata.'],
+  mask_stuck:['¡Se clavó en el suelo! Corre y atrápala, ¡ya!','Quedó atorada como yo en la puerta del refri. ¡Atrápala!','Está clavada y aturdida. Es tu momento. Corre.'],
+  dive_hit:['¡Te cayó encima! Te quitó diez segundos y la dignidad. La dignidad no vuelve.','Ese picotazo dolió hasta acá. Sal del círculo rojo apenas lo veas, por favor.','Te quedaste quieta debajo de la máscara. Valiente. Muy tonto, pero valiente.'],
+  mask_escape:['Se soltó y volvió a volar. Tenías que correr hacia ella, no mirarla con ternura.','Se escapó. La próxima vez que se clave, corre más. Yo te grito desde aquí.'],
+  mask_hit:[d=>d.n===1?'¡Primera atrapada! La máscara chilló. Le dolió el orgullo, no la cara.':null,d=>d.n===2?'¡Dos! Ya está mareada. Una más y se calma. Ahora va más rápido, ojo.':null],
+  mask_calm:['¡La tercera! Se está encogiendo… se está calmando… ¡es un pin! Qué final tan tierno. Lloré. Mentira. Sí.'],
+  time60:['¡Queda un minuto! El sol del carnaval ya casi se esconde. Corre, corre.','Un minuto. La máscara lo sabe y se está riendo. Yo también, pero de nervios.']})};
+window.QUEST[13]=[['Mascarero','¡Pokiesota! Corre, entra al carnaval. Mi máscara del corazón errante se escapó del taller… y está de mal humor.']];
+window.BRIBE.adv2={o:{time:600},d:'dos minutos extra'};
+window.PUNISH&&(window.PUNISH.adv2={time:390});
+window.PRANKS&&(window.PRANKS.adv2=['Jejeje, apagué los faroles para ver si te sabías la canción. ¿Te la sabías?']);
+})();

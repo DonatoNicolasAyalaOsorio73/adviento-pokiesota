@@ -29,7 +29,7 @@ const DAYCFG={
   4:{st:'battle',lead:'horn',arp:'stacc',root:62,bpm:124},5:{st:'puzzle',lead:'accordion',arp:'pizzHi',root:67,bpm:108},6:{st:'adventure',lead:'ocarina',arp:'harp',root:60,bpm:112},
   7:{st:'playful',lead:'musicbox',arp:'celesta',root:69,bpm:116},8:{st:'puzzle',lead:'clar',arp:'marimba',root:65,bpm:96},9:{st:'adventure',lead:'flute',arp:'guitar',root:62,bpm:116},
   10:{st:'action',lead:'steel',arp:'marimba',root:64,bpm:140,mode:'major'},11:{st:'ocean',lead:'violin',arp:'harp',root:62,bpm:86},12:{st:'amb',root:65,bpm:72},
-  13:{st:'action',lead:'guitar',arp:'stacc',root:57,bpm:144,mode:'harm'},14:{st:'adventure',lead:'violin',arp:'kalimba',root:65,bpm:108},15:{st:'puzzle',lead:'musicbox',arp:'kalimba',root:64,bpm:92,mode:'lydian'},
+  13:{st:'adventure',lead:'ocarina',arp:'stacc',root:62,bpm:128,mode:'mixo'},14:{st:'adventure',lead:'violin',arp:'kalimba',root:65,bpm:108},15:{st:'puzzle',lead:'musicbox',arp:'kalimba',root:64,bpm:92,mode:'lydian'},
   16:{st:'mystery',lead:'clar',arp:'pizzHi',root:57,bpm:92},17:{st:'mystery',lead:'whistle',arp:'guitar',root:62,bpm:100,mode:'dorian'},18:{st:'battle',lead:'violin',arp:'stacc',root:64,bpm:128},
   19:{st:'adventure',lead:'ocarina',arp:'guitar',root:67,bpm:120,mode:'major'},20:{st:'amb',root:62,bpm:70},21:{st:'snow',lead:'flute',arp:'celesta',root:67,bpm:100},
   22:{st:'dream',lead:'musicbox',arp:'harp',root:65,bpm:80},23:{st:'puzzle',lead:'steel',arp:'kalimba',root:67,bpm:100,mode:'mixo'},24:{st:'epic',lead:'horn',arp:'harp',root:62,bpm:116}};
