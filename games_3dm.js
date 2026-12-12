@@ -87,9 +87,9 @@ function levelMask(w){const{T,scene,M,mesh,grp,rbox,sph,solid,acts,HS,cx}=w;cons
     if(phase==='boss'){G.dialog([{who:'Mascarero',t:'¡Cuando se clave en el suelo, atrápala! Y no te quedes donde brilla el círculo rojo.'}],{mood:'shock'});return;}
     if(phase==='done'){G.dialog([{who:'Mascarero',t:'Gracias a ti el carnaval sigue. Y la máscara… ya duerme tranquila en tu solapa.'}],{mood:'cheer'});return;}
     const L=[[{who:'Mascarero',t:`Llevas ${got} de 4 latidos. Uno brilla sobre el toldo morado: sube por las cajas.`},'Saltar sobre cajas de feria. Lo que más le gusta a mi seguro médico.'],
-      [{who:'Mascarero',t:'Otro está en lo alto de la torre del reloj. Las plataformas doradas suben en espiral.'},'Si te caes, cae con estilo. Te califico de uno a queso.'],
-      [{who:'Mascarero',t:'Los niños se pusieron máscaras y juegan a las escondidas. Atrápalos a los tres y te darán algo.'},'Corren más lento que tú. Casi tan lento como yo después de almorzar.'],
-      [{who:'Mascarero',t:'Y los faroles mágicos: enciéndelos en el orden de la canción del carnaval.'},{who:'Mascarero',t:'«Primero sale el sol, luego brota la hoja, después late el corazón y al final duerme el cielo».'},'Sol, hoja, corazón, cielo. Lo anoté en mi queso.']];
+      [{who:'Mascarero',t:'Otro está en lo alto de la torre del reloj. Las plataformas doradas suben en espiral.'},'Consejo de guía: mira hacia abajo antes de saltar. Los héroes que no lo hacen terminan en las leyendas… como advertencia.'],
+      [{who:'Mascarero',t:'Los niños se pusieron máscaras y juegan a las escondidas. Atrápalos a los tres y te darán algo.'},'Son rápidos, pero se esconden siempre detrás de algo. Igual que todo tesoro de este reino.'],
+      [{who:'Mascarero',t:'Y los faroles mágicos: enciéndelos en el orden de la canción del carnaval.'},{who:'Mascarero',t:'«Primero sale el sol, luego brota la hoja, después late el corazón y al final duerme el cielo».'},'Sol, hoja, corazón, cielo. Si se te olvida, no te preocupes: los faroles te lo recordarán apagándose todos juntos.']];
     G.dialog(L[hintN++%L.length],{mood:'cheer'});}});
   lanterns.forEach(L=>acts.push({label:`Encender farol ${LCOL[L.i][0]}`,x:()=>L.x,z:()=>L.z+(L.z>0?-.9:.9),r:1.5,get off(){return L.on||phase!=='hunt'||lanternStep>=4;},act(){
     if(ORDER[lanternStep]===L.i){L.on=true;lanternStep++;L.cage.material.emissiveIntensity=1.2;L.gl.scale.setScalar(1.6);G.tone(523+lanternStep*120,.2,'triangle',.08);say('lantern_ok',{n:lanternStep});
@@ -99,13 +99,13 @@ function levelMask(w){const{T,scene,M,mesh,grp,rbox,sph,solid,acts,HS,cx}=w;cons
     B.hits++;G.tone(880,.15,'square',.08);G.tone(1320,.2,'triangle',.07,.08);w.burst(mask.position.clone(),'#ff6fae',26);try{navigator.vibrate&&navigator.vibrate([20,30,20]);}catch(e){}
     if(B.hits>=3){B.mode='calm';B.t=0;phase='calm';say('mask_calm');}else{B.mode='up';B.t=0;say('mask_hit',{n:B.hits});}}});
   function startBoss(){phase='boss';mask.visible=true;B.mode='intro';B.t=0;w.setObj('Atrapa la máscara (0/3)');
-    G.dialog([{who:'Mascarero',t:'¡Los cuatro latidos! Mira… la máscara los siente. ¡Ahí viene!'},'Una máscara con forma de corazón y mal carácter. Me recuerda a mi ex. Bueno, yo no tengo ex. Pero si tuviera.',
+    G.dialog([{who:'Mascarero',t:'¡Los cuatro latidos! Mira… la máscara los siente. ¡Ahí viene!'},'Un corazón con plumas, filigrana dorada y ganas de pelear. Ningún mapa del reino mencionaba esto.',
       {who:'Mascarero',t:'Va a lanzarse en picada donde estés. Muévete cuando veas el círculo rojo, y cuando se clave en el suelo… ¡atrápala!'}],{mood:'shock'});}
   return{title:'El carnaval de la máscara errante',blurb:'Una máscara encantada con forma de corazón se escapó del taller y embrujó el carnaval. Recupera sus cuatro latidos de cristal y atrápala antes de que caiga la noche.',
     time:opts.time||480,camDist:1.12,
     start(){G.dialog([{who:'Mascarero',t:'¡Pokiesota! Qué susto. Mi máscara más preciosa, la del corazón errante, despertó y salió volando del taller.'},
       {who:'Mascarero',t:'Al escapar se le cayeron sus cuatro latidos de cristal. Sin ellos está furiosa, y si cae la noche se llevará la alegría del carnaval.'},
-      {who:'Mascarero',t:'Junta los cuatro latidos y tráela de vuelta. Pregúntame si no sabes dónde buscar.'},'Una máscara voladora con rabia. Y yo que pensaba que hoy iba a ser un día tranquilo de comer queso.'],{mood:'shock'});w.setObj('Encuentra los 4 latidos (0/4)');},
+      {who:'Mascarero',t:'Junta los cuatro latidos y tráela de vuelta. Pregúntame si no sabes dónde buscar.'},'Cuatro latidos perdidos, una máscara furiosa y un carnaval en peligro. Una mañana normal para una heroína, supongo.'],{mood:'shock'});w.setObj('Encuentra los 4 latidos (0/4)');},
     status:()=>phase==='hunt'?`Latidos ${got}/4`:phase==='boss'?`Máscara ${B.hits}/3`:'Máscara calmada',
     timeout:()=>phase==='hunt'?`Tenías ${got} de 4 latidos. Pista: habla con el Mascarero, él sabe dónde está cada uno.`:`La máscara ganó esta vez (${B.hits}/3). Muévete apenas veas el círculo rojo y atrápala cuando se clave.`,
     update(dt,t,live){
@@ -140,7 +140,7 @@ function levelMask(w){const{T,scene,M,mesh,grp,rbox,sph,solid,acts,HS,cx}=w;cons
         else if(B.mode==='calm'){mask.rotation.set(0,mask.rotation.y+dt*(6-B.t*2),0);const s=Math.max(.18,1.15-B.t*.45);mask.scale.setScalar(s);mask.position.lerp(new T.Vector3(HS.x,1.5,HS.z),dt*2);
           if(B.t>2.4&&phase==='calm'){phase='done';mask.visible=false;w.setObj('¡Carnaval salvado!');
             const pin=makeHeartMask(w,.12);pin.position.set(.16,.15,.3);(w.hero.userData.body||w.hero).add(pin);pin.position.set(.14,.62,.32);
-            w.celebrate([{who:'Mascarero',t:'¡La calmaste! Mírala: volvió a ser pequeñita y ya no muerde.'},{who:'Mascarero',t:'Quédatela, Pokiesota. Como pin te va a cuidar el corazón… y a dar suerte en cada carnaval.'},'Un corazón que antes quería morder y ahora es un adorno. Qué historia tan romántica. Lloré. Un poquito.']);}}}
+            w.celebrate([{who:'Mascarero',t:'¡La calmaste! Mírala: volvió a ser pequeñita y ya no muerde.'},{who:'Mascarero',t:'Quédatela, Pokiesota. Como pin te va a cuidar el corazón… y a dar suerte en cada carnaval.'},'El carnaval se salvó y la máscara ahora es un pin. Los bardos ya están escribiendo la canción. La parte del círculo rojo la van a omitir.']);}}}
     },
     _dbg:{latidos,kids,lanterns,B,mask,get got(){return got;},get phase(){return phase;},ORDER}};}
 G.games.adv2=cx=>G.mount3D(cx,levelMask);

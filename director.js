@@ -16,7 +16,7 @@ const laugh=()=>[660,560,700,590,760].forEach((f,i)=>tone(f,.09,'triangle',.07,i
 
 /* ---------- Frases por juego (cada una sale una sola vez en toda la aventura) ---------- */
 const IDLE={
- adv2:['La máscara corazón sigue volando por el carnaval mientras tú contemplas el empedrado. Muy bonito el empedrado, sí.','Los niños enmascarados ya se aburrieron de esconderse de nadie. Ve a buscarlos.','El Mascarero se está comiendo las uñas. Y tiene guantes.'],
+ adv2:['La máscara sigue suelta y tú admiras el empedrado. Es buen empedrado, eso sí.','Los niños enmascarados siguen escondidos. Ya casi les da pena que nadie los busque.','Si no sabes por dónde seguir, el Mascarero tiene pistas. Para eso está.'],
  catcats:['Los gatitos se asoman, se aburren y se vuelven a esconder. Igual que tú, al parecer.','Un gatito acaba de bostezar. Por tu culpa.'],
  runner:['El hámster está trotando en el mismo puesto esperándote. Le van a salir músculos de tanto esperar.','El hámster ya se comió todas las semillas del bolsillo mientras decidías.'],
  darkmaze:['El gato negro sigue encerrado mientras tú contemplas la oscuridad. Muy poético. Muy inútil.','Las sombras se acercan cuando no te mueves. Te lo digo porque te quiero.'],
@@ -27,8 +27,8 @@ const IDLE={
  sokoban:['La rata está sentada en un queso esperando instrucciones. No te preocupes, se lo está comiendo.','Los quesos no se empujan solos. Lo sé porque lo he intentado con la mente.'],
  adv9:['El Viento del Norte se ríe desde arriba porque no te mueves. Y yo con él.','El Sastre Topo ya se tomó tres chocolates calientes esperando.'],
  monkeys:['Los monitos están cantando solos sin ti. Y desafinan.','Los plátanos se caen y tú quietecita. Los monos ya armaron un sindicato.'],
- adv11:['El caldero sigue hirviendo y tú pensando. El slime ya se aburrió y se hizo una siesta.','La bruja te está mirando con cara de «querida, el tiempo corre».'],
- rhythm:['El ritmo no espera, Pokiesota. Esto es un flan crujiente, no una siesta.','Si no tocas, la canción se queda sola. Y llora en compás de cuatro.'],
+ adv11:['El caldero sigue hirviendo y tú pensando. El slime ya empezó a sospechar que no tienes plan.','La bruja te está mirando con cara de «querida, el tiempo corre».'],
+ rhythm:['El ritmo no espera, Pokiesota. El flan sigue bailando sin ti.','Si no tocas, la canción se queda sola. Y llora en compás de cuatro.'],
  breakout:['La bola está esperando que la lances. Lleva ahí tanto que ya tiene nombre: Pancha.','Las máscaras se están riendo de ti. Bueno, siempre tienen esa cara, pero ahora más.'],
  adv14:['Las plantas tienen sed y tú contemplando el horizonte. Muy granjera. Muy lenta.','Un cuervo acaba de anotar tu nombre en su libreta de «presas fáciles».'],
  words:['El vapor se está comiendo las letras mientras piensas. Escribe algo, aunque sea «ola».','¿Estás buscando la palabra perfecta? A veces la perfecta es la más corta.'],
@@ -40,8 +40,8 @@ const IDLE={
  ice:['El pingüino se está congelando de la espera. Bueno, ya estaba congelado. Pero más.','El hielo cruje de aburrimiento. Mueve al pingüino, que se pone triste.'],
  story:['Las lámparas de San Lucerito no se encienden solas. Bueno, en el cuento sí, pero necesitan que leas.'],
  wordle:['Las letras están esperando. Escribe cualquier palabra de cinco letras. «QUESO», por ejemplo. Es un buen comienzo.'],
- epic:['La Navidad no se salva sola, heroína. Aunque yo podría intentarlo. No, mentira, me da pereza.']};
-const MASH=[d=>`¡${d.n} toques en ${d.s} segundos! ¿Le estás haciendo masajes a la pantalla?`,d=>`${d.n} toques seguidos. El celular me escribió pidiendo ayuda.`,d=>`Tocas como si la pantalla te debiera plata. ${d.n} veces. Las conté.`,d=>`Calma, calma. ${d.n} toques en ${d.s} segundos no te hacen ganar más rápido. Solo te hacen ver más chistosa.`];
+ epic:['La Navidad no se salva sola, heroína. Y el villano no va a esperar a que termines de pensarlo.']};
+const MASH=[d=>`¡${d.n} toques en ${d.s} segundos! ¿Le estás haciendo masajes a la pantalla?`,d=>`${d.n} toques seguidos. El celular me escribió pidiendo ayuda.`,d=>`${d.n} toques. La pantalla no tiene puntos débiles, por si buscabas uno.`,d=>`Calma, calma. ${d.n} toques en ${d.s} segundos no te hacen ganar más rápido. Solo te hacen ver más chistosa.`];
 /* tocar como loca solo tiene sentido como burla en juegos de pensar, no en los de reflejos */
 const MASHG={
  dnd:[d=>`${d.n} toques en dos segundos. Los dados no ruedan más rápido porque los apures, y el monstruo sigue esperando su turno.`],
@@ -104,7 +104,7 @@ const OFFERS=[
  {q:'¿Quieres una pista secreta?',yes:()=>{const hint=(window.HINTS_ALL||{})[game()];return hint?['¡Pista de verdad! '+hint,'No te acostumbres. Mañana te cobro en queso.']:['La pista secreta es… ¡ganar! Jajaja. Bueno, en serio: lee bien las reglas de arriba.','De nada. Acepto pagos en queso.'];},no:['¿No? Qué orgullosa. Me gusta. Igual me río un poquito.']},
  {q:'¿Le bajo la dificultad un poquito?',yes:()=>['Listo, la bajé…','…a la altura de mi respeto por ti si aceptas ayuda. Jajaja. No bajé nada. Sigue.'],no:['¡Eso! Una heroína no pide rebajas. Excepto en diciembre.']},
  {q:'¿Hacemos una pausa para un abrazo de ratón?',yes:()=>['¡Abrazo apretado! Huele a queso y a cariño.','Listo. Ahora sí, a ganar.'],no:['¿Nooo? Me dolió. Me voy a mi ratonera a llorar. Bueno, sigue jugando.']},
- {q:'¿Quieres que te diga qué estás haciendo mal?',yes:()=>{const hint=(window.HINTS_ALL||{})[game()];return [`Todo. Jajaja. No, en serio${status()?', vas en «'+status()+'»':''}.`,hint?'Mi consejo: '+hint:'Lee otra vez la regla de arriba. Ahí está el truco, te lo juro por mi queso.'];},no:['¿No quieres saber? Entonces vives feliz en la ignorancia. Como yo.']},
+ {q:'¿Quieres que te diga qué estás haciendo mal?',yes:()=>{const hint=(window.HINTS_ALL||{})[game()];return [`Todo. Jajaja. No, en serio${status()?', vas en «'+status()+'»':''}.`,hint?'Mi consejo: '+hint:'Lee otra vez la regla de arriba. Ahí está el truco, te lo juro por mi queso.'];},no:['¿No quieres saber? Respetable. Los grandes héroes también entran a ciegas a las mazmorras.']},
  {q:'¿Te rindes? Te doy el regalo ya mismo.',trap:true,no:['Bien hecho. Eso era una trampa. Y tú la esquivaste. Qué rabia.']}];
 function maybeOffer(){if(window.__NOOFFER)return;const cur=C().cur;if(!cur||!started()||busy())return;const d=cur.d;const st=C().state||{};if(offered[d]||(st.easy&&st.easy[d]))return;
   const fails=(st.fails&&st.fails[d])||0,stuck=Date.now()-lastIn>20000,struggling=Date.now()-lastBadBurst<15000;

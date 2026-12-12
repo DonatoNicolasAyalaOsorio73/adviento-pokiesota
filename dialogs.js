@@ -7,7 +7,7 @@ window.DLG={
  runner:{intro:['El hámster del pueblo quiere correr la gran maratón navideña.','Toca para saltar. Si tocas otra vez en el aire, salta doble. Desliza hacia abajo para agacharte bajo los pájaros.','Hay cuatro paisajes y una bandera de control cada 250 metros. Los pozos no perdonan. Corre, pequeña bola de pelos.'],
    ok:['¡Qué salto! Parece un hámster olímpico.','Semilla para la bolsa.','Va como un rayo con cachetes.'],
    bad:['¡Pum! Directo a la roca. Jajaja.','El hámster dice que fue culpa tuya.','Eso dolió hasta aquí.'],
-   win:['¡Mil metros! El hámster está agotado pero feliz. Igual que yo viéndote jugar.']},
+   win:['¡Mil metros! El hámster está agotado pero feliz. Hay héroes que corren por menos.']},
  darkmaze:{intro:['Este laberinto se apaga de noche, y algo vive aquí adentro…','Primero busca la llave. Sin ella no podrás abrir la jaula del gato negro.','Las sombras te siguen si te ven de cerca. Las púas suben y bajan con su propio ritmo. Hay más de un camino: úsalos.'],
    ok:['¡La llave! Ahora busca al gatito.','Bien, sigue así. No mires atrás.'],
    bad:['Te atrapó una sombra. Jajaja… perdón, qué miedo.','¡Las púas! Ve más despacio, aventurera.','Esa sombra te estaba esperando. Qué grosera.'],
@@ -123,7 +123,7 @@ D.wordle.ev={row:[d=>d.g>=3?`¡${d.g} verdes! Ya casi la tienes.`:d.g?`${d.g} ve
 window.GEN={
  ok:['Bien.','Eso.','Así se hace.','Muy bien, sigue.','Te estoy viendo y me gusta.','Hmm, nada mal.','Correcto. Qué rabia.','Bien jugado, aventurera.'],
  bad:['Jeje.','Uy.','Jajaja, perdón.','Eso no.','Casi.','Lo vi todo.','Respira.','Se te fue esa.'],
- streakbad:['Tres seguidas… jajaja, respira.','Ok, ya me reí suficiente. Bueno, no. Mira mis bíceps mientras lo intentas otra vez.','Psst… por un queso te ayudo. Piénsalo.','¿Y si me sobornas con un queso? Digo, nada más.','Así no, Pokiesota. Así no.'],
+ streakbad:['Tres seguidas… jajaja, respira.','Ok, ya me reí suficiente. Bueno, casi. Inténtalo otra vez; esta vez te miro en silencio.','Psst… por un queso te ayudo. Piénsalo.','¿Y si me sobornas con un queso? Digo, nada más.','Así no, Pokiesota. Así no.'],
  streakgood:['Cinco seguidas. Estás en racha.','Imparable. Me estás asustando.','¿Quién te enseñó a jugar así?']};
 window.BRIBE={ice:{o:{bonusMoves:3},d:'tres movimientos extra'},catcats:{o:{time:52},d:'12 segundos extra'},runner:{o:{lives:5},d:'dos vidas extra'},darkmaze:{o:{lives:6,ghosts:2},d:'más vidas y una sombra menos'},dnd:{o:{potBonus:2},d:'dos pociones extra'},beads:{o:{lives:5},d:'dos vidas extra'},match3:{o:{moves:28},d:'seis movimientos extra'},monkeys:{o:{lives:6},d:'dos vidas extra'},rhythm:{o:{need:.62},d:'una meta más baja'},breakout:{o:{lives:6},d:'dos vidas extra'},minesweeper:{o:{shields:2},d:'un escudo más'},simon:{o:{len:8},d:'una nota menos'},wordle:{o:{tries:8},d:'dos intentos extra'},shield:{o:{lives:6},d:'dos vidas extra'},g2048:{o:{goal:256},d:'una meta de 256'},memory:{o:{errors:16},d:'más errores permitidos'}};
 })();
@@ -167,7 +167,7 @@ window.PRANKS={
  match3:['Revolví todos los chocolates y me comí un movimiento. Ñam. Ya casi ganabas, ¿no?','Ay, me tropecé con la mesa de los chocolates. Todo cambió de lugar. Jejeje.'],
  breakout:['¡Pegué cinco máscaras nuevas con pegante! Ya casi rompías todas. Jajaja.','Ups, traje más máscaras de la bodega. Pensé que te gustaban.'],
  shield:['¡Contraté cuatro flechas extra! Desde todos los lados. Jajaja, ya casi ganabas.','Le dije a los arqueros que tiraran todo junto. Por diversión. Mía.'],
- monkeys:['¡Tormenta de copos! Fui yo. Ya casi llenabas a los monos. Jijiji.','Sacudí la nube. Llueven copos. Perdón. Mentira.'],
+ monkeys:['¡Tormenta de copos! Fui yo. Ya casi llenabas a los monos. Jijiji.','Sacudí la nube. Llueven copos. Ahora sí es una tormenta digna de leyenda.'],
  darkmaze:['¡Cambié al gato de jaula! Ya lo tenías… jajaja. Ahora está más lejos. Sigue la luz rosada.','Psst… el gato no está donde lo dejaste. Le pagué con queso para que se moviera.'],
  dnd:['Ups… se me cayó una poción encima del enemigo. Ya casi lo vencías. Jajaja, qué torpe soy.','Le di una curita al monstruo. Me dio penita. Bueno, me dio risa.'],
  g2048:['¡Te dejé dos lingotes de regalo! Justo cuando ibas tan bien. Jajaja.','Llené un poquito el tablero. Para que no te aburras.']};
@@ -176,7 +176,7 @@ D.rushhour.ev=Object.assign(D.rushhour.ev||{},{move:[d=>`Movimiento ${d.n}. El m
 D.sokoban.ev={push:['Empujaste el queso. La rata aplaude.','Queso empujado. Muy bien, muy bien.','Ese queso rueda con estilo.'],placed:['¡Queso en su sitio! La rata hizo un bailecito.','Uno menos. La fondue se acerca.'],corner:['Uy… ese queso quedó en una esquina. De ahí no sale ni con oración. Deshacer, deshacer.','Ese queso está atrapado para siempre. Bueno, hasta que deshagas.'],undo:['Deshacer: el botón de la gente sabia. Y de la gente que se equivoca.','Volvemos en el tiempo. Como en las películas.','Otra vez deshacer. No te juzgo. Bueno, un poquito.']};
 D.pipes.ev=Object.assign(D.pipes.ev||{},{half:['Ya brilla la mitad del bordado.','Vas bien. El sastre topo ya dejó de llorar.'],almost:['¡Casi todo conectado! Que no aparezca el gato… ojalá.','Faltan poquitas. El gato está mirando.']});
 D.watersort.ev={wrong:['Ahí no se puede. El slime se ofendió.','Los slimes no se mezclan. Son muy racistas de color.','Ese tubo dijo que no.'],tube:['¡Tubo completo! Brilla bonito.','Un color listo. La bruja te aplaude con sus verrugas.'],undo:['Deshacer otra vez. El slime se ríe.','La bruja dice que deshacer es de cobardes. Yo digo que es de listas.'],stuck:['Mmm… ¿y ahora qué? Usa el tubo vacío.']};
-D.rhythm.ev={streak:['¡Diez seguidas! El chef está llorando de emoción.','Qué ritmo, mi reina. ¿Bailas así en la casa?'],miss:['Fallaste cinco. El flan se está desinflando.','Jajaja, te perdiste. Escucha el bombo.'],half:['Mitad de la canción. Ahora se pone rápida. Mentira. Bueno, un poco.']};
+D.rhythm.ev={streak:['¡Diez seguidas! El chef está llorando de emoción.','Qué ritmo, mi reina. ¿Bailas así en la casa?'],miss:['Fallaste cinco. El flan se está desinflando.','Jajaja, te perdiste. Escucha el bombo.'],half:['Mitad de la canción. Lo que viene es más rápido. Avisada quedas.']};
 D.minesweeper.ev={flag:['Bandera puesta. Ojalá tengas razón.','Muy segura con esa bandera. Veremos.'],big:['¡Se abrió un montón! Qué satisfacción.','Eso fue un buen hueco. La granjera aplaude.'],shield:['¡El escudo te salvó! Tenías una semilla debajo del dedo.']};
 D.nonogram.ev={row:['¡Fila completa! Se pone verde y todo.','Otra línea lista. El dibujo empieza a aparecer.','Así se pinta, artista.']};
 D.g2048.ev=Object.assign(D.g2048.ev||{},{m64:['¡Lingote de 64! Ya tienes para un chocolate.'],m128:['¡128! El banquero pingüino se pone nervioso.'],m256:['¡256! Mitad del camino. No lo sueltes de la esquina.'],undo:['Deshacer. El duende se ríe desde la bóveda.'],full:['El tablero está lleno. Esto se puso feo. Jajaja.']});
@@ -192,7 +192,7 @@ D.wordle.ev=Object.assign(D.wordle.ev||{},{short:['Faltan letras. Son cinco, con
 window.DLG.adv6={intro:['Hoy hay una aventura de verdad, en 3D, con tu propio personaje.','Explora, salta, empuja cajas y habla con la Hada. Con mucha purpurina, como debe ser.'],
  win:['¡Estuche completo! Eso fue digno de una heroína de leyenda. Con capucha de gato, eso sí.'],
  ev:{bead:['¡Un cartucho! Brilla casi tanto como tú. Casi.','Otra más. El búho coleccionista del pueblo estaría orgulloso.','Esa estaba escondida. Tienes ojo de detective. O suerte. Probablemente suerte.','Vas bien. No te lo digo mucho porque se te sube a la cabeza.','Cartucho recogido. El museo del búho la habría querido.','¡Tururú tururú! Sonido de cofre abierto. Imagínalo.'],
-  drawer_found:['¡Estaba en el cajón! La Hada guarda todo ahí. Como mi abuela.'],drawer_empty:['Cajón vacío. Solo hay hilo, un botón y una galleta de 2019.','Nada. Bueno, una media sin par. Sigue buscando.','Vacío. Como mi nevera los domingos.'],
+  drawer_found:['¡Estaba en el cajón! El lugar más obvio del reino, y por eso nadie lo revisa.'],drawer_empty:['Cajón vacío. Solo hay hilo, un botón y una galleta de 2019.','Nada. Bueno, una media sin par. Sigue buscando.','Vacío. Como mi nevera los domingos.'],
   cushion_found:['¡Debajo del cojín! El lugar donde se esconde todo lo importante. Y lo perdido.'],cushion_empty:['Debajo del cojín solo había una moneda de 1987 y migas de sospechosa procedencia.','Nada aquí. Pero el sofá está comodísimo. No te quedes dormida.'],
   cat_tired:['¡El gato se cansó! Ahora, rápido, antes de que recupere el aliento.','Botones está jadeando. Es tu momento. Sin crueldad, eh.'],
   push:['Empujando cajas como en un templo antiguo. Solo falta la música dramática.','Fuerza de montaña detectada. Esos brazos no los entrené yo.'],high:['¡Qué altura! Desde ahí se ve mi casa. Bueno, mi ratonera.','Muy alto. No mires abajo. Ok, ya miraste.'],
@@ -213,11 +213,11 @@ D.adv9={intro:['Hoy toca plaza, nieve y una nube ladrona. Lo normal en este pueb
   gust:['¡Ventarrón! Agárrate la capucha.','Ráfaga de viento. Si sales volando, salúdame desde arriba.','El viento sopla de lado. Muy maleducado.']})};
 D.adv11={intro:['Laboratorio de bruja. No toques nada que burbujee. Bueno, sí, pero con cuidado.'],win:['¡El Corazón del Océano! Hasta yo quiero apretarlo.'],
  ev:Object.assign({},COM,{take_ok:['Buena elección. O suerte. Veremos en el caldero.','Lo tienes. Llévalo al caldero sin tropezarte, por favor.'],take_hongo:['¿Un hongo apestoso? Huele a mis medias. No creo que sea parte del slime.'],take_pluma:['Una pluma de cuervo. Muy dramática. ¿Muy de la receta? Lo dudo.'],take_ojo:['¿Ojo de sapo? Te está mirando. Yo lo devolvería.'],take_queso:['¡MI QUESO NO! Bueno… si lo echas al caldero, nunca te lo perdono.'],
-  brew_ok:['¡Bien! El caldero hizo «blub» de felicidad.','Correcto. La bruja asiente con cara de orgullo y un poquito de envidia.','Ingrediente aceptado. El caldero ya huele a mar.'],putback:['Lo devolviste a su sitio. Ordenada. Me gusta.'],blob:['¡Atrapado! Este pedacito de slime chilló como mi tía.','Uno menos. El slime pide clemencia.','¡Lo tienes! Está pegajoso, pero es tuyo.']})};
+  brew_ok:['¡Bien! El caldero hizo «blub» de felicidad.','Correcto. La bruja asiente con cara de orgullo y un poquito de envidia.','Ingrediente aceptado. El caldero ya huele a mar.'],putback:['Lo devolviste a su sitio. Ordenada. Me gusta.'],blob:['¡Atrapado! Este pedacito de slime chilló como si fuera el jefe final. No lo era.','Uno menos. El slime pide clemencia.','¡Lo tienes! Está pegajoso, pero es tuyo.']})};
 D.adv14={intro:['Granja, cuervos y sandías. Hoy eres granjera. Y espantapájaros. Las dos cosas.'],win:['¡Cosecha perfecta! Los cuervos se fueron a otra granja a llorar.'],
  ev:Object.assign({},COM,{seeds:['Semillas en mano. Ahora a sembrar, campesina de capucha.'],well:['Regadera llena. No la riegues sobre mí, por favor.'],harvest:['¡Una sandía! Pesa como mi conciencia.','Cosechada. Llévala a la carreta antes de que te la comas.'],deliver:['¡A la carreta! El mercado ya te está esperando.','Otra sandía en la carreta. La granjera hasta lloró. De felicidad, creo.'],
   crow:['¡Viene un cuervo! Corre hacia él antes de que pique.','Cuervo a la vista. Tiene cara de ladrón profesional.','Llegó otro cuervo. Estos tienen grupo de chat.'],crow_ate:['El cuervo picoteó la planta y se encogió. Mala noticia para la planta. Buena para el cuervo.','¡Ay! Le quitó un pedazo. Riega otra vez y no lo dejes volver.'],crow_scared:['¡Huyó! Se fue graznando insultos en idioma cuervo.','¡Fuera, cuervo! Así se hace.']})};
-D.adv19={intro:['Esta noche arreamos ovejas soñadoras. Silencio… bueno, más o menos.'],win:['Todas duermen. Shh. Yo también me voy a dormir. Mentira, voy a comer queso.'],
+D.adv19={intro:['Esta noche arreamos ovejas soñadoras. Silencio… bueno, más o menos.'],win:['Todas duermen. Shh. Hasta las ovejas saben cuándo una misión terminó.'],
  ev:Object.assign({},COM,{sheep:['¡Una oveja dormida! Ya ronca. Qué ternura.','Otra al corral. Las ovejas te adoran. Bueno, te temen. Pero con cariño.','¡Esa entró solita! Bueno, la empujaste. Pero con estilo.'],nightmare:['¡Una pesadilla te tocó! Ese escalofrío fue real. Te quitó ocho segundos.','¡Uy! La pesadilla te asustó. Yo también grité, pero por dentro.','Te atrapó una pesadilla. Tranquila, solo son nubes con mala actitud.']})};
 D.words={intro:['Hoy toca juego de palabras. Yo solo sé decir «queso», así que te toca a ti.'],win:['¡Los tres espejos limpios! Vocabulario de reina.'],
  ev:{word:['¡Palabra encontrada! El espejo brilla.','Otra más. Tienes diccionario en la cabeza.','Esa estaba escondida. Bien visto.','El vapor retrocede. Te tiene miedo.'],bonus:['Palabra extra. Te regalaron diez segundos. Yo no te regalo nada, pero aplaudo.'],wordbad:['Eso no existe. Lo inventaste. Lo sé porque yo hago lo mismo.','El espejo dijo que no. Y el espejo nunca miente.'],hint:['Pista comprada. Veinte segundos menos. El conocimiento cuesta.','Otra pista. A este paso el espejo te va a cobrar arriendo.']}};
@@ -244,32 +244,32 @@ window.DLG.dial.intro=['Una nevera de limonada con tres candados y acertijos de 
 
 /* ===== Día 2 · El carnaval de la máscara errante ===== */
 (function(){const D=window.DLG,COM=D.adv19&&D.adv19.ev?{time60:D.adv19.ev.time60||[]}:{};
-D.adv2={intro:['Carnaval, faroles y una máscara con forma de corazón que muerde. Como un primer amor, pero con plumas.','Hoy toca aventura. Yo me quedo cuidando las crispetas.'],
- win:['¡Máscara calmada y carnaval salvado! Ese corazón ahora es tuyo. Cuídalo, que muerde poquito.','Ganaste. La máscara ya no vuela, ya no muerde, ya no grita. Igualita a mí después del almuerzo.'],
+D.adv2={intro:['Carnaval, faroles y una máscara encantada suelta. Cuatro latidos que encontrar. Ningún mapa. Perfecto.','Hoy la aventura es en la plaza. Yo vigilo desde aquí… desde una distancia prudente.'],
+ win:['¡Máscara calmada y carnaval salvado! Ese corazón ahora es tuyo. Ya no muerde. Casi nunca.','Cuatro latidos, tres atrapadas y ni un farol fuera de lugar… bueno, alguno. La leyenda no tiene por qué saberlo.'],
  ev:Object.assign({},COM,{
-  latido:[d=>d.tag==='roof'?'¡Latido del toldo! Saltaste sobre cajas de feria como si fuera tu trabajo. Tu seguro médico respira.':null,
-   d=>d.tag==='tower'?'¡Latido de la torre del reloj! Desde ahí arriba se ve todo el carnaval. Y tu peinado, que está terrible.':null,
-   d=>d.tag==='kids'?'Los niños te dieron su latido. Ni yo me dejo atrapar tan fácil. Bueno, sí.':null,
-   d=>d.tag==='lanterns'?'¡El latido salió de la fuente! Los faroles cantaron y todo. Qué espectáculo tan cursi. Me encantó.':null,
-   d=>d.n===3?'Tres latidos. Falta uno. Lo dice el contador, no yo, pero yo lo repito con más drama.':null,
-   d=>d.n===4?'¡Los cuatro! Escucho un latido enojado allá arriba… ay, mamá.':null],
-  kid:[d=>d.n===1?'¡Atrapaste al primer niño enmascarado! Se quitó la máscara y era… otro niño. Qué decepción.':null,
-   d=>d.n===2?'Van dos niños. El tercero se está escondiendo mal, por cierto. Igual que yo en las fiestas.':null,
-   d=>d.n===3?'¡Los tres! Ahora te deben un favor. Y un dulce. Y un latido.':null],
-  kids_done:['Los niños dejaron un latido junto a la carpa de rayas. Corre antes de que se arrepientan.'],
-  lantern_ok:[d=>d.n===1?'¡Primer farol encendido! El sol sale primero, como dice la canción. Y como tú nunca, a las siete de la mañana.':null,
-   d=>d.n===2?'Dos faroles. Va tomando forma la canción. Yo la tarareo mal, pero con sentimiento.':null,
-   d=>d.n===3?'Tres faroles. Uno más y la fuente explota de alegría. No literalmente. Espero.':null],
-  lanterns_done:['¡Los cuatro faroles! La fuente brilla y escupió un latido. Las fuentes de este pueblo tienen muchos secretos.'],
-  lantern_bad:[d=>`¿El farol ${d.c||'ese'}? No, no, no. Se apagaron todos. La canción no dice eso. La canción dice sol, hoja, corazón y cielo.`,
-   d=>`Farol ${d.c||'equivocado'}. Los cuatro se apagaron de la vergüenza. Pregúntale al Mascarero la canción completa.`],
-  mask_aim:['¡Círculo rojo! Sal de ahí. ¡Sal de ahí!','La máscara te está apuntando. Muévete, que esa mirada no es de amor.','Va a caer en picada. Corre hacia un lado como si te debiera plata.'],
-  mask_stuck:['¡Se clavó en el suelo! Corre y atrápala, ¡ya!','Quedó atorada como yo en la puerta del refri. ¡Atrápala!','Está clavada y aturdida. Es tu momento. Corre.'],
-  dive_hit:['¡Te cayó encima! Te quitó diez segundos y la dignidad. La dignidad no vuelve.','Ese picotazo dolió hasta acá. Sal del círculo rojo apenas lo veas, por favor.','Te quedaste quieta debajo de la máscara. Valiente. Muy tonto, pero valiente.'],
-  mask_escape:['Se soltó y volvió a volar. Tenías que correr hacia ella, no mirarla con ternura.','Se escapó. La próxima vez que se clave, corre más. Yo te grito desde aquí.'],
-  mask_hit:[d=>d.n===1?'¡Primera atrapada! La máscara chilló. Le dolió el orgullo, no la cara.':null,d=>d.n===2?'¡Dos! Ya está mareada. Una más y se calma. Ahora va más rápido, ojo.':null],
-  mask_calm:['¡La tercera! Se está encogiendo… se está calmando… ¡es un pin! Qué final tan tierno. Lloré. Mentira. Sí.'],
-  time60:['¡Queda un minuto! El sol del carnaval ya casi se esconde. Corre, corre.','Un minuto. La máscara lo sabe y se está riendo. Yo también, pero de nervios.']})};
+  latido:[d=>d.tag==='roof'?'¡Latido del toldo! Escalar cajas de feria no figura en ningún manual de héroes. Ahora sí.':null,
+   d=>d.tag==='tower'?'¡Latido de la torre del reloj! Desde allá arriba se ve todo el carnaval… y lo lejos que quedó el suelo.':null,
+   d=>d.tag==='kids'?'Los niños entregaron su latido. Perdieron a las escondidas contra una heroína. No es vergüenza, es tradición.':null,
+   d=>d.tag==='lanterns'?'¡La fuente soltó un latido! Los faroles cantaron, el agua brilló. Este pueblo esconde sus secretos con mucho estilo.':null,
+   d=>d.n===3?'Tres latidos. El cuarto te está esperando. Los latidos son pacientes; la máscara, no.':null,
+   d=>d.n===4?'¡Los cuatro latidos! Escucha… algo allá arriba acaba de enojarse.':null],
+  kid:[d=>d.n===1?'¡Primer niño atrapado! Detrás de la máscara había… un niño. Los misterios de este pueblo tienen límites.':null,
+   d=>d.n===2?'Van dos. El tercero cree que no lo has visto. Déjalo creerlo un segundo más.':null,
+   d=>d.n===3?'¡Los tres! Las escondidas terminaron. Ellos pierden, tú ganas un latido. Así funciona el reino.':null],
+  kids_done:['Los niños dejaron su latido junto a la carpa de rayas. Ve antes de que cambien las reglas del juego.'],
+  lantern_ok:[d=>d.n===1?'Primer farol encendido. El sol sale primero, como dice la canción. Bien leído.':null,
+   d=>d.n===2?'Dos faroles. La canción va por buen camino. No improvises ahora.':null,
+   d=>d.n===3?'Tres faroles. Uno más y la plaza entera se ilumina. Sin presión.':null],
+  lanterns_done:['¡Los cuatro faroles! La fuente responde con un latido. Algunas puertas no se abren con espadas, sino con canciones.'],
+  lantern_bad:[d=>`¿El farol ${d.c||'ese'}? Se apagaron todos. La canción era clara: sol, hoja, corazón, cielo. El orden importa en los acertijos antiguos.`,
+   d=>`Farol ${d.c||'equivocado'}. Los cuatro se apagaron, como ofendidos. Pregúntale al Mascarero la canción completa.`],
+  mask_aim:['¡Círculo rojo! Sal de ahí.','La máscara te tiene en la mira. Muévete.','Va a caer en picada. Un paso al costado basta… si lo das ahora.'],
+  mask_stuck:['¡Se clavó en el suelo! Es tu oportunidad, ¡atrápala!','Está atorada y aturdida. Los jefes siempre dejan una apertura. Esa es.','¡Ahora! Antes de que recuerde que sabe volar.'],
+  dive_hit:['Te cayó encima. Diez segundos menos. El círculo rojo no era decoración.','Esquivar consiste en no estar donde cae el golpe. Lo dejo como apunte.','Recibiste la picada de lleno. Valiente, sí. Táctico, no tanto.'],
+  mask_escape:['Se soltó y volvió a volar. La apertura dura poco; la próxima vez, corre apenas se clave.','Escapó. Los jefes perdonan una vez. Dos, ya es costumbre.'],
+  mask_hit:[d=>d.n===1?'¡Primera atrapada! La máscara chilla. Le dolió más el orgullo que las plumas.':null,d=>d.n===2?'¡Dos! Ya está mareada y ahora atacará más rápido. Así se ponen los jefes al final.':null],
+  mask_calm:['¡La tercera! Se encoge, se calma… y queda convertida en pin. Los jefes de este reino tienen finales muy elegantes.'],
+  time60:['Un minuto. El sol del carnaval está por esconderse.','Queda un minuto. La máscara también lo sabe.']})};
 window.QUEST[13]=[['Mascarero','¡Pokiesota! Corre, entra al carnaval. Mi máscara del corazón errante se escapó del taller… y está de mal humor.']];
 window.BRIBE.adv2={o:{time:600},d:'dos minutos extra'};
 window.PUNISH&&(window.PUNISH.adv2={time:390});
