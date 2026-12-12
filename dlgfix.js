@@ -66,4 +66,4 @@ D.catcats.ev.decoy=[d=>d.kind==='duck'?'¡Era un pato de goma! Hace cuac, no mia
 D.catcats.ev.dog=[d=>`¡Jajaja, era el perro! Menos cinco. Te quedan ${d.score}.`,'Ese perro ahora te mira feo. Y tú con cinco pegatinas menos.','El perro dice «grr». Yo digo «jajaja».'];
 })();
 (function(){/* orden de regalos ajustado (12 dic): el escudo pasa al 15, la mantequilla al 16, las palabras al 18 y el lingote al 21 */
-const Q=window.QUEST;if(!Q)return;const sw=(a,b)=>{const t=Q[a];Q[a]=Q[b];Q[b]=t;if(Q[a]===undefined)delete Q[a];if(Q[b]===undefined)delete Q[b];};sw(15,18);sw(16,21);})();
+const Q=window.QUEST;if(!Q)return;const sw=(a,b)=>{const t=Q[a];Q[a]=Q[b];Q[b]=t;if(Q[a]===undefined)delete Q[a];if(Q[b]===undefined)delete Q[b];};sw(15,18);sw(16,21);sw(1,13);sw(3,14);sw(5,15);sw(6,16);})();
