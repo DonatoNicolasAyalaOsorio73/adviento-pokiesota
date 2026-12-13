@@ -128,11 +128,11 @@ function levelMask(w){const{T,scene,M,mesh,grp,rbox,sph,solid,acts,HS,cx}=w;cons
   const PC=[X3,-.6],SLOTS=[...Array(6)].map((_,i)=>{const a=i/6*TT-Math.PI/2;return[PC[0]+Math.cos(a)*3.1,PC[1]+Math.sin(a)*2.6];});
   SLOTS.forEach(([x,z])=>{mesh(new T.CylinderGeometry(.42,.5,.7,20),M('#c8b8e8'),x,.35,z);mesh(new T.CylinderGeometry(.47,.47,.08,20),M('#ffd166',{metalness:.6}),x,.72,z,scene,false);solid(x,z,.8,.8,.7);});
   const hatMat=PK?null:null;
-  const hats=SLOTS.map((p,i)=>{const g=grp(p[0],.76,p[1]);const c=mesh(new T.ConeGeometry(.55,1.3,24),M(['#ff6fae','#7cf0ff','#ffd166','#8ef0a8','#b388ff','#ff9a45'][i],{roughness:.45}),0,.65,0,g);mesh(new T.TorusGeometry(.5,.07,8,24),M('#fff6e0'),0,.08,0,g).rotation.x=Math.PI/2;mesh(sph(.12),M('#fff6e0'),0,1.33,0,g);
+  const hats=SLOTS.map((p,i)=>{const g=grp(p[0],.76,p[1]);const c=mesh(new T.ConeGeometry(.55,1.3,24),M('#8a5cd6',{roughness:.45}),0,.65,0,g);mesh(new T.TorusGeometry(.5,.07,8,24),M('#fff6e0'),0,.08,0,g).rotation.x=Math.PI/2;mesh(sph(.12),M('#fff6e0'),0,1.33,0,g);
     return{g,slot:i};});
   const smallMask=makeHeartMask(w,.36);smallMask.visible=false;scene.add(smallMask);
   const SH={round:0,stage:'idle',t:0,under:0,swaps:[],cur:null,picks:0};
-  const ROUNDS=[{n:5,d:.72},{n:8,d:.56},{n:11,d:.44}];
+  const ROUNDS=[{n:8,d:.4},{n:12,d:.3},{n:16,d:.22}];
   function shellRound(){const R0=ROUNDS[SH.round];SH.stage='show';SH.t=0;SH.under=hats[Math.floor(R(0,6))%6];SH.swaps=[];
     for(let k=0;k<R0.n;k++){let a=Math.floor(R(0,6))%6,b=Math.floor(R(0,5))%6;if(b>=a)b++;SH.swaps.push([a,b]);}
     hats.forEach(hh=>{hh.g.position.set(SLOTS[hh.slot][0],.76,SLOTS[hh.slot][1]);});
@@ -179,11 +179,12 @@ function levelMask(w){const{T,scene,M,mesh,grp,rbox,sph,solid,acts,HS,cx}=w;cons
     setTimeout(()=>G.dialog([{who:'Mascarero',t:'¡Los cuatro latidos! Escucha… ¡ahí está!'},'La máscara se acerca a los latidos y… se los está tragando. Uno por uno. Eso no estaba en el plan.',
       {who:'Mascarero',t:'¡Huyó hacia el callejón de los espejos! Lo vigilan mis viejos centinelas de máscara oscura. Si te ven, te devuelven a la entrada.'},
       {who:'Mascarero',t:'Escóndete detrás de las cajas, junta las tres cintas doradas y la reja se abrirá.'},'Sigilo. Lo único que nunca enseñan en la escuela de héroes y lo que más se usa.'],{mood:'shock',done:()=>{mask.visible=false;goZone(2);phase='alley';w.setObj('Junta las 3 cintas doradas (0/3)');}}),1400);}
-  function endAlley(){phase='cut2';G.dialog(['La reja se abrió. Al fondo se oye martillo, pegamento y una risa… es el taller del Mascarero.',
-      {who:'Máscara',t:'¡Je! ¿Me buscas? Estoy debajo de uno de estos sombreros. Adivina cuál.'},'Un juego de sombreros. Clásico. Mírala sin parpadear; las máscaras hacen trampa, pero no tan rápido como creen.'],
+  function endAlley(){phase='cut2';G.dialog(['La reja se abrió. Al fondo está el taller del Mascarero, donde nació la máscara. Tiene sentido que haya vuelto aquí a esconderse.',
+      {who:'Máscara',t:'¡Je! Este es mi taller. Aquí embrujé los sombreros de fiesta del Mascarero: todos iguales, todos míos. Me meto bajo uno y bailan para esconderme.'},
+      {who:'Máscara',t:'Encuéntrame tres veces y te dejo pasar. Falla y me río. Yo gano de las dos formas.'},'Seis sombreros idénticos y un hechizo de prisa. No mires los demás: elige uno con la vista y no lo sueltes.'],
       {mood:'cheer',done:()=>{goZone(3);phase='shell';SH.round=0;setTimeout(shellRound,900);}});}
   function endShell(){phase='cut3';smallMask.visible=true;
-    G.dialog([{who:'Máscara',t:'¡Tres veces! ¿Cómo…? ¡Basta de juegos! ¡Arriba, al campanario!'},'Se escapó por el techo. Y creció. Los jefes siempre crecen justo antes del final.',
+    G.dialog([{who:'Máscara',t:'¡Tres veces! ¿Cómo…? ¡Mi hechizo de sombreros nunca falla! ¡Basta de juegos! ¡Al campanario, donde nadie me alcanza!'},'Se escapó por la claraboya del techo, y con los cuatro latidos que se tragó, creció. Toca subir al campanario.',
       'Arriba ya no hay escondites. Esquiva el círculo rojo y atrápala cuando se clave. Ahora tiene trucos nuevos; te los iré contando.'],
       {mood:'shock',done:()=>{smallMask.visible=false;goZone(4);startBoss();}});}
   function startBoss(){phase='boss';mask.visible=true;mask.scale.setScalar(1.15);mask.position.set(X4,7,-1);B.mode='intro';B.t=0;B.hits=0;w.setObj(`Atrapa la máscara (0/${HITS})`);}
@@ -234,7 +235,7 @@ function levelMask(w){const{T,scene,M,mesh,grp,rbox,sph,solid,acts,HS,cx}=w;cons
       if(gateOpen&&gate.position.y>-3.3)gate.position.y-=dt*2.2;
       if(live&&phase==='alley'&&gateOpen&&HS.z<-13.4)endAlley();
       // ----- capítulo 3 -----
-      if(phase==='shell'){SH.t+=dt;const R0=ROUNDS[Math.min(2,SH.round)];const d=R0.d+EZ*.18;
+      if(phase==='shell'){SH.t+=dt;const R0=ROUNDS[Math.min(2,SH.round)];const d=R0.d+EZ*.1;
         if(SH.stage==='show'){smallMask.rotation.y=t*3;const s=SLOTS[SH.under.slot];if(SH.t<1.2)smallMask.position.y=3.2-(SH.t/1.2)*2.1;
           if(SH.t>1.6){SH.under.g.position.y=Math.max(.76,2.4-(SH.t-1.6)*4);}if(SH.t>2.2){smallMask.visible=false;SH.under.g.position.y=.76;SH.stage='swap';SH.t=0;SH.k=0;}}
         else if(SH.stage==='swap'){const [a,b]=SH.swaps[SH.k]||[0,0];const ha=hats.find(h=>h.slot===a),hb=hats.find(h=>h.slot===b);const f=Math.min(1,SH.t/d);
