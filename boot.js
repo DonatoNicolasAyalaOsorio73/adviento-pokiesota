@@ -45,13 +45,14 @@ let state={done:{},claimed:{},fails:{},mocked:{},easy:{},seen:{},punished:{},off
 try{const s=JSON.parse(localStorage.getItem('adv26')||'{}');if(s&&typeof s==='object')state=Object.assign(state,s);}catch(e){}
 function migrate(state){try{const prev={1:['catcats','runner','darkmaze','dnd','rushhour','adv6','match3','sokoban','adv9','monkeys','adv11','rhythm','breakout','adv14','words','clue','dial','shield','adv19','simon','ice','story','wordle','epic'],
     2:['breakout','runner','adv14','dnd','shield','ice','match3','sokoban','adv9','monkeys','adv11','rhythm','catcats','darkmaze','rushhour','adv6','dial','words','adv19','simon','clue','story','wordle','epic']};
-  const v=state.v||1;if(v>=5)return;const to=window.DAYMAP.order,K=['seen','fails','mocked','easy','punished','offered','bribe','cheese','pf','pranked'];
-  const swap1120=()=>{K.concat(['done','claimed','lock']).forEach(k=>{const o=state[k];if(!o)return;const a=o[11],b=o[20];delete o[11];delete o[20];if(b!==undefined)o[11]=b;if(a!==undefined)o[20]=a;});};
-  if(v===3||v===4){if(v===3){const d=to.indexOf('adv2')+1;K.forEach(k=>{if(state[k])delete state[k][d];});}swap1120();state.v=5;localStorage.setItem('adv26',JSON.stringify(state));return;}
+  const v=state.v||1;if(v>=6)return;const to=window.DAYMAP.order,K=['seen','fails','mocked','easy','punished','offered','bribe','cheese','pf','pranked'];
+  const swapD=(x,y)=>{K.concat(['done','claimed','lock']).forEach(k=>{const o=state[k];if(!o)return;const a=o[x],b=o[y];delete o[x];delete o[y];if(b!==undefined)o[x]=b;if(a!==undefined)o[y]=a;});};
+  if(v===5){swapD(4,7);state.v=6;localStorage.setItem('adv26',JSON.stringify(state));return;}
+  if(v===3||v===4){if(v===3){const d=to.indexOf('adv2')+1;K.forEach(k=>{if(state[k])delete state[k][d];});}swapD(11,20);swapD(4,7);state.v=6;localStorage.setItem('adv26',JSON.stringify(state));return;}
   const from=prev[v>=2?2:1].map(g=>g==='breakout'?'adv2':g);
   const cl={};Object.keys(state.claimed||{}).forEach(d=>{const g=from[d-1];if(g)cl[to.indexOf(g)+1]=state.claimed[d];});state.claimed=cl;
   for(let d=1;d<=24;d++){if(from[d-1]!==to[d-1]||to[d-1]==='adv2')K.forEach(k=>{if(state[k])delete state[k][d];});}
-  state.v=5;localStorage.setItem('adv26',JSON.stringify(state));}catch(e){}}
+  state.v=6;localStorage.setItem('adv26',JSON.stringify(state));}catch(e){}}
 migrate(state);
 const save=(o)=>{try{G.autoBackup&&G.autoBackup();localStorage.setItem('adv26',JSON.stringify(state));if(!(o&&o.quiet))localStorage.setItem('adv26ts',String(Date.now()));}catch(e){}if(!(o&&o.quiet))G.cloudSave&&G.cloudSave();};
 let startedAt=0,restarts=[],idleT=0,testMode=false,current=null,cleanups=[],won=false,gen=0;
@@ -91,7 +92,7 @@ const HOME_LINES=['¿Viste estos bíceps? Levanto quesos de veinte kilos antes d
 let talkT=0;
 function talk(text,m='',ms=3800){if(document.querySelector('.dlg'))return;let box=$('#talkbox');if(!box){box=h('div',{id:'talkbox',class:'talkbox'});box.innerHTML='<div class="tb-face buddy"></div><div class="tb-body"><span class="tb-name">DonaRta</span><p></p></div><i class="tb-next"></i>';box.querySelector('.tb-face').innerHTML=BUDDY;box.onclick=()=>box.classList.remove('show');document.body.append(box);}
   box.querySelector('p').textContent=text;box.querySelector('.tb-face').dataset.mood=m;box.classList.remove('show');void box.offsetWidth;box.classList.add('show');clearTimeout(talkT);talkT=setTimeout(()=>box.classList.remove('show'),ms);}
-G.talk=talk;G.ctl={apply:o=>{state=Object.assign({done:{},claimed:{},fails:{},mocked:{},easy:{},seen:{},punished:{},offered:{},bribe:{},cheese:{}},o||{});const ov=state.v||1;migrate(state);save({quiet:true});if(ov<5)G.cloudSave&&G.cloudSave();if(!$('#home').hidden)renderHome();},render:()=>{if(!$('#home').hidden)renderHome();},resetDayRaw:(st,d)=>{['pranked','pf','done','claimed','fails','mocked','easy','seen','punished','offered','bribe','cheese'].forEach(k=>{if(st[k])delete st[k][d];});},get cur(){return current},get won(){return won},get state(){return state},save:()=>save(),fresh:(a,d)=>fresh(a,d),sheet:(...a)=>sheet(...a),giftTrap:()=>giftTrap(),syncPause:()=>syncPause()};
+G.talk=talk;G.ctl={apply:o=>{state=Object.assign({done:{},claimed:{},fails:{},mocked:{},easy:{},seen:{},punished:{},offered:{},bribe:{},cheese:{}},o||{});const ov=state.v||1;migrate(state);save({quiet:true});if(ov<6)G.cloudSave&&G.cloudSave();if(!$('#home').hidden)renderHome();},render:()=>{if(!$('#home').hidden)renderHome();},resetDayRaw:(st,d)=>{['pranked','pf','done','claimed','fails','mocked','easy','seen','punished','offered','bribe','cheese'].forEach(k=>{if(st[k])delete st[k][d];});},get cur(){return current},get won(){return won},get state(){return state},save:()=>save(),fresh:(a,d)=>fresh(a,d),sheet:(...a)=>sheet(...a),giftTrap:()=>giftTrap(),syncPause:()=>syncPause()};
 function dialog(pages,{mood:m='',done,skip=true}={}){if(!pages||!pages.length){done&&done();return;}const tb=document.getElementById('talkbox');if(tb)tb.classList.remove('show');
   const ov=h('div',{class:'dlg'}),face=h('div',{class:'buddy dlg-face'});face.innerHTML=BUDDY;face.dataset.mood=m;
   const p=h('p',{}),count=h('small',{class:'dlg-count'}),hint=h('small',{class:'dlg-hint'},'Toca para continuar');
