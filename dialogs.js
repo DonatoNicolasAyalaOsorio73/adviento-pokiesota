@@ -245,7 +245,7 @@ window.DLG.dial.intro=['Una nevera de limonada con tres candados y acertijos de 
 /* ===== Día 2 · El carnaval de la máscara errante ===== */
 (function(){const D=window.DLG,COM=D.adv19&&D.adv19.ev?{time60:D.adv19.ev.time60||[]}:{};
 D.adv2={intro:['Carnaval, faroles y una máscara encantada suelta. Cuatro latidos que encontrar. Ningún mapa. Perfecto.','Hoy la aventura es en la plaza. Yo vigilo desde aquí… desde una distancia prudente.'],
- win:['¡Máscara calmada y carnaval salvado! Ese corazón ahora es tuyo. Ya no muerde. Casi nunca.','Cuatro latidos, tres atrapadas y ni un farol fuera de lugar… bueno, alguno. La leyenda no tiene por qué saberlo.'],
+ win:['Cuatro capítulos, cinco atrapadas y un carnaval entero a salvo. Eso ya es una leyenda.','¡Máscara calmada y carnaval salvado! Ese corazón ahora es tuyo. Ya no muerde. Casi nunca.','Cuatro latidos, tres atrapadas y ni un farol fuera de lugar… bueno, alguno. La leyenda no tiene por qué saberlo.'],
  ev:Object.assign({},COM,{
   latido:[d=>d.tag==='roof'?'¡Latido del toldo! Escalar cajas de feria no figura en ningún manual de héroes. Ahora sí.':null,
    d=>d.tag==='tower'?'¡Latido de la torre del reloj! Desde allá arriba se ve todo el carnaval… y lo lejos que quedó el suelo.':null,
@@ -267,11 +267,25 @@ D.adv2={intro:['Carnaval, faroles y una máscara encantada suelta. Cuatro latido
   mask_stuck:['¡Se clavó en el suelo! Es tu oportunidad, ¡atrápala!','Está atorada y aturdida. Los jefes siempre dejan una apertura. Esa es.','¡Ahora! Antes de que recuerde que sabe volar.'],
   dive_hit:['Te cayó encima. Diez segundos menos. El círculo rojo no era decoración.','Esquivar consiste en no estar donde cae el golpe. Lo dejo como apunte.','Recibiste la picada de lleno. Valiente, sí. Táctico, no tanto.'],
   mask_escape:['Se soltó y volvió a volar. La apertura dura poco; la próxima vez, corre apenas se clave.','Escapó. Los jefes perdonan una vez. Dos, ya es costumbre.'],
-  mask_hit:[d=>d.n===1?'¡Primera atrapada! La máscara chilla. Le dolió más el orgullo que las plumas.':null,d=>d.n===2?'¡Dos! Ya está mareada y ahora atacará más rápido. Así se ponen los jefes al final.':null],
+  mask_hit:[d=>d.n===1?'¡Primera atrapada! La máscara chilla. Le dolió más el orgullo que las plumas.':null,d=>d.n===2?'¡Dos! Algo cambió en su mirada. Eso nunca es buena señal en un jefe.':null,d=>d.n===3?'¡Tres! Dos más. Ya no está tan segura de sí misma.':null,d=>d.n===4?'¡Cuatro! Le queda un último truco. Los jefes siempre guardan uno.':null],
+  chapter:[d=>d.n===2?'El callejón de los espejos. Cada espejo te devuelve la mirada. Los centinelas, también.':null,d=>d.n===3?'El taller del Mascarero. Huele a pegamento, pintura y trampa.':null,d=>d.n===4?'La azotea del campanario. Sin cajas, sin escondites, sin excusas.':null],
+  seen:['¡Te vieron! De vuelta a la última esquina segura. Los centinelas no tienen sentido del humor.','Visto. El cono amarillo era una pista bastante generosa, por cierto.','Te descubrieron. Espera a que te den la espalda; la paciencia también es un arma.','Otra vez a la entrada. El sigilo no consiste en correr frente a los guardias.'],
+  ribbon:[d=>d.n===1?'Primera cinta dorada. Brilla demasiado para un callejón tan oscuro, pero bueno.':null,d=>d.n===2?'Dos cintas. Una más y la reja no tendrá argumentos.':null,d=>d.n===3?'¡Las tres cintas! Escucha: la reja del fondo se está abriendo.':null],
+  gate_open:['La reja bajó. Al fondo está el taller. Cruza antes de que los centinelas cambien de turno.'],
+  shuffle_start:[d=>d.n===1?'Primera ronda. Lenta, casi amable. No te confíes.':null,d=>d.n===2?'Segunda ronda. Más rápida. Ojos en el sombrero, no en la máscara.':null,d=>d.n===3?'Última ronda. Si parpadeas ahora, mejor que sea con estilo.':null],
+  shell_pick:['Se detuvieron. ¿Cuál es? Acércate y levántalo.','Los sombreros quietos, la máscara escondida. Tu turno.'],
+  shell_ok:[d=>d.n===1?'¡La encontraste! La máscara frunce el ceño. Más rondas, más rápido.':null,d=>d.n===2?'¡Otra vez! Ya no le está pareciendo divertido su propio juego.':null,d=>d.n===3?'¡Tres de tres! Un ojo de halcón. La máscara está furiosa.':null],
+  shell_bad:['Sombrero vacío. Doce segundos menos y una máscara riéndose de ti desde algún lado.','Ese no era. Los sombreros se ven iguales, pero solo uno tiene la carcajada adentro.','Vacío. Vuelve a empezar la ronda; esta vez síguelo sin mirar los demás.'],
+  phase2:['Cuidado: ahora, cuando se suelte del suelo, dejará mini máscaras persiguiéndote. Corre en círculos; se cansan rápido.'],
+  phase3:['Último truco: al caer suelta ondas por el suelo. Salta cuando la onda llegue a tus pies.'],
+  minis:['¡Mini máscaras! No te dejes tocar. Duran poco, tú duras más.','Volvieron las mini máscaras. Corre en círculo hasta que se desvanezcan.'],
+  mini_hit:['Te alcanzó una mini máscara. Cinco segundos menos. Eran pequeñas, pero no lentas.','Mordisco de mini máscara. Corre en círculos; ellas giran peor que tú.'],
+  wave:['¡Onda! Salta cuando llegue a ti.'],
+  wave_hit:['La onda te alcanzó. Saltar la habría dejado pasar por debajo.','Te pasó por encima la onda. O tú por debajo. El resultado es el mismo: seis segundos menos.'],
   mask_calm:['¡La tercera! Se encoge, se calma… y queda convertida en pin. Los jefes de este reino tienen finales muy elegantes.'],
   time60:['Un minuto. El sol del carnaval está por esconderse.','Queda un minuto. La máscara también lo sabe.']})};
 window.QUEST[13]=[['Mascarero','¡Pokiesota! Corre, entra al carnaval. Mi máscara del corazón errante se escapó del taller… y está de mal humor.']];
-window.BRIBE.adv2={o:{time:600},d:'dos minutos extra'};
-window.PUNISH&&(window.PUNISH.adv2={time:390});
+window.BRIBE.adv2={o:{time:600},d:'más tiempo en cada capítulo'};
+window.PUNISH&&(window.PUNISH.adv2={time:410});
 window.PRANKS&&(window.PRANKS.adv2=['Jejeje, apagué los faroles para ver si te sabías la canción. ¿Te la sabías?']);
 })();

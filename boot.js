@@ -16,7 +16,7 @@ const DAYS=[
  {d:10,game:'monkeys',title:'Monitos Árticos',rule:'Atrapa 40 plátanos con el mono y esquiva copos y carámbanos. Solo 3 vidas y, a mitad del juego, el viento empuja todo. El plátano dorado da escudo.',opts:{goal:40,lives:3,haz:.28,spd:1.1,wind:1},prize:'Mini peluche del monito'},
  {d:11,game:'adv11',title:'El laboratorio de la Bruja Slime',rule:'Descifra los acertijos de la receta, echa los ingredientes correctos al caldero y atrapa el slime cuando intente escaparse.',opts:{time:420},prize:'Squishy Corazón del Océano'},
  {d:12,game:'rhythm',title:'El flan crujiente',rule:'Toca cada carril justo cuando la miga cruce la línea. Necesitas 78%.',opts:{bpm:104,steps:96,need:.78},prize:'Squishy de flan'},
- {d:1,game:'adv2',title:'El carnaval de la máscara errante',rule:'Recupera los 4 latidos de cristal (toldo alto, escondidas, faroles y torre del reloj) y atrapa a la máscara corazón cuando se clave en el suelo. Tres veces.',opts:{time:480},prize:'Pin de la máscara'},
+ {d:1,game:'adv2',title:'El carnaval de la máscara errante',rule:'Aventura en 4 capítulos: latidos en la plaza, sigilo en el callejón de los espejos, sombreros en el taller y la máscara en la azotea. Tu avance se guarda al empezar cada capítulo.',opts:{time:480},prize:'Pin de la máscara'},
  {d:3,game:'adv14',title:'La granja de la Granjera Sandía',rule:'Siembra, riega, espanta a los cuervos y cosecha cuatro sandías para el Mercado de Invierno.',opts:{time:480},prize:'Squishy de sandía'},
  {d:18,game:'words',title:'Palabras en el espejo empañado',rule:'Forma palabras con las burbujas de jabón para limpiar los tres espejos mágicos de los baños termales.',opts:{time:240},prize:'Toalla para el cabello de Perro Canela'},
  {d:21,game:'clue',title:'El misterio del lingote de oro',rule:'Investiga el Banco del Polo: revisa cuartos, interroga sospechosos y descubre quién escondió el lingote, dónde y en qué.',opts:{time:330},prize:'Squishy de lingote de oro'},
@@ -45,12 +45,13 @@ let state={done:{},claimed:{},fails:{},mocked:{},easy:{},seen:{},punished:{},off
 try{const s=JSON.parse(localStorage.getItem('adv26')||'{}');if(s&&typeof s==='object')state=Object.assign(state,s);}catch(e){}
 function migrate(state){try{const prev={1:['catcats','runner','darkmaze','dnd','rushhour','adv6','match3','sokoban','adv9','monkeys','adv11','rhythm','breakout','adv14','words','clue','dial','shield','adv19','simon','ice','story','wordle','epic'],
     2:['breakout','runner','adv14','dnd','shield','ice','match3','sokoban','adv9','monkeys','adv11','rhythm','catcats','darkmaze','rushhour','adv6','dial','words','adv19','simon','clue','story','wordle','epic']};
-  const v=state.v||1;if(v>=4)return;const to=window.DAYMAP.order,K=['seen','fails','mocked','easy','punished','offered','bribe','cheese','pf','pranked'];
-  if(v===3){const d=to.indexOf('adv2')+1;K.forEach(k=>{if(state[k])delete state[k][d];});state.v=4;localStorage.setItem('adv26',JSON.stringify(state));return;}
+  const v=state.v||1;if(v>=5)return;const to=window.DAYMAP.order,K=['seen','fails','mocked','easy','punished','offered','bribe','cheese','pf','pranked'];
+  const swap1120=()=>{K.concat(['done','claimed','lock']).forEach(k=>{const o=state[k];if(!o)return;const a=o[11],b=o[20];delete o[11];delete o[20];if(b!==undefined)o[11]=b;if(a!==undefined)o[20]=a;});};
+  if(v===3||v===4){if(v===3){const d=to.indexOf('adv2')+1;K.forEach(k=>{if(state[k])delete state[k][d];});}swap1120();state.v=5;localStorage.setItem('adv26',JSON.stringify(state));return;}
   const from=prev[v>=2?2:1].map(g=>g==='breakout'?'adv2':g);
   const cl={};Object.keys(state.claimed||{}).forEach(d=>{const g=from[d-1];if(g)cl[to.indexOf(g)+1]=state.claimed[d];});state.claimed=cl;
   for(let d=1;d<=24;d++){if(from[d-1]!==to[d-1]||to[d-1]==='adv2')K.forEach(k=>{if(state[k])delete state[k][d];});}
-  state.v=4;localStorage.setItem('adv26',JSON.stringify(state));}catch(e){}}
+  state.v=5;localStorage.setItem('adv26',JSON.stringify(state));}catch(e){}}
 migrate(state);
 const save=(o)=>{try{G.autoBackup&&G.autoBackup();localStorage.setItem('adv26',JSON.stringify(state));if(!(o&&o.quiet))localStorage.setItem('adv26ts',String(Date.now()));}catch(e){}if(!(o&&o.quiet))G.cloudSave&&G.cloudSave();};
 let startedAt=0,restarts=[],idleT=0,testMode=false,current=null,cleanups=[],won=false,gen=0;
@@ -90,7 +91,7 @@ const HOME_LINES=['¿Viste estos bíceps? Levanto quesos de veinte kilos antes d
 let talkT=0;
 function talk(text,m='',ms=3800){if(document.querySelector('.dlg'))return;let box=$('#talkbox');if(!box){box=h('div',{id:'talkbox',class:'talkbox'});box.innerHTML='<div class="tb-face buddy"></div><div class="tb-body"><span class="tb-name">DonaRta</span><p></p></div><i class="tb-next"></i>';box.querySelector('.tb-face').innerHTML=BUDDY;box.onclick=()=>box.classList.remove('show');document.body.append(box);}
   box.querySelector('p').textContent=text;box.querySelector('.tb-face').dataset.mood=m;box.classList.remove('show');void box.offsetWidth;box.classList.add('show');clearTimeout(talkT);talkT=setTimeout(()=>box.classList.remove('show'),ms);}
-G.talk=talk;G.ctl={apply:o=>{state=Object.assign({done:{},claimed:{},fails:{},mocked:{},easy:{},seen:{},punished:{},offered:{},bribe:{},cheese:{}},o||{});const ov=state.v||1;migrate(state);save({quiet:true});if(ov<4)G.cloudSave&&G.cloudSave();if(!$('#home').hidden)renderHome();},render:()=>{if(!$('#home').hidden)renderHome();},resetDayRaw:(st,d)=>{['pranked','pf','done','claimed','fails','mocked','easy','seen','punished','offered','bribe','cheese'].forEach(k=>{if(st[k])delete st[k][d];});},get cur(){return current},get won(){return won},get state(){return state},save:()=>save(),fresh:(a,d)=>fresh(a,d),sheet:(...a)=>sheet(...a),giftTrap:()=>giftTrap(),syncPause:()=>syncPause()};
+G.talk=talk;G.ctl={apply:o=>{state=Object.assign({done:{},claimed:{},fails:{},mocked:{},easy:{},seen:{},punished:{},offered:{},bribe:{},cheese:{}},o||{});const ov=state.v||1;migrate(state);save({quiet:true});if(ov<5)G.cloudSave&&G.cloudSave();if(!$('#home').hidden)renderHome();},render:()=>{if(!$('#home').hidden)renderHome();},resetDayRaw:(st,d)=>{['pranked','pf','done','claimed','fails','mocked','easy','seen','punished','offered','bribe','cheese'].forEach(k=>{if(st[k])delete st[k][d];});},get cur(){return current},get won(){return won},get state(){return state},save:()=>save(),fresh:(a,d)=>fresh(a,d),sheet:(...a)=>sheet(...a),giftTrap:()=>giftTrap(),syncPause:()=>syncPause()};
 function dialog(pages,{mood:m='',done,skip=true}={}){if(!pages||!pages.length){done&&done();return;}const tb=document.getElementById('talkbox');if(tb)tb.classList.remove('show');
   const ov=h('div',{class:'dlg'}),face=h('div',{class:'buddy dlg-face'});face.innerHTML=BUDDY;face.dataset.mood=m;
   const p=h('p',{}),count=h('small',{class:'dlg-count'}),hint=h('small',{class:'dlg-hint'},'Toca para continuar');
@@ -105,7 +106,7 @@ let SAID=new Set();try{SAID=new Set(JSON.parse(localStorage.getItem('adv26said')
 const remember=t=>{SAID.add(t);try{localStorage.setItem('adv26said',JSON.stringify([...SAID].slice(-3000)));}catch(e){}};
 function fresh(pool,data={}){if(!pool)return null;const opts=shuffleA(pool.map(x=>{try{return typeof x==='function'?x(data):x;}catch(e){return null;}}).filter(Boolean)).filter(t=>!SAID.has(t));const t=opts[0];if(t)remember(t);return t||null;}
 function shuffleA(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-const BADEV=new Set(['dive_hit','lantern_bad','mask_escape','miss2','ignored','talkfail','stolen','waste','giftweird','perfect','bad','dog','fakedog','hurt','hit_bad','combolost','escape','streakbad','fumble','lost','wrong','near']);
+const BADEV=new Set(['seen','shell_bad','mini_hit','wave_hit','dive_hit','lantern_bad','mask_escape','miss2','ignored','talkfail','stolen','waste','giftweird','perfect','bad','dog','fakedog','hurt','hit_bad','combolost','escape','streakbad','fumble','lost','wrong','near']);
 const FREQ=new Set(['ok','bad','hit','push','move','slide','pair','flag','row','wrong','undo']);
 function watch(evt,data={}){if($('#play').hidden||won||!current)return;const now=Date.now();evCount[evt]=(evCount[evt]||0)+1;data.count=evCount[evt];
   if(FREQ.has(evt)){if(now-lastReact<6500||Math.random()>.4)return;}else if(now-lastReact<2200)return;
@@ -340,7 +341,7 @@ function open(){
     bc.onclick=()=>act(s=>{if(done){delete s.done[d];delete s.claimed[d];}else{s.done[d]=Date.now();s.seen=s.seen||{};s.seen[d]=1;}},done?`Día ${d} marcado sin completar`:`Día ${d} completado`);
     const br=h('button',{class:'adm-b'+(cl?' on':'')},cl?'✓ Reclamado':'Reclamar');
     br.onclick=()=>act(s=>{if(cl)delete s.claimed[d];else{s.claimed[d]=Date.now();s.done[d]=s.done[d]||Date.now();}},cl?`Reclamo del día ${d} quitado`:`Premio del día ${d} reclamado`);
-    const bx=h('button',{class:'adm-b warn'},'Reiniciar');bx.onclick=()=>act(s=>{const keepLock=s.lock[d];G.ctl.resetDayRaw(s,d);if(keepLock)s.lock[d]=keepLock;if(target==='este'&&d===24){try{localStorage.removeItem('adv26epic');localStorage.removeItem('adv26epic2');}catch(e){}}},`Día ${d} reiniciado`);
+    const bx=h('button',{class:'adm-b warn'},'Reiniciar');bx.onclick=()=>act(s=>{const keepLock=s.lock[d];G.ctl.resetDayRaw(s,d);if(keepLock)s.lock[d]=keepLock;if(target==='este'&&def.game==='adv2'){try{localStorage.removeItem('adv2cp');}catch(e){}}if(target==='este'&&d===24){try{localStorage.removeItem('adv26epic');localStorage.removeItem('adv26epic2');}catch(e){}}},`Día ${d} reiniciado`);
     ctr.append(lk,bc,br,bx);
     if(target==='este'){const bp=h('button',{class:'adm-b'},'Jugar');bp.onclick=()=>{ov.hidden=true;startGame(def);};const bg=h('button',{class:'adm-b'},'Ver premio');bg.onclick=()=>{ov.hidden=true;showPrize(def);};ctr.append(bp,bg);}
     if(st.fails[d])ctr.append(h('small',{class:'adm-f'},`${st.fails[d]} intentos fallidos`));
@@ -353,7 +354,7 @@ function open(){
   B('Bloquear días futuros',()=>act(s=>{for(let d=1;d<=24;d++){if(!(today>=d||today===0))s.lock[d]='lock';}},'Días futuros bloqueados'));
   B('Completar hasta hoy',()=>act(s=>{for(let d=1;d<=Math.max(0,today===0?24:today);d++){s.done[d]=s.done[d]||Date.now();}},'Completados hasta hoy'));
   const wipe=B('Borrar todo el progreso',()=>{if(!wipe.dataset.s){wipe.dataset.s=1;wipe.textContent='Toca otra vez para confirmar';setTimeout(()=>{if(wipe.isConnected){delete wipe.dataset.s;wipe.textContent='Borrar todo el progreso';}},3500);return;}
-    act(s=>{Object.keys(s).forEach(k=>{if(k!=='v')s[k]={};});if(target==='este'){try{['adv26said','adv26epic','adv26epic2'].forEach(k=>localStorage.removeItem(k));}catch(e){}SAID.clear();}},'Progreso borrado (queda copia para restaurar)');},'warn');
+    act(s=>{Object.keys(s).forEach(k=>{if(k!=='v')s[k]={};});if(target==='este'){try{['adv26said','adv26epic','adv26epic2','adv2cp'].forEach(k=>localStorage.removeItem(k));}catch(e){}SAID.clear();}},'Progreso borrado (queda copia para restaurar)');},'warn');
   box.append(h('h4',{class:'adm-sec'},'Todo a la vez'),glob);
   // copias de seguridad
   const bk=h('div',{class:'adm-bak'});const all=readBak().filter(x=>x.src===target).reverse();
