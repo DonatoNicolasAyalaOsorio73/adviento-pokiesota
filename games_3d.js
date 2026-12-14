@@ -186,11 +186,21 @@ function mount3D(cx,LEVEL){
     /* HUD y controles */
     const obj=h('div',{class:'a3-obj'});const prompt=h('div',{class:'a3-prompt'});wrap.append(obj,prompt);
     const joy=h('div',{class:'a3-joy'},h('div',{class:'a3-knob'}));const bA=h('button',{class:'a3-btn a'},'Acción'),bB=h('button',{class:'a3-btn b'},'Saltar');wrap.append(joy,bA,bB);
-    let jv={x:0,y:0},jid=null,j0=null;const knob=joy.firstChild,cv=rd.domElement;
-    cv.addEventListener('pointerdown',e=>{if(jid!==null)return;const r=wrap.getBoundingClientRect();jid=e.pointerId;j0=[e.clientX,e.clientY];joy.style.left=(e.clientX-r.left-55)+'px';joy.style.top=(e.clientY-r.top-55)+'px';joy.classList.add('on');try{cv.setPointerCapture(e.pointerId);}catch(_){}});
-    cv.addEventListener('pointermove',e=>{if(e.pointerId!==jid)return;let dx=e.clientX-j0[0],dy=e.clientY-j0[1];const L=Math.hypot(dx,dy),mx=45;if(L>mx){dx*=mx/L;dy*=mx/L;}knob.style.transform=`translate(${dx}px,${dy}px)`;jv={x:dx/mx,y:dy/mx};});
-    const jEnd=e=>{if(e.pointerId!==jid)return;jid=null;jv={x:0,y:0};knob.style.transform='';joy.classList.remove('on');};cv.addEventListener('pointerup',jEnd);cv.addEventListener('pointercancel',jEnd);
-    const keys={};const kd=e=>{keys[e.key.toLowerCase()]=1;if(e.key===' '){jump();e.preventDefault();}if(e.key==='Enter'||e.key.toLowerCase()==='e')act();};const ku=e=>{keys[e.key.toLowerCase()]=0;};
+    let jv={x:0,y:0},jid=null,j0=null,jLast=0;const knob=joy.firstChild,cv=rd.domElement;
+    /* joystick a prueba de trabas: se suelta con cualquier señal de que el dedo ya no está */
+    const jReset=()=>{jid=null;j0=null;jv={x:0,y:0};knob.style.transform='';joy.classList.remove('on');};
+    cv.addEventListener('pointerdown',e=>{if(jid!==null&&performance.now()-jLast<400&&e.pointerId!==jid)return;const r=wrap.getBoundingClientRect();jid=e.pointerId;jLast=performance.now();j0=[e.clientX,e.clientY];joy.style.left=(e.clientX-r.left-55)+'px';joy.style.top=(e.clientY-r.top-55)+'px';joy.classList.add('on');try{cv.setPointerCapture(e.pointerId);}catch(_){}});
+    const jMove=e=>{if(e.pointerId!==jid)return;if(e.pointerType!=='touch'&&e.buttons===0){jReset();return;}jLast=performance.now();let dx=e.clientX-j0[0],dy=e.clientY-j0[1];const L=Math.hypot(dx,dy),mx=45;if(L>mx){dx*=mx/L;dy*=mx/L;}knob.style.transform=`translate(${dx}px,${dy}px)`;jv={x:dx/mx,y:dy/mx};if(L<6)jv={x:0,y:0};};
+    const jEnd=e=>{if(e.pointerId!==jid)return;jReset();};
+    cv.addEventListener('pointermove',jMove);
+    ['pointerup','pointercancel'].forEach(ev=>window.addEventListener(ev,jEnd,true));cv.addEventListener('lostpointercapture',jEnd);
+    const jTouch=e=>{if(jid!==null&&e.touches&&e.touches.length===0)jReset();};document.addEventListener('touchend',jTouch,true);document.addEventListener('touchcancel',jTouch,true);
+    const jBlur=()=>jReset();window.addEventListener('blur',jBlur);document.addEventListener('visibilitychange',jBlur);
+    cleanup.push(()=>{['pointerup','pointercancel'].forEach(ev=>window.removeEventListener(ev,jEnd,true));document.removeEventListener('touchend',jTouch,true);document.removeEventListener('touchcancel',jTouch,true);window.removeEventListener('blur',jBlur);document.removeEventListener('visibilitychange',jBlur);});
+    /* botón para soltar el joystick a mano */
+    const bR=h('button',{class:'a3-reset',title:'Soltar el joystick'},'⟲');bR.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();jReset();Object.keys(keysRef).forEach(k=>keysRef[k]=0);HS.kb=null;G.tone(660,.05,'triangle',.04);});wrap.append(bR);
+    let keysRef={};
+    const keys=keysRef;const kd=e=>{keys[e.key.toLowerCase()]=1;if(e.key===' '){jump();e.preventDefault();}if(e.key==='Enter'||e.key.toLowerCase()==='e')act();};const ku=e=>{keys[e.key.toLowerCase()]=0;};
     addEventListener('keydown',kd);addEventListener('keyup',ku);cleanup.push(()=>{removeEventListener('keydown',kd);removeEventListener('keyup',ku);});
     bB.addEventListener('pointerdown',e=>{e.preventDefault();jump();});bA.addEventListener('pointerdown',e=>{e.preventDefault();act();});
     world.bot={move:(x,y)=>{jv={x,y};},jump:()=>jump(),act:()=>act()};
