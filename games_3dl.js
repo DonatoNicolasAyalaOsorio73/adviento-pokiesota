@@ -319,6 +319,17 @@ function level19(w){const{T,scene,M,mesh,grp,rbox,sph,solid,acts,HS,cx}=w;const 
   const sheep=[[-5,-4],[6,-5.5],[-3,6.5],[6.5,1],[-7,1],[1.5,6.5]].map(([x,z])=>{const g=w.makeSheep();g.position.set(x,0,z);return{g,x,z,face:R(0,TT),asleep:false,ph:R(0,6),z0:null};});
   const nightmares=[];const addNm=(x,z)=>{const g=w.makeNightmare();g.position.set(x,0,z);nightmares.push({g,x,z,a:R(0,TT),t:0});};addNm(-4,-1);addNm(5,4);
   let asleep=0,phase='herd',hintN=0,lastScare=-9;const say=w.say;
+  const HMAX=opts.lives||3;let hearts=HMAX,cut=0,cutAt=null,lost=false;const wrapEl=cx.host.querySelector('.a3');const hud=G.h('div',{class:'a3-hearts'});wrapEl&&wrapEl.append(hud);
+  const drawH=()=>{hud.innerHTML='';for(let i=0;i<HMAX;i++)hud.append(G.h('span',{class:i<hearts?'on':''},'❤'));};drawH();
+  const FACTS=['Mientras duermes, tu cerebro ordena lo que aprendiste en el día, como quien dobla la ropa y la guarda en sus cajones.',
+    'Los sueños más vívidos ocurren en la fase REM: los ojos se mueven rápido bajo los párpados aunque el cuerpo esté quietecito.',
+    'Las ovejas duermen apenas unas cuatro horas al día, y les gusta dormir en grupo para cuidarse unas a otras.',
+    'Una persona adulta necesita entre siete y nueve horas de sueño para que el cuerpo se repare y la memoria se acomode.',
+    'Contar ovejas no es lo que mejor funciona para dormir: imaginar un lugar tranquilo, con detalles, ayuda más.',
+    'Casi todos soñamos varias veces cada noche, aunque al despertar recordemos uno solo… o ninguno.'];
+  function fact(i){if(!wrapEl)return;wrapEl.querySelectorAll('.a3-fact').forEach(e=>e.remove());const c=G.h('div',{class:'a3-fact'},G.h('small',{},'¿Sabías que…?  ·  Hada de los Sueños'),G.h('p',{},FACTS[i%FACTS.length]));wrapEl.append(c);setTimeout(()=>c.classList.add('out'),6500);setTimeout(()=>c.remove(),7200);}
+  function hurt(n){hearts--;drawH();hud.classList.remove('hit');void hud.offsetWidth;hud.classList.add('hit');try{navigator.vibrate&&navigator.vibrate(80);}catch(e){}
+    if(hearts<=0&&!lost){lost=true;w.end(false,'La pesadilla te despertó',`Te tocaron las pesadillas tres veces. Llevabas ${asleep} de 6 ovejas dormidas. Tip: las pesadillas te persiguen cuando estás cerca; rodéalas por lejos y usa el corral como escudo, porque no pueden acercarse a él.`);}}
   const zz=[];
   const inPen=(x,z)=>Math.hypot(x-PC.x,z-PC.z)<PC.r-.5;
   const blocked=(x,z,r=.35)=>{if(x<-8.6||x>8.6||z<-8.6||z>8.6)return true;for(const s of w.solids){const b=w.box(s);if(x>b.minx-r&&x<b.maxx+r&&z>b.minz-r&&z<b.maxz+r)return true;}return false;};
@@ -329,13 +340,19 @@ function level19(w){const{T,scene,M,mesh,grp,rbox,sph,solid,acts,HS,cx}=w;const 
       [{who:'Hada de los Sueños',t:'Evita las pesadillas: esas nubes oscuras con ojos rojos. Asustan a las ovejas… y a ti.'},'A mí no. Bueno, un poquito. Bastante.']];G.dialog(L[hintN++%L.length],{mood:'cheer'});}});
   acts.push({label:'Acostarse con el antifaz',x:()=>-5.5,z:()=>4.6,r:1.6,get off(){return phase!=='mask';},act(){phase='done';const m=grp(0,0,.36,w.hero.userData.head);const mm=mesh(rbox(.62,.2,.1,.08),M('#d8e8ff',{roughness:.3,metalness:.2}),0,0,0,m);
     [-1,1].forEach(s=>{const lash=mesh(new T.TorusGeometry(.07,.012,6,16,Math.PI),M('#5a6a9a'),s*.15,-.01,.06,m,false);lash.rotation.z=Math.PI;});
-    w.setObj('Dulces sueños');w.celebrate([{who:'Hada de los Sueños',t:'Las seis ovejas duermen y el prado brilla de nuevo. Esta noche todo el reino soñará bonito.'},{who:'Hada de los Sueños',t:'Este antifaz es tuyo, Pokiesota. Cuando te lo pongas, las pesadillas no podrán encontrarte.'},'Yo también quiero uno. Llevo despierto desde el día uno de este calendario.','Ven a buscarme y te lo doy. Después duermes. Prometido.']);}});
+    w.setObj('Dulces sueños');const fin=()=>w.celebrate([{who:'Hada de los Sueños',t:'Las seis ovejas duermen y el prado brilla de nuevo. Esta noche todo el reino soñará bonito.'},{who:'Hada de los Sueños',t:'Este antifaz es tuyo, Pokiesota. Cuando te lo pongas, las pesadillas no podrán encontrarte.'},'Yo también quiero uno. Llevo despierto desde el día uno de este calendario.','Ven a buscarme y te lo doy. Después duermes. Prometido.']);
+    if(G.cine3d)G.cine3d([{bg:'dream',o:{bed:true},kicker:'El sueño de Pokiesota',title:'Seis ovejas sobre la cerca',cam:0,chars:[{k:'sheep',x:0,z:-.6,mode:'jump',s:.7},{k:'sheep',x:1.4,z:-.9,mode:'jump',s:.7},{k:'sheep',x:-1.3,z:-.3,mode:'jump',s:.7},{k:'fairy',x:-2.6,z:1.4,ry:.6,name:'Hada de los Sueños'},{k:'donarta',x:2.2,z:2.4,ry:-.5,name:'DonaRta'}],lines:[
+      'Con el antifaz puesto, Pokiesota se quedó dormida sobre la cama de nube, y por primera vez en mucho tiempo el sueño llegó sin pedir permiso.',
+      'Soñó con un prado donde las ovejas saltaban la cerca una por una, sin prisa, y cada salto encendía una estrella nueva en el cielo.',
+      {who:'Hada de los Sueños',t:'Mira cuántas estrellas. Cada una es un sueño bonito que ahora alguien en el reino va a tener gracias a ti.'},
+      {who:'DonaRta',t:'Shhh. No la despierten. Por primera vez en diecinueve días no me está pidiendo nada.'}]}],fin);else fin();}});
   return{title:'El prado de los sueños',blurb:'Las ovejas soñadoras escaparon y nadie en el reino puede dormir. Llévalas al corral sin despertar a las pesadillas y gana el antifaz del Hada de los Sueños.',
     time:opts.time||480,camDist:1.08,
-    start(){G.dialog([{who:'Hada de los Sueños',t:'Pokiesota… qué bueno que llegaste. Las seis ovejas soñadoras se escaparon del corral.'},{who:'Hada de los Sueños',t:'Sin ellas, nadie puede dormir. Y las pesadillas andan sueltas por el prado.'},'Arrear ovejas de noche. Lo más romántico que hemos hecho. Bueno, lo segundo.'],{mood:'cheer',done:()=>w.setObj('Lleva las ovejas al corral (0/6)')});},
+    start(){G.dialog([{who:'Hada de los Sueños',t:'Pokiesota… qué bueno que llegaste. Las seis ovejas soñadoras se escaparon del corral.'},{who:'Hada de los Sueños',t:'Sin ellas, nadie puede dormir. Y las pesadillas andan sueltas por el prado.'},{who:'Hada de los Sueños',t:`Tienes ${HMAX} corazones de sueño. Cada vez que una pesadilla te toque, perderás uno. Si los pierdes todos, despiertas y hay que empezar otra vez.`},'Arrear ovejas de noche. Lo más romántico que hemos hecho. Bueno, lo segundo.'],{mood:'cheer',done:()=>w.setObj('Lleva las ovejas al corral (0/6)')});},
     status:()=>phase==='herd'?`Ovejas ${asleep}/6`:'Antifaz',
     timeout:()=>`Dormiste ${asleep} de 6 ovejas. Tip: ponte del lado contrario al corral y camina despacio hacia ellas.`,
-    update(dt,t,live){w.animCritter(fairy,t);fairy.lookAt(HS.x,fairy.position.y,HS.z);floaters.forEach(f=>{f.ph+=dt;f.g.position.y+=Math.sin(f.ph)*dt*.2;f.g.material.opacity=.5+Math.sin(f.ph*2)*.4;});
+    lock:()=>cut>0,camTarget:()=>cut>0&&cutAt?{x:cutAt.x,z:cutAt.z+1,d:.9}:null,
+    update(dt,t,live){if(cut>0)cut+=dt;w.animCritter(fairy,t);fairy.lookAt(HS.x,fairy.position.y,HS.z);floaters.forEach(f=>{f.ph+=dt;f.g.position.y+=Math.sin(f.ph)*dt*.2;f.g.material.opacity=.5+Math.sin(f.ph*2)*.4;});
       sheep.forEach((s,i)=>{if(s.asleep){s.g.position.y=0;s.g.userData.b.scale.y=1+Math.sin(t*1.5+i)*.03;return;}
         let vx=0,vz=0,sp=0;const dh=Math.hypot(s.x-HS.x,s.z-HS.z);
         if(live){if(dh<2.6){vx=(s.x-HS.x)/dh;vz=(s.z-HS.z)/dh;sp=3.1*(1-dh/2.6*.4);}
@@ -345,16 +362,24 @@ function level19(w){const{T,scene,M,mesh,grp,rbox,sph,solid,acts,HS,cx}=w;const 
           if(blocked(nx,nz)){const a=Math.atan2(vz,vx);for(const da of[.6,-.6,1.2,-1.2,1.8,-1.8]){const tx=s.x+Math.cos(a+da)*sp*dt,tz=s.z+Math.sin(a+da)*sp*dt;if(!blocked(tx,tz)){nx=tx;nz=tz;break;}}if(blocked(nx,nz)){nx=s.x;nz=s.z;}}
           if(Math.hypot(nx-s.x,nz-s.z)>1e-4)s.face=Math.atan2(nx-s.x,nz-s.z);s.x=nx;s.z=nz;
           if(inPen(s.x,s.z)){s.asleep=true;asleep++;w.burst(new T.Vector3(s.x,1,s.z),'#ffe9a8');G.tone(660+asleep*80,.15,'sine',.07);say('sheep',{n:asleep});const z=w.glow('#ffe9a8',.6);z.position.set(s.x,1.3,s.z);scene.add(z);zz.push({z,ph:0,x:s.x,zz:s.z});
-            if(asleep===3)addNm(6,-6);
+            if(asleep===3){addNm(6,-6);cut=.001;cutAt={x:6,z:-6};setTimeout(()=>G.dialog([{who:'Hada de los Sueños',t:'¡Cuidado! Una pesadilla nueva salió del bosque de nubes. Las pesadillas se hacen más fuertes cuando el prado empieza a dormirse.'},'Tres ovejas dormidas y una pesadilla más. Las cuentas de este prado no me gustan.'],{mood:'shock',done:()=>{cut=0;}}),1200);}else fact(asleep-1);
             if(asleep>=6){phase='mask';G.dialog([{who:'Hada de los Sueños',t:'¡Las seis ovejas duermen! Escucha… ya ronca la más gordita.'},{who:'Hada de los Sueños',t:'Toma, Pokiesota: el antifaz de los sueños. Ve a la cama de nube y descansa.'}],{mood:'cheer'});w.setObj('Ve a la cama de nube y acuéstate con el antifaz');}
             else w.setObj(`Lleva las ovejas al corral (${asleep}/6)`);}}
         s.g.position.set(s.x,0,s.z);s.g.rotation.y+=(((s.face-s.g.rotation.y+Math.PI*3)%TT)-Math.PI)*Math.min(1,dt*8);w.animLegs(s.g,t,sp>.5?1:sp);});
       zz.forEach(q=>{q.ph+=dt;q.z.position.y=1.2+(q.ph%2)*.6;q.z.material.opacity=1-(q.ph%2)/2;});
       nightmares.forEach((n,i)=>{n.t+=dt;if(live){n.a+=Math.sin(n.t*.7+i)*dt*.8;const dh=Math.hypot(n.x-HS.x,n.z-HS.z);let vx=Math.cos(n.a),vz=Math.sin(n.a);if(dh<4&&phase==='herd'){vx=vx*.4+(HS.x-n.x)/dh*.6;vz=vz*.4+(HS.z-n.z)/dh*.6;}
           let nx=n.x+vx*1.25*dt,nz=n.z+vz*1.25*dt;if(blocked(nx,nz,.5)||Math.hypot(nx-PC.x,nz-PC.z)<PC.r+1.2){n.a+=Math.PI*.7;nx=n.x;nz=n.z;}n.x=nx;n.z=nz;
-          if(dh<.95&&t-lastScare>2.2&&HS.stun<=0){lastScare=t;HS.stun=1.1;const a=Math.atan2(HS.z-n.z,HS.x-n.x);HS.kb={x:Math.cos(a)*7,z:Math.sin(a)*7};w.addTime(-8);G.tone(180,.4,'sawtooth',.08);G.tone(120,.4,'sawtooth',.06,.1);say('nightmare');}}
+          if(dh<.95&&t-lastScare>2.2&&HS.stun<=0){lastScare=t;HS.stun=1.1;const a=Math.atan2(HS.z-n.z,HS.x-n.x);HS.kb={x:Math.cos(a)*7,z:Math.sin(a)*7};w.addTime(-5);G.tone(180,.4,'sawtooth',.08);G.tone(120,.4,'sawtooth',.06,.1);say('nightmare',{n:hearts-1});hurt();}}
         n.g.position.set(n.x,Math.sin(n.t*2)*.15,n.z);n.g.rotation.y=Math.atan2(HS.x-n.x,HS.z-n.z);});},
     _dbg:{sheep,nightmares,PC,get asleep(){return asleep;},get phase(){return phase;}}};}
 
-G.games.adv6=cx=>G.mount3D(cx,level6);G.games.adv9=cx=>G.mount3D(cx,level9);G.games.adv11=cx=>G.mount3D(cx,level11);G.games.adv14=cx=>G.mount3D(cx,level14);G.games.adv19=cx=>G.mount3D(cx,level19);
+G.games.adv6=cx=>G.mount3D(cx,level6);G.games.adv9=cx=>G.mount3D(cx,level9);G.games.adv11=cx=>G.mount3D(cx,level11);G.games.adv14=cx=>G.mount3D(cx,level14);G.games.adv19=cx=>{const go=()=>G.mount3D(cx,level19);let seen=0;try{seen=localStorage.getItem('adv19intro');}catch(e){}
+  if(seen||!G.cine3d)return go();try{localStorage.setItem('adv19intro','1');}catch(e){}
+  G.cine3d([{bg:'dream',kicker:'Día 19',title:'El prado de los sueños',cam:0,chars:[{k:'nightmare',x:-2.5,z:-2.5},{k:'nightmare',x:2.6,z:-3}],lines:[
+    'Detrás de la última colina del reino hay un prado donde pastan las ovejas soñadoras, unas ovejas tan suaves que quien las cuenta antes de dormir sueña cosas bonitas toda la noche.',
+    'Pero esa noche alguien dejó abierta la puerta del corral. Las seis ovejas se dispersaron por el prado, y desde el bosque de nubes empezaron a salir las pesadillas: nubes oscuras con ojos rojos que asustan todo lo que tocan.']},
+   {bg:'dream',cam:1,chars:[{k:'hero',x:-.8,z:2.6,ry:.4,name:'Pokiesota'},{k:'fairy',x:.9,z:1.6,ry:-.5,name:'Hada de los Sueños'},{k:'donarta',x:1.9,z:2.8,ry:-.7,name:'DonaRta'}],lines:[
+    {who:'Hada de los Sueños',t:'Sin las ovejas en su corral, nadie en el reino puede dormir. Ni los niños, ni los abuelos, ni los gatos, que son los que más duermen.'},
+    {who:'Hada de los Sueños',t:'Las ovejas huyen de quien se les acerca. Ponte detrás de ellas y empújalas hacia el corral. Y no dejes que las pesadillas te toquen.'},
+    {who:'DonaRta',t:'Arrear ovejas sin que te alcancen las pesadillas. Fácil. Yo me quedo aquí, cuidando… el horizonte.'}]}],go);};
 })();
