@@ -42,6 +42,7 @@ const SPEC={
   relojero:{col:'#a08a74',belly:'#efe0cc',ears:'round',snout:'long',snoutCol:'#efe0cc',nose:'#3a2a2a',hat:'top',hatCol:'#6a5040',glasses:true},
   fisher:{col:'#7a8aa8',belly:'#e8ecf5',ears:'round',snout:true,snoutCol:'#e8ecf5',nose:'#3a3040',hat:'straw'}};
 function makeChar(K,k,spec){
+  const EX=G.cine3dChars&&G.cine3dChars.extra;if(EX&&EX[k])return EX[k](K);
   if(spec){const g=K.makeCritter(spec);g.userData.anim='critter';return g;}
   if(k==='fairy'){const g=K.makeFairy('#a8b8ff');g.userData.anim='fairy';return g;}
   if(k==='sheep'){const g=K.makeSheep();g.userData.anim='sheep';return g;}
@@ -53,6 +54,7 @@ function makeChar(K,k,spec){
   if(k==='escarcha'){const g=frostMage(K);g.userData.anim='float';return g;}
   const sp=SPEC[k]||SPEC.donarta;const g=K.makeCritter(sp);g.userData.anim='critter';return g;}
 function animChar(K,c,t,talk,mode){const u=c.userData;
+  if(u.tick){u.tick(t,talk,mode);return;}
   if(u.anim==='hero'){K.animHero(c,t,mode||'idle',mode==='walk'?1:0);return;}
   if(u.anim==='snow'){u.b.rotation.z=Math.sin(t*2+u.ph)*.05;u.b.position.y=Math.abs(Math.sin(t*(mode==='dance'?6:2)+u.ph))*(mode==='dance'?.18:.03);u.hd.rotation.y=Math.sin(t*.8+u.ph)*.25;
     u.arms.forEach((a,i)=>a.rotation.z=(i?-1:1)*(mode==='dance'?Math.sin(t*6+i)*.6:Math.sin(t*1.5+u.ph)*.15)+(talk?Math.sin(t*9)*.15:0));return;}
@@ -162,11 +164,11 @@ G.cine3d=function(scenes,done){
   const title=h('div',{class:'c3-title'});const box=h('div',{class:'c3-box'});const port=h('div',{class:'c3-port'});const who=h('div',{class:'c3-who'});const p=h('p',{class:'c3-txt'});const arrow=h('div',{class:'c3-arrow'},'▼');
   const skip=h('button',{class:'c3-skip'},'Saltar escena ▸▸');box.append(port,who,p,arrow);ov.append(cvHost,bars,title,box,fade,skip);document.body.append(ov);G.paused=true;
   let closed=false,rd=null,raf=0,scene=null,K=null,cur=null,snow=null,clock=0,last=0,si=-1,li=0,typing=null,full='',shown=0,speaker='',sceneT=0,dur=10,camIx=0;
-  const end=()=>{if(closed)return;closed=true;cancelAnimationFrame(raf);ov.classList.add('out');setTimeout(()=>{try{rd&&rd.dispose();}catch(e){}ov.remove();G.paused=!!document.querySelector('.sheet,.dlg,.c3');},500);done&&done();};
+  let onR=null;const end=()=>{if(closed)return;closed=true;cancelAnimationFrame(raf);if(onR)removeEventListener('resize',onR);ov.classList.add('out');setTimeout(()=>{try{rd&&rd.dispose();}catch(e){}ov.remove();G.paused=!!document.querySelector('.sheet,.dlg,.c3');},500);done&&done();};
   load3().then(T=>{if(closed)return;try{
     rd=new T.WebGLRenderer({antialias:G.Q.aa()});rd.setPixelRatio(G.Q.pr());rd.setSize(innerWidth,innerHeight);rd.shadowMap.enabled=G.Q.shadow();rd.shadowMap.type=T.PCFShadowMap;
     rd.toneMapping=T.ACESFilmicToneMapping;rd.toneMappingExposure=1.1;rd.outputColorSpace=T.SRGBColorSpace;cvHost.append(rd.domElement);
-    const cam=new T.PerspectiveCamera(40,innerWidth/innerHeight,.1,200);const onR=()=>{rd.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();};addEventListener('resize',onR);
+    const cam=new T.PerspectiveCamera(40,innerWidth/innerHeight,.1,200);onR=()=>{rd.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();};addEventListener('resize',onR);
     const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
     function build(S){scene=new T.Scene();K=G.A3.kit(T,scene);cur=(SC[S.bg]||SC.village)(K,scene,S.o||{});cur.actors=[];
       (S.chars||[]).forEach(c=>{const a=makeChar(K,c.k,c.spec);a.position.set(c.x||0,0,c.z||0);a.userData.bx=c.x||0;a.rotation.y=c.ry||0;if(c.s)a.scale.setScalar(c.s);a.userData.baseY=0;a.userData.name=c.name||'';a.userData.mode=c.mode||'idle';a.userData.ph=Math.random()*6;scene.add(a);cur.actors.push(a);});
@@ -192,5 +194,5 @@ G.cine3d=function(scenes,done){
     nextScene();
   }catch(e){console.error(e);ov.remove();G.paused=false;closed=true;G.cine?G.cine(scenes,done):done&&done();}}).catch(()=>{ov.remove();closed=true;G.cine?G.cine(scenes,done):done&&done();});
 };
-G.cine3dChars={makeChar,animChar,snowman,SPEC};
+G.cine3dChars={makeChar,animChar,snowman,SPEC,SC,VOICE,sky,lights,ground,snowfall,extra:{}};
 })();

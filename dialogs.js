@@ -138,7 +138,7 @@ window.QUEST={
  7:[['Osito Pastelero','¡Desastre! Se apagó el horno y los dulces del festival se derritieron todos juntos.'],['Osito Pastelero','Si los ordenas por tipo, la magia de la dulcería vuelve a funcionar. Tienes pocos intentos. Los osos somos impacientes.']],
  8:[['Rata Exploradora','Mis quesos para la fondue navideña rodaron por toda la cueva. Solo los puedo empujar, nunca jalar. Es una maldición familiar.'],['Rata Exploradora','Si un queso se atasca en una esquina, se queda ahí para siempre. Usa el botón de deshacer sin vergüenza.']],
  9:[['Sastre Topo','Un gato travieso se metió a mi taller y enredó todo el hilo de la gorra.'],['Sastre Topo','Y lo peor… todavía anda por ahí. De vez en cuando gira una pieza solo para molestar.']],
- 10:[['Mono Jefe','Los monitos del ártico tenemos hambre. Mucha. Y empezó a llover plátanos del cielo.'],['Mono Jefe','Pero también caen copos y carámbanos. Atrapa los plátanos, esquiva lo demás. Ponle ritmo, mi reina.']],
+ 10:[['Mono Jefe','¡Pokiesota! La Nube Granizera nos rompió el globo encima del hielo y se nos están cayendo todos los plátanos del invierno.'],['Mono Jefe','Titi es rápido, pero necesita que alguien le diga para dónde correr. Ven, que la nube sigue de mal genio.']],
  11:[['Bruja Slime','Jijiji… mezclé mis pociones de slime y ahora es un desastre pegajoso de siete colores.'],['Bruja Slime','Sepáralas por color o mi caldero va a explotar en Navidad. Otra vez.']],
  12:[['Chef Galleta','El flan crujiente del festival solo sale bien si lo horneas con ritmo perfecto.'],['Chef Galleta','Siente la música. Si fallas mucho, sale un flan aguado y la alcaldesa llora.']],
  13:[['Alcalde del Salón','Unas máscaras traviesas se apoderaron del salón de baile y no dejan que empiece la fiesta.'],['Alcalde del Salón','Rómpelas todas con la bola mágica. Atrapa los poderes que suelten.']],
@@ -148,7 +148,7 @@ window.QUEST={
  17:[['Detective Hurón','Esta caja fuerte tiene TRES cerraduras. Dentro está la última pista del regalo de hoy.'],['Detective Hurón','Cada cerradura tiene su acertijo. Piensa como detective: lápiz, papel y paciencia.']],
  18:[['Capitana Ardilla','¡El castillo está bajo ataque! Flechas y bolas de fuego desde los cuatro lados.'],['Capitana Ardilla','Tú tienes el escudo más valiente del reino. Gíralo hacia donde aparece el círculo rosado.']],
  19:[['Hada de los Sueños','El antifaz de los sueños perdió sus colores. Sin él, nadie en el pueblo podrá soñar bonito esta Navidad.'],['Hada de los Sueños','Une cada pareja de colores sin cruzar las líneas. Son tres niveles. El último es enorme.']],
- 20:[['Espíritu del Bosque','Hace mil años, una melodía mantenía al bosque despierto en invierno. Solo la ocarina la recuerda.'],['Espíritu del Bosque','Escucha… y repite. Si desafinas, los árboles se vuelven a dormir.']],
+ 20:[['Espíritu del Bosque','Los abetos se durmieron con la primera nevada, Pokiesota. Si nadie toca la Canción del Deshielo, duermen hasta marzo.'],['Espíritu del Bosque','La ocarina de piedra está en el claro. Ven, y trae buen oído.']],
  21:[['Pingüino Patinador','¡Qué hambre! Los agujeros de pesca del lago están llenos de pescado, pero el hielo es tan resbaloso que no llego a ninguno.'],['Pingüino Patinador','Préstame tus deditos: tú me guías y yo me deslizo. Son tres lagos. En el último me caí siete veces.']],
  23:[['Búho del Museo','Uuu… alguien borró el nombre de mi pieza favorita del museo de la isla.'],['Búho del Museo','Es una palabra de cinco letras. Si la adivinas, te cuento un secreto del regalo.']]
 };

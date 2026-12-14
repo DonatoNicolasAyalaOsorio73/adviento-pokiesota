@@ -1024,3 +1024,9 @@ body{background:linear-gradient(#cfe4ff 0%,#eaf3ff 50%,#fff0f4 100%) fixed}
 .gh-stars{display:flex;gap:6px;font-size:34px}.gh-stars span{color:#ffffff30;transform:scale(.4);animation:ghStar .45s forwards}.gh-stars span.on{color:#ffd23f;text-shadow:0 0 12px #ffd23f99}
 @keyframes ghStar{to{transform:scale(1)}}
 .gh-row{display:flex;gap:18px;margin:6px 0 10px}.gh-row div{display:flex;flex-direction:column}.gh-row b{font:900 22px Nunito,sans-serif}.gh-row small{font-size:10px;letter-spacing:.1em;color:#cfc8ff}
+/* días 11 y 12 en 3D */
+.board.m3{padding:0;background:#16224a;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px #1a1a4a40}
+.board.m3 .a3-load{color:#e8eeff;background:#16224a}
+.oc-leaves{position:absolute;top:8px;left:10px;display:flex;gap:4px;font-size:18px;pointer-events:none;z-index:2}
+.oc-leaves span{filter:grayscale(1) opacity(.35);transition:filter .4s,transform .4s}
+.oc-leaves span.on{filter:none;transform:scale(1.08)}
