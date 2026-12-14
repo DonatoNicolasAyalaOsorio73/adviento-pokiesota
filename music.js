@@ -32,7 +32,7 @@ const DAYCFG={
   13:{st:'adventure',lead:'ocarina',arp:'stacc',root:62,bpm:128,mode:'mixo'},14:{st:'adventure',lead:'violin',arp:'kalimba',root:65,bpm:108},15:{st:'puzzle',lead:'musicbox',arp:'kalimba',root:64,bpm:92,mode:'lydian'},
   16:{st:'mystery',lead:'clar',arp:'pizzHi',root:57,bpm:92},17:{st:'mystery',lead:'whistle',arp:'guitar',root:62,bpm:100,mode:'dorian'},18:{st:'battle',lead:'violin',arp:'stacc',root:64,bpm:128},
   19:{st:'adventure',lead:'ocarina',arp:'guitar',root:67,bpm:120,mode:'major'},20:{st:'amb',root:62,bpm:70},21:{st:'snow',lead:'flute',arp:'celesta',root:67,bpm:100},
-  22:{st:'dream',lead:'musicbox',arp:'harp',root:65,bpm:80},23:{st:'puzzle',lead:'steel',arp:'kalimba',root:67,bpm:100,mode:'mixo'},24:{st:'epic',lead:'horn',arp:'harp',root:62,bpm:116}};
+  22:{st:'dream',lead:'musicbox',arp:'harp',root:65,bpm:80},23:{st:'adventure',lead:'ocarina',arp:'celesta',root:64,bpm:104,mode:'major'},24:{st:'epic',lead:'horn',arp:'harp',root:62,bpm:116}};
 {const M=window.DAYMAP;if(M){const old=Object.assign({},DAYCFG);Object.keys(DAYCFG).forEach(k=>delete DAYCFG[k]);Object.keys(old).forEach(d=>{DAYCFG[M.fromOrig(+d)]=old[d];});}}
 const DAYSTY={};for(const d in DAYCFG)DAYSTY[d]=DAYCFG[d].st;
 const OLDMAP={cute:'hero',suspense:'suspense',action:'action',dream:'dream'};

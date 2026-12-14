@@ -348,3 +348,27 @@ E.ev=Object.assign(E.ev||{},{
  e_duelend:['Ganaste el duelo. Las luces vuelven a casa.'],
  time60:['Queda un minuto. La medianoche se acerca, y no va a esperar.']});
 })();
+
+/* ===== Día 22 · acertijos de San Lucerito ===== */
+(function(){const D=window.DLG;const S=D.story=D.story||{};S.ev=Object.assign(S.ev||{},{
+ riddle_ok:[d=>d.id==='s1'?'El reloj. Doña Clementina sabía que lo sabías. Esas señoras siempre saben.':null,d=>d.id==='s2'?'Tres horas, tres veces cinco. La tía ya te respeta más que a sus ochenta y siete relojes.':null,
+   d=>d.id==='s3'?'La sombra. Botón finge que no le impresionó, pero ya te está siguiendo.':null,d=>d.id==='s5'?'Leíste al revés como si fuera lo más normal. En San Lucerito lo es.':null,d=>d.id==='s7'?'Un hueco. El boticario se va a olvidar de esto en cinco minutos, pero tú no.':null],
+ riddle_bad:[d=>d.id==='s2'?'Cuenta las horas desde el mediodía y multiplica. La tía no tiene prisa; los relojes, sí.':null,d=>d.id==='s3'?'Algo que te sigue todo el día y se va cuando apagan la luz. No es el gato.':null,
+   d=>d.id==='s5'?'Lee la carta de la última letra a la primera. Como los espejos.':null,d=>d.id==='s7'?'Piensa en una pala y en la tierra. Mientras más sacas…':null,'Una lámpara menos. En este pueblo los errores se notan en la calle.']});
+})();
+
+/* ===== Día 23 · La víspera de las luces ===== */
+(function(){const D=window.DLG;D.vispera={intro:['La víspera. Las luces maduran esta noche y alguien tiene que cuidarlas. Adivina a quién le tocó.'],
+ win:['Llegaste a la medianoche con el estuche lleno. Lo que pasó después no fue culpa tuya. Mañana lo arreglamos.'],
+ ev:{v_pick:['Una luz en la mano. Tibia, como un pan recién salido del horno.','Esa luz te queda bien. Llévala al estuche antes de encariñarte.'],
+  v_store:[d=>d.n===1?'Primera luz en el estuche. El baúl suspira de gusto.':null,d=>d.n===6?'Seis luces guardadas. El estuche ya brilla por dentro como una lámpara de sala.':null,d=>d.n>=10?`Van ${d.n}. El estuche no recuerda haber estado tan lleno.`:null],
+  v_sprite:['Un duende de escarcha entró a la plaza. Se nota por el frío en los tobillos.','Otro duende. Vienen por las luces del suelo primero.'],
+  v_grab:['¡Un duende agarró una luz! Persíguelo antes de que llegue al borde de la plaza.','Ese duende tiene una luz. Va más lento cuando carga algo: alcánzalo.'],
+  v_tag:[d=>d.n===1?'¡Lo tocaste y se deshizo en copos! Los duendes no soportan el calor de una mano.':null,d=>d.n>=5?`${d.n} duendes deshechos. Ya te tienen miedo.`:null],
+  v_tag_save:['¡Soltó la luz! Recógela antes de que venga otro.'],
+  v_stolen:[d=>`Se llevaron una luz. Van ${d.n}. Cada una que se va es una ventana menos encendida mañana.`],
+  v_hour:[d=>d.h===1?'Son las diez. Las luces caen más seguido y los duendes se animan.':d.h===2?'Las once. Se levantó viento y los duendes vienen más rápido.':'Última hora. Llegan en parejas. Aguanta hasta la medianoche.']}};
+window.QUEST[23]=[['Alcaldesa Pingüina','Esta noche maduran las luces del árbol, Pokiesota. El estuche de la víspera te espera en la plaza.']];
+window.BRIBE.vispera={o:{easy:true},d:'duendes más lentos y menos luces que guardar'};
+window.PUNISH&&(window.PUNISH.vispera={goal:46});
+})();

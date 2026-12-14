@@ -53,7 +53,7 @@ G.games.epic=cx=>{
     pro:{ch:'Prólogo',mus:'pro',cine:()=>[
       {bg:'village',kicker:'Día 24',title:'La noche en que se apagó la Navidad',cam:0,lines:[
         'En la isla de San Cascabel las luces de Navidad no se compraban: crecían. Nacían cada diciembre en las ramas del árbol de la plaza, tibias como frutas, y la gente las cosechaba al amanecer.',
-        'Ese año, la noche del veintitrés, el árbol amaneció pelado. Ni una luz. Solo un rastro de escarcha que subía, derechito y sin pedir permiso, hacia la montaña.']},
+        'Ese año, la noche del veintitrés, el árbol amaneció pelado. Ni una luz. Solo quedaron las que Pokiesota alcanzó a guardar en el estuche de la víspera, ahora sellado por una costra de escarcha que no cedía ni con agua hirviendo, y un rastro de hielo que subía, derechito y sin pedir permiso, hacia la montaña.']},
       {bg:'village',cam:1,chars:[ch('hero',-.8,3,.4,'Pokiesota'),ch('donarta',.7,3.1,-.4,'DonaRta'),ch('alcaldesa',2,2.2,-.9,'Alcaldesa Pingüina')],lines:[
         {who:'Alcaldesa Pingüina',t:'¡Pokiesota! Menos mal que llegaste. Si el árbol no enciende antes de medianoche, la isla entera se queda sin Navidad.'},
         {who:'DonaRta',t:'Y sin último regalo. No es por presionar, pero es el número veinticuatro.'},
@@ -136,7 +136,7 @@ G.games.epic=cx=>{
     const dancers=[ch('hero',0,4.2,0,'Pokiesota','dance'),ch('donarta',-1.4,4.4,.3,'DonaRta','dance'),ch(A(),1.4,4.4,-.3,AN(),'dance'),ch('alcaldesa',-2.8,3.6,.5,'Alcaldesa Pingüina','dance'),ch('relojero',2.8,3.6,-.5,'Relojero','dance'),ch('barquero',-4,2.4,.7,'Barquero','dance')]
       .concat(F.copito==='friend'?[ch('copito',4,2.4,-.7,'Copito','dance')]:[]).concat(kind==='paz'?[ch('escarcha',0,1.8,0,'Don Escarcha','dance')]:[]);
     music('end');
-    cine([{bg:'tree',kicker:'Epílogo',title:T,cam:0,chars:dancers,lines:lines.concat([ally,'Y a medianoche, el árbol de San Cascabel se encendió entero. Toda la isla brilló. Y alguien, que llevaba todo diciembre esperando este momento, también.'])},
+    cine([{bg:'tree',kicker:'Epílogo',title:T,cam:0,chars:dancers,lines:lines.concat([ally,'Esa misma noche la escarcha del estuche de la víspera se derritió sola, y las luces que habías guardado volaron a sus ramas como si nunca se hubieran ido.','Y a medianoche, el árbol de San Cascabel se encendió entero. Toda la isla brilló. Y alguien, que llevaba todo diciembre esperando este momento, también.'])},
       {bg:'tree',cam:1,chars:dancers,lines:[{who:'DonaRta',t:'Lo hiciste, Pokiesota. Veinticuatro días, veinticuatro retos.'},
         {who:'DonaRta',t:`Fuiste con ${AL[A()]}, ${F.route==='cave'?'cruzaste la cueva de los espejos':'cruzaste el puente de galletas'}, ${F.plaza==='music'?'hiciste bailar a los soldados':'ganaste la guerra de nieve'} y ${F.copito==='friend'?'te hiciste amiga de Copito':'congelaste a Copito'}. Final: «${T}».`},
         {who:'DonaRta',t:'Ahora sí: ven a buscarme. El último regalo te está esperando. Y esta vez, de verdad, no hay ningún jefe final.'}]}],
