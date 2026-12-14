@@ -150,7 +150,7 @@ G.A3.portraits=async(list,size=160)=>{const T=await load3();const rd=new T.WebGL
 /* ---------------- Motor de la aventura ---------------- */
 function mount3D(cx,LEVEL){
   const host=cx.host;let dead=false,cleanup=[];cx.on(()=>{dead=true;cleanup.forEach(f=>{try{f();}catch(e){}});});
-  const W=Math.floor(Math.min((host.clientWidth||innerWidth)-8,420)),H=Math.floor(CL((host.clientHeight||innerHeight-300)-14,380,640));
+  const AV=G.avail();const W=Math.floor(Math.min(AV.w,420)),H=Math.floor(CL(AV.h-8,330,640));
   const wrap=h('div',{class:'board nopad a3',style:`width:${W}px;height:${H}px;position:relative;overflow:hidden;padding:0`});
   const load=h('div',{class:'a3-load'},h('div',{class:'a3-spin'}),h('p',{},'Construyendo el mundo…'));wrap.append(load);host.append(wrap);
   load3().then(T=>{if(dead)return;load.remove();try{run(T);}catch(e){console.error(e);fail();}}).catch(e=>{console.error(e);fail();});

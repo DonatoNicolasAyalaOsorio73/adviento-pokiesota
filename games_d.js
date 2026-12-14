@@ -155,7 +155,7 @@ G.games.darkmaze=cx=>{
 /* ===== 10. MONITOS ÁRTICOS (atrapa plátanos) ===== */
 G.games.monkeys=cx=>{
   const goal=cx.opts.goal||30,LIVES=cx.opts.lives||4,HAZ=cx.opts.haz||.24,SPD=cx.opts.spd||1,WIND=cx.opts.wind||0;
-  const W=Math.min(innerWidth-30,360),H=clamp(innerHeight-330,330,540);
+  const AV=G.avail();const W=Math.min(AV.w-24,380),H=clamp(AV.h-24,280,560);
   const cv=h('canvas',{width:W*2,height:H*2,style:`width:${W}px;height:${H}px;touch-action:none`}),c=cv.getContext('2d');c.scale(2,2);
   let mx=W/2,tx=W/2,items=[],score=0,lives=LIVES,started=false,ended=false,raf=0,last=0,spawnT=0,combo=0,shield=0,fx=[],tilt=0,snow=Array.from({length:40},()=>({x:Math.random()*W,y:Math.random()*H,v:10+Math.random()*25,r:1+Math.random()*2}));
   const set=e=>{const r=cv.getBoundingClientRect();tx=clamp(e.clientX-r.left,24,W-24);};if(window.__T)window.__T.st={get items(){return items},set tx(v){tx=v},get mx(){return mx},W,H};

@@ -145,7 +145,7 @@ G.games.rhythm=cx=>{
   function release(l){down[l]=0;const hh=holding[l];if(!hh)return;holding[l]=null;hh.v.stop();const t=now();if(t<hh.n.t+hh.n.d-.12){hh.n.broke=t;msg='Soltaste';msgT=.4;}}
   function useStar(){if(starOn>0||star<.5||!started||ended)return;starOn=8;star=0;msg='¡PODER ESTELAR!';msgT=1;G.tone(880,.2,'triangle',.08);G.tone(1320,.3,'triangle',.08,.1);G.watch('starpower');}
   // ---- geometría ----
-  const W=Math.min(innerWidth-24,380),H=Math.max(430,Math.min(innerHeight-290,600)),HUD=64,TOP=HUD+18,hitY=H-92,BOT=H-30;
+  const AV=G.avail();const W=Math.min(AV.w-24,380),H=Math.max(340,Math.min(AV.h-24,600)),HUD=64,TOP=HUD+18,hitY=H-92,BOT=H-30;
   const TW=W*.24,BW=W*.96;
   const xAt=(l,y)=>{const k=(y-TOP)/(BOT-TOP);const w=TW+(BW-TW)*k;return W/2-w/2+w*(l+.5)/NL;};
   const wAt=y=>{const k=(y-TOP)/(BOT-TOP);return (TW+(BW-TW)*k)/NL;};

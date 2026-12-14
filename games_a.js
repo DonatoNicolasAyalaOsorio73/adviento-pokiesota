@@ -2,8 +2,10 @@
 (function(){
 'use strict';
 const {h,svg,shuffle,rnd,clamp,DIR}=G;
-G.fit=(cols,rows,reserve,max=44)=>{const st=document.getElementById('stage');const extra=Math.max(0,reserve-330);
-  const hAv=st&&st.clientHeight>120?st.clientHeight-extra-30:innerHeight-reserve;const wAv=(st&&st.clientWidth?st.clientWidth:innerWidth)-34;
+G.fit=(cols,rows,reserve,max=44,pad=false)=>{const st=document.getElementById('stage');const extra=Math.max(0,reserve-330);
+  // con flechas debajo: se descuenta su alto real (una fila en pantallas bajas, cruz en las altas)
+  const short=matchMedia('(max-height:720px)').matches;const padH=pad===2?(short?110:124):pad?(short?62:124):0;
+  const hAv=pad?G.avail().h-padH-24:st&&st.clientHeight>120?st.clientHeight-extra-30:innerHeight-reserve;const wAv=(st&&st.clientWidth?st.clientWidth:innerWidth)-34;
   return Math.max(14,Math.floor(Math.min(wAv/cols,hAv/rows,max)));};
 
 /* ===== 1. MEMORIA ===== */
@@ -324,7 +326,7 @@ const SOKO=["#######","#    ##","# $   #","# ##  #","#.@#$ #","#. .$ #","#######
 G.games.sokoban=cx=>{
   const rowsT=SOKO,R=rowsT.length,C=rowsT[0].length;let wall=[],goals=[],boxes=[],pl=[0,0],hist=[],moves=0,over=false;
   rowsT.forEach((s,r)=>{wall[r]=[];[...s].forEach((ch,c)=>{wall[r][c]=ch==='#';if(ch==='.'||ch==='*'||ch==='+')goals.push(r+','+c);if(ch==='$'||ch==='*')boxes.push([r,c]);if(ch==='@'||ch==='+')pl=[r,c];});});
-  const sz=G.fit(C,R,420,60);
+  const sz=G.fit(C,R,420,60,2);
   const board=h('div',{class:'board sk',style:`--c:${C};--s:${sz}px`});
   const cells=[];for(let r=0;r<R;r++)for(let c=0;c<C;c++){const e=h('div',{class:'k '+(wall[r][c]?'wall':'floor')});if(goals.includes(r+','+c))e.classList.add('goal');cells.push(e);board.append(e);}
   const rat=h('div',{class:'rat'});rat.innerHTML='<svg viewBox="0 0 40 40"><circle cx="10" cy="9" r="7" fill="#e5a6b5"/><circle cx="30" cy="9" r="7" fill="#e5a6b5"/><ellipse cx="20" cy="23" rx="15" ry="14" fill="#b9bfd0"/><circle cx="14" cy="20" r="2.6" fill="#2b2438"/><circle cx="26" cy="20" r="2.6" fill="#2b2438"/><ellipse cx="20" cy="28" rx="3.4" ry="2.4" fill="#ff8fab"/><path d="M5 26l8 1M5 31l8-2M35 26l-8 1M35 31l-8-2" stroke="#7b8296" stroke-width="1.3"/></svg>';

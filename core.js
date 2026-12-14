@@ -104,12 +104,17 @@ G.catFace=function(i){
 /* ===== Calidad automática según el teléfono =====
    Empieza según la memoria y los núcleos del equipo y baja sola si los cuadros tardan. */
 (function(){const mem=navigator.deviceMemory||4,cores=navigator.hardwareConcurrency||4,small=Math.min(screen.width,screen.height)<=430;
-  let lvl=(mem<=3||cores<=4)?0:(mem<=4||small)?1:2;try{const f=localStorage.getItem('adv26q');if(f!==null)lvl=+f;}catch(e){}
+  let lvl=(mem<=2||cores<=2)?0:(mem<=4&&cores<=4)?1:2;try{const f=localStorage.getItem('adv26q2');if(f!==null)lvl=+f;}catch(e){}
   const Q=G.Q={get lvl(){return lvl;},
-    pr:()=>Math.min(devicePixelRatio||1,[1,1.25,1.6][lvl]),
+    pr:()=>Math.min(devicePixelRatio||1,[1.5,1.75,2][lvl]),
     shadow:()=>lvl>0,map:()=>[256,512,1024][lvl],aa:()=>lvl>1,
     soft:()=>lvl>1,
-    down(){if(lvl>0){lvl--;try{localStorage.setItem('adv26q',String(lvl));}catch(e){}return true;}return false;},
+    down(){if(lvl>0){lvl--;try{localStorage.setItem('adv26q2',String(lvl));}catch(e){}return true;}return false;},
     // vigila los cuadros de un bucle y avisa cuando hay que bajar la calidad
     meter(onDown){let ema=16,n=0,cool=0;return dt=>{ema=ema*.92+dt*1000*.08;n++;if(cool>0){cool--;return;}if(n>90&&ema>30){n=0;cool=120;if(Q.down())onDown&&onDown(lvl);}};}};
 })();
+
+/* Espacio real libre dentro del escenario (descontando márgenes), para que ningún tablero se salga */
+G.avail=()=>{const st=document.getElementById('stage');if(!st||!st.clientWidth)return{w:Math.min(innerWidth,560)-44,h:innerHeight-330};
+  const cs=getComputedStyle(st),px=v=>parseFloat(v)||0;// se dejan 7 px por lado para el aro decorativo del tablero
+  return{w:Math.floor(st.clientWidth-px(cs.paddingLeft)-px(cs.paddingRight)-14),h:Math.floor(st.clientHeight-px(cs.paddingTop)-px(cs.paddingBottom)-14)};};

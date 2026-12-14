@@ -119,7 +119,7 @@ G.games.ice=cx=>{
     for(const[s,d]of steps){let[r,c]=[s/C|0,s%C];const[er,ec]=slide([r,c],d);while(r!==er||c!==ec){r+=DIR[d][0];c+=DIR[d][1];const t=r*C+c;cnt.set(t,(cnt.get(t)||0)+1);if(cnt.get(t)>2)ok=false;}}
     if(ok||tries>6000){OPT=m;break;}}
   const LIMIT=OPT+(cx.opts.extra??4)+(cx.opts.bonusMoves||0);
-  let pos=start,moves=0,over=false,busy=false,trail=new Map([[start,1]]);const sz=G.fit(C,R,410,52);
+  let pos=start,moves=0,over=false,busy=false,trail=new Map([[start,1]]);const sz=G.fit(C,R,410,52,true);
   const board=h('div',{class:'board ic peng',style:`--c:${C};--s:${sz}px`}),cells=[];
   for(let i=0;i<R*C;i++){const b=h('div',{class:'ik'+(rocks.has(i)?' rock':'')+(i===goal?' pit':'')});if(i===goal)b.innerHTML='<svg viewBox="0 0 40 40"><ellipse cx="20" cy="32" rx="15" ry="4" fill="#0002"/><path d="M8 18l6-6h20l-4 6z" fill="#fff3b0"/><rect x="8" y="18" width="22" height="13" rx="3" fill="#ffd84d"/><path d="M30 18l4-6v13l-4 6z" fill="#e8b52a"/><rect x="11" y="21" width="10" height="3" rx="1.5" fill="#fff6c8"/><path d="M8 18h22v4H8z" fill="#bfe8ff" opacity=".55"/></svg>';cells.push(b);board.append(b);}
   const PENG='<svg viewBox="0 0 60 60"><ellipse cx="30" cy="55" rx="16" ry="3.5" fill="#0003"/><g class="pbody"><ellipse cx="30" cy="34" rx="17" ry="20" fill="#2c2f4a"/><ellipse cx="30" cy="38" rx="11.5" ry="14" fill="#fff"/>'+

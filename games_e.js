@@ -7,8 +7,8 @@ const TAU=Math.PI*2;
 /* ---------- Arena: lienzo que se ajusta a la pantalla ---------- */
 G.arena=(cx,o)=>{
   const host=cx.host;
-  const W=Math.floor(Math.min((host.clientWidth||innerWidth)-8,400));
-  const H=Math.floor(clamp((host.clientHeight||innerHeight-300)-14,o.minH||300,o.maxH||600));
+  const W=Math.floor(Math.min(G.avail().w-24,400));
+  const H=Math.floor(clamp(G.avail().h-24,o.minH||280,o.maxH||600));
   const cv=h('canvas',{width:W*2,height:H*2,style:`width:${W}px;height:${H}px;touch-action:none;display:block`}),c=cv.getContext('2d');c.scale(2,2);
   const wrap=h('div',{class:'board nopad arena'},cv);
   let raf=0,last=0,run=false,ended=false;

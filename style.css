@@ -1030,3 +1030,16 @@ body{background:linear-gradient(#cfe4ff 0%,#eaf3ff 50%,#fff0f4 100%) fixed}
 .oc-leaves{position:absolute;top:8px;left:10px;display:flex;gap:4px;font-size:18px;pointer-events:none;z-index:2}
 .oc-leaves span{filter:grayscale(1) opacity(.35);transition:filter .4s,transform .4s}
 .oc-leaves span.on{filter:none;transform:scale(1.08)}
+/* pantallas bajas: flechas en una sola fila y escenas compactas para que nada quede fuera */
+@media (max-height:720px){
+  .dpad{display:flex;gap:8px;justify-content:center}
+  .dpad button{width:54px;height:46px;border-radius:15px}
+  .dpad .l{order:1}.dpad .u{order:2}.dpad .d{order:3}.dpad .r{order:4}
+  .d2-scene{height:168px}.d2-spr{width:112px}
+  .dnd2{gap:5px}
+}
+#stage .clues{max-width:100%;box-sizing:border-box;padding-right:6px}
+@media (max-height:660px){.d2-scene{height:152px}.d2-spr{width:100px}.d2-acts button{padding-top:6px;padding-bottom:6px}}
+.oc-keys{display:flex;gap:8px;justify-content:center;width:100%;max-width:440px}
+.oc-key{flex:1 1 0;max-width:58px;height:50px;border-radius:50%/44%;border:0;background:radial-gradient(circle at 50% 38%,#1a1838 0 32%,var(--c) 34% 62%,#2b59c3 64%);box-shadow:0 4px 0 #1d3f8f,0 8px 14px -6px #2b2a6a88;touch-action:none;transition:transform .08s,filter .15s}
+.oc-key:active,.oc-key.on{transform:translateY(3px) scale(.96);filter:brightness(1.45) drop-shadow(0 0 10px var(--c));box-shadow:0 1px 0 #1d3f8f}
