@@ -372,3 +372,9 @@ window.QUEST[23]=[['Alcaldesa Pingüina','Esta noche maduran las luces del árbo
 window.BRIBE.vispera={o:{easy:true},d:'duendes más lentos y menos luces que guardar'};
 window.PUNISH&&(window.PUNISH.vispera={goal:46});
 })();
+
+/* ===== Día 13 · El vals del flan crujiente ===== */
+(function(){const D=window.DLG;const R=D.rhythm=D.rhythm||{};R.intro=['Hoy eres la guitarrista de la banda de la cocina. El flan solo se pone crujiente con música.','Cada círculo es una nota. Si aciertas suena bonito; si fallas, suena como gato pisado.'];
+R.ev=Object.assign(R.ev||{},{streak:[d=>d.n===10?'¡Diez notas seguidas! Multiplicador por dos. El flan ya mueve las caderas.':null,d=>d.n===20?'¡Veinte! Por tres. La cocina entera está bailando.':null,d=>d.n===30?'¡Treinta seguidas! Por cuatro. El chef está llorando sobre la masa.':null],
+ miss:[d=>d.n===4?'Cuatro notas perdidas. Mira el carril de la que viene, no la que ya pasó.':null,d=>d.n===8?'Ocho. El flan-ómetro está bajando: acierta unas cuantas para recuperarlo.':null,'Se te escapan las notas rápidas. En esas, toca un poquito antes.'],
+ rhythm_wrong:['Tocaste un carril sin nota. Eso no es música, es un susto.','Desafinado. Toca solo cuando la nota llega al círculo.']});})();
