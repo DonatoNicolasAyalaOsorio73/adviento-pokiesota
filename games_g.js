@@ -65,7 +65,7 @@ G.games.epic=cx=>{
         {who:'Barquero',t:'Llévate mi bote hasta la Cueva bajo el Mar, si sabes remar entre icebergs. O devuélveme mi sombrero y te doy el mapa del Puente de Galletas.'},
         {who:'DonaRta',t:'Remar o perseguir un sombrero. Los dos caminos llevan a la montaña. Solo uno moja.'}]}],
       choice:{title:'¿Cómo convences al barquero?',text:'Cada camino abre una ruta distinta hacia la montaña.',
-        opts:[{t:'Remar entre los icebergs',s:'Te llevas el bote hasta la Cueva bajo el Mar.',set:{route:'cave'},game:'e24row',gopt:()=>({goal:easy?320:450,lives:A()==='cat'?4:3}),say:'Remos al agua. Si ves un iceberg, no lo saludes: esquívalo.',go:'cruce'},
+        opts:[{t:'Remar entre los icebergs',s:'Te llevas el bote hasta la Cueva bajo el Mar.',set:{route:'cave'},game:'e24row',gopt:()=>({goal:easy?320:420,lives:A()==='cat'?5:4}),say:'Remos al agua. Si ves un iceberg, no lo saludes: esquívalo.',go:'cruce'},
               {t:'Atrapar el sombrero que se lleva el viento',s:'Si lo recuperas, te regala el mapa del Puente de Galletas.',set:{route:'bridge'},inc:1,game:'e24hat',gopt:()=>({goal:easy?5:7,time:A()==='ham'?85:70}),say:'Ayudar primero, viajar después. Eso dice mucho de ti.',go:'cruce'}]}},
     cruce:{ch:'Capítulo 2 · El camino a la montaña',mus:()=>F.route==='cave'?'cave':'bridge',cine:()=>F.route==='cave'?[{bg:'cave',kicker:'Capítulo 2',title:'La Cueva bajo el Mar',chars:[ch('hero',-.6,3,.2,'Pokiesota'),ch(A(),.6,3.3,-.2,AN())],lines:[
           'El bote los dejó en una cueva donde el mar se había quedado quieto de tanto frío. Las paredes sudaban hielo y al fondo brillaba un cristal enorme.',
