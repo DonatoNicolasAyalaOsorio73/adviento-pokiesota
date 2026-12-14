@@ -100,3 +100,16 @@ G.catFace=function(i){
   return '<svg viewBox="0 0 64 64" width="100%" height="100%"><path d="M10 28L12 8l16 11zM54 28L52 8 36 19z" fill="'+fur+'"/><path d="M14 24l1-9 8 6zM50 24l-1-9-8 6z" fill="#ff9fb2" opacity=".8"/><ellipse cx="32" cy="36" rx="23" ry="20" fill="'+fur+'"/>'+eyes+eyes2+'<path d="M29 41h6l-3 3z" fill="'+dark+'"/><path d="M32 44v2.5M32 46.5q-3 3-6 1M32 46.5q3 3 6 1" fill="none" stroke="'+dark+'" stroke-width="1.5" stroke-linecap="round"/><g stroke="'+dark+'" stroke-width="1" opacity=".55"><path d="M8 40l9 1M8 45l9-2M56 40l-9 1M56 45l-9-2"/></g>'+extra+'</svg>';
 };
 })();
+
+/* ===== Calidad automática según el teléfono =====
+   Empieza según la memoria y los núcleos del equipo y baja sola si los cuadros tardan. */
+(function(){const mem=navigator.deviceMemory||4,cores=navigator.hardwareConcurrency||4,small=Math.min(screen.width,screen.height)<=430;
+  let lvl=(mem<=3||cores<=4)?0:(mem<=4||small)?1:2;try{const f=localStorage.getItem('adv26q');if(f!==null)lvl=+f;}catch(e){}
+  const Q=G.Q={get lvl(){return lvl;},
+    pr:()=>Math.min(devicePixelRatio||1,[1,1.25,1.6][lvl]),
+    shadow:()=>lvl>0,map:()=>[256,512,1024][lvl],aa:()=>lvl>1,
+    soft:()=>lvl>1,
+    down(){if(lvl>0){lvl--;try{localStorage.setItem('adv26q',String(lvl));}catch(e){}return true;}return false;},
+    // vigila los cuadros de un bucle y avisa cuando hay que bajar la calidad
+    meter(onDown){let ema=16,n=0,cool=0;return dt=>{ema=ema*.92+dt*1000*.08;n++;if(cool>0){cool--;return;}if(n>90&&ema>30){n=0;cool=120;if(Q.down())onDown&&onDown(lvl);}};}};
+})();

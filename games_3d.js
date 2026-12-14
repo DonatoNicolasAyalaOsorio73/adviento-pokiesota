@@ -156,8 +156,8 @@ function mount3D(cx,LEVEL){
   load3().then(T=>{if(dead)return;load.remove();try{run(T);}catch(e){console.error(e);fail();}}).catch(e=>{console.error(e);fail();});
   function fail(){load.innerHTML='';load.append(h('p',{},'Este celular no pudo abrir el mundo 3D.'),h('button',{class:'btn primary',onclick:()=>{TP=null;wrap.remove();mount3D(cx,LEVEL);}},'Intentar otra vez'));}
   function run(T){
-    const rd=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});rd.setPixelRatio(Math.min(2,devicePixelRatio||1));rd.setSize(W,H);
-    rd.shadowMap.enabled=true;rd.shadowMap.type=T.PCFSoftShadowMap;rd.toneMapping=T.ACESFilmicToneMapping;rd.toneMappingExposure=1.08;rd.outputColorSpace=T.SRGBColorSpace;
+    const rd=new T.WebGLRenderer({antialias:G.Q.aa(),powerPreference:'high-performance'});rd.setPixelRatio(G.Q.pr());rd.setSize(W,H);
+    rd.shadowMap.enabled=G.Q.shadow();rd.shadowMap.type=G.Q.soft()?T.PCFSoftShadowMap:T.PCFShadowMap;const qMeter=G.Q.meter(l=>{rd.setPixelRatio(G.Q.pr());rd.setSize(W,H);if(!G.Q.shadow())rd.shadowMap.enabled=false;});rd.toneMapping=T.ACESFilmicToneMapping;rd.toneMappingExposure=1.08;rd.outputColorSpace=T.SRGBColorSpace;
     rd.domElement.style.cssText='display:block;width:100%;height:100%;touch-action:none';wrap.prepend(rd.domElement);
     const scene=new T.Scene(),cam=new T.PerspectiveCamera(42,W/H,.1,90);
     cleanup.push(()=>{rd.dispose();scene.traverse(o=>{o.geometry&&o.geometry.dispose();});});
@@ -169,7 +169,7 @@ function mount3D(cx,LEVEL){
     const world=Object.assign({},K,{T,scene,cam,solid,solids,acts,hero,HS,cx,box,bounds:[-6,6,-6,6],cele:false,celeT:0,carry:null});
     world.say=(e,d)=>G.watch(e,d);
     world.burst=(p,col,n=14)=>{for(let i=0;i<n;i++){const s=K.glow(col,.35);s.position.copy(p);scene.add(s);sparks.push({s,v:new T.Vector3(R(-2,2),R(1.5,4),R(-2,2)),l:1});}};
-    world.light=(o={})=>{scene.add(new T.HemisphereLight(o.sky||'#fff4ea',o.gnd||'#c7907a',o.hi||1.05));const sun=new T.DirectionalLight(o.sun||'#fff0dc',o.si||2.2);sun.position.set(...(o.pos||[5,11,7]));sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+    world.light=(o={})=>{scene.add(new T.HemisphereLight(o.sky||'#fff4ea',o.gnd||'#c7907a',o.hi||1.05));const sun=new T.DirectionalLight(o.sun||'#fff0dc',o.si||2.2);sun.position.set(...(o.pos||[5,11,7]));sun.castShadow=G.Q.shadow();sun.shadow.mapSize.set(G.Q.map(),G.Q.map());
       const e=o.ext||9;Object.assign(sun.shadow.camera,{left:-e,right:e,top:e,bottom:-e,near:1,far:40});sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;scene.add(sun);world.sun=sun;return sun;};
     world.pick=(mesh)=>{world.carry=mesh;hero.userData.hold.add(mesh);mesh.position.set(0,0,0);};
     world.drop=()=>{const m=world.carry;world.carry=null;if(m&&m.parent)m.parent.remove(m);return m;};
@@ -211,7 +211,7 @@ function mount3D(cx,LEVEL){
     const veil=h('div',{class:'veil'},h('h3',{},LV.title),h('p',{},LV.blurb),h('button',{class:'btn primary',onclick:()=>{G.audio();veil.remove();running=true;LV.start&&LV.start();}},'¡Comenzar aventura!'));wrap.append(veil);
     world.end=(win,title,msg)=>{if(ended)return;ended=true;running=false;if(!win)cx.lose(title,msg);};
     world.addTime=s=>{timeLeft+=s;};world.time=()=>timeLeft;
-    const cpos=new T.Vector3(HS.x,7.5,HS.z+8.5),look=new T.Vector3();
+    const cpos=new T.Vector3(HS.x,7.5,HS.z+8.5),look=new T.Vector3(),_v1=new T.Vector3(),_v2=new T.Vector3();
     function tryMove(s,ax,step){const o={...s};o[ax]+=step;const b=box(o);const[b0,b1,b2,b3]=world.bounds;if(b.minx<b0||b.maxx>b1||b.minz<b2||b.maxz>b3)return false;
       for(const q of solids){if(q===s||q.top<.05)continue;const c=box(q);if(b.minx<c.maxx&&b.maxx>c.minx&&b.minz<c.maxz&&b.maxz>c.minz)return false;}
       s[ax]+=step;s.mesh&&(s.mesh.position[ax]+=step);s.onMove&&s.onMove();return true;}
@@ -231,7 +231,7 @@ function mount3D(cx,LEVEL){
       HS.vy-=20*dt;HS.y+=HS.vy*dt;let gnd=0;for(const s of solids){const b=box(s);if(nx>b.minx-.15&&nx<b.maxx+.15&&nz>b.minz-.15&&nz<b.maxz+.15&&s.top<=HS.y+.38&&s.top>gnd)gnd=s.top;}
       if(HS.y<=gnd){if(!HS.ground&&HS.vy<-6)G.tone(220,.05,'sine',.05);HS.y=gnd;HS.vy=0;HS.ground=true;}else if(HS.y>gnd+.05)HS.ground=false;
       HS.mode=HS.stun>0?'scared':!HS.ground?'air':pushing&&HS.push>.22?'push':world.carry?'carry':L>.1?'walk':'idle';}
-    function frame(ts){raf=requestAnimationFrame(frame);const real=Math.min(.25,(ts-(last||ts))/1000);last=ts;
+    function frame(ts){raf=requestAnimationFrame(frame);if(document.hidden){last=ts;return;}const real=Math.min(.25,(ts-(last||ts))/1000);last=ts;qMeter(real);
       // pasos fijos: en celulares lentos el juego no se pone en cámara lenta
       const nSub=Math.max(1,Math.ceil(real/.04)),dt=real/nSub;let live=false;for(let si=0;si<nSub;si++){t+=dt;
       live=running&&!G.paused&&!ended;
@@ -245,7 +245,7 @@ function mount3D(cx,LEVEL){
       sparks.forEach(s=>{s.v.y-=9*dt;s.s.position.addScaledVector(s.v,dt);s.l-=dt*1.4;s.s.material.opacity=Math.max(0,s.l);});for(let i=sparks.length-1;i>=0;i--)if(sparks[i].l<=0){scene.remove(sparks[i].s);sparks.splice(i,1);}
       conf.forEach(c=>{c.p.position.y-=c.v*dt;c.p.rotation.x+=c.r.x*dt;c.p.rotation.y+=c.r.y*dt;if(c.p.position.y<0)c.p.position.y=R(4,6);});
       const tg=world.cele?{x:HS.x+Math.sin(world.celeT*.5)*1.2,z:HS.z+.6,d:.85}:(LV.camTarget?LV.camTarget():null);const cxT=tg?tg.x:HS.x,czT=tg?tg.z:HS.z,dist=tg?tg.d:(LV.camDist||1);
-      cpos.lerp(new T.Vector3(cxT,6.6*dist+HS.y*.5,czT+7.6*dist),Math.min(1,dt*3));cam.position.copy(cpos);look.lerp(new T.Vector3(cxT,HS.y*.6+.6,czT),Math.min(1,dt*5));cam.lookAt(look);
+      _v1.set(cxT,6.6*dist+HS.y*.5,czT+7.6*dist);cpos.lerp(_v1,Math.min(1,real*3));cam.position.copy(cpos);_v2.set(cxT,HS.y*.6+.6,czT);look.lerp(_v2,Math.min(1,real*5));cam.lookAt(look);
       rd.render(scene,cam);}
     raf=requestAnimationFrame(frame);cleanup.push(()=>cancelAnimationFrame(raf));
     world.LV=LV;if(window.__A3)window.__A3.w=world;

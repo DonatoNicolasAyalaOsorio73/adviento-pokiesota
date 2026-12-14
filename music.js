@@ -183,9 +183,12 @@ function A(){if(!ac){try{ac=(G.audio&&G.audio())||new AC();}catch(e){ac=new AC()
 function wavURL(buf,gain=1){const n=buf.length,sr=buf.sampleRate,ch=[buf.getChannelData(0),buf.getChannelData(buf.numberOfChannels>1?1:0)];let pk=0;for(const c of ch)for(let i=0;i<n;i+=7)pk=Math.max(pk,Math.abs(c[i]));let ss=0,nn=0;for(const c of ch)for(let i=0;i<n;i+=13){ss+=c[i]*c[i];nn++;}const rms=Math.sqrt(ss/Math.max(1,nn))||1e-4;const g=gain*Math.min(pk>0?.98/pk:1,.12/rms);
   const dv=new DataView(new ArrayBuffer(44+n*4)),ws=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i));};
   ws(0,'RIFF');dv.setUint32(4,36+n*4,true);ws(8,'WAVE');ws(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,2,true);dv.setUint32(24,sr,true);dv.setUint32(28,sr*4,true);dv.setUint16(32,4,true);dv.setUint16(34,16,true);ws(36,'data');dv.setUint32(40,n*4,true);
-  let o=44;for(let i=0;i<n;i++){for(let c=0;c<2;c++){const v=Math.max(-1,Math.min(1,ch[c][i]*g));dv.setInt16(o,v*32767,true);o+=2;}}return URL.createObjectURL(new Blob([dv.buffer],{type:'audio/wav'}));}
+  let o=44,i=0;const step=60000;const L=ch[0],Rr=ch[1];
+  return new Promise(res=>{const work=()=>{const e=Math.min(n,i+step);for(;i<e;i++){let v=L[i]*g;v=v>1?1:v<-1?-1:v;dv.setInt16(o,v*32767,true);v=Rr[i]*g;v=v>1?1:v<-1?-1:v;dv.setInt16(o+2,v*32767,true);o+=4;}
+    if(i<n)setTimeout(work,0);else res(URL.createObjectURL(new Blob([dv.buffer],{type:'audio/wav'})));};work();});}
 function songFor(name,dd){const day=dd||(G.ctl&&G.ctl.cur&&G.ctl.cur.d)||0;const cfg=DAYCFG[day]||null;const st=cfg?cfg.st:(OLDMAP[name]||'hero');return{st,seed:day*97+st.length*13+5,cfg};}
-function get(st,seed,cfg){const k=st+'#'+seed;if(!cache[k]){const b=renderSong(st,seed,'base',cfg).then(x=>(x.url=wavURL(x.buf,(STY[st].vol||1)),x));cache[k]={b,t:STY[st].tense==='none'?new Promise(()=>{}):b.then(()=>renderSong(st,seed,'tense',cfg))};}return cache[k];}
+function get(st,seed,cfg){const k=st+'#'+seed;if(!cache[k]){const b=renderSong(st,seed,'base',cfg).then(async x=>{x.url=await wavURL(x.buf,(STY[st].vol||1));return x;});let tp=null;
+  cache[k]={b,T:()=>tp||(tp=STY[st].tense==='none'?new Promise(()=>{}):b.then(()=>renderSong(st,seed,'tense',cfg)))};}return cache[k];}
 /* transiciones: fundidos suaves (en iPhone el volumen de <audio> es fijo; ahí el corte se suaviza con la capa WebAudio) */
 const VOL=.55;let elB=null,fadeT=new Map();
 const volOK=(()=>{try{const a=new Audio();a.volume=.5;return Math.abs(a.volume-.5)<.01;}catch(e){return false;}})();
@@ -208,24 +211,24 @@ function intensityLoop(){clearInterval(timer);timer=setInterval(()=>{if(!playing
   if(drift>.08)syncTense(tense.buf);try{tense.g.gain.setTargetAtTime(G.muted?0.0001:tenseLvl*.9*duck,ac.currentTime,.4);}catch(e){}},500);}
 function swapTo(url,fadeIn=1400){const old=el;el=(elB&&elB!==old)?elB:mkEl();elB=old;el.loop=true;el.src=url;el.muted=!!G.muted;try{el.volume=volOK?0:VOL;}catch(e){}
   const p=el.play();if(p&&p.catch)p.catch(()=>{});if(old)fadeOutStop(old,fadeIn);fadeEl(el,target(),fadeIn);return p;}
-G.music={_render:async(st,seed,cfg,layer)=>{const x=await renderSong(st,seed,layer||"base",cfg);return wavURL(x.buf,1);},
+G.music={_render:async(st,seed,cfg,layer)=>{const x=await renderSong(st,seed,layer||"base",cfg);return await wavURL(x.buf,1);},
   start(name,day){const wasPlaying=el&&!el.paused;want=null;clearInterval(timer);playingNew=false;if(tense&&ac){try{tense.g.gain.setTargetAtTime(0.0001,ac.currentTime,.2);tense.s.stop(ac.currentTime+1);}catch(e){}tense=null;}
     if(!name){stopAll();return;}try{A();}catch(e){}duck=1;const {st,seed,cfg}=(name&&typeof name==='object')?{st:name.st,seed:name.seed||131,cfg:name}:songFor(name,day);const token={};want=token;cur={st,seed,cfg};
     const P=get(st,seed,cfg);let ready=false;
     // si la canción aún no está lista, entra con suavidad un tema corto y luego se funde con la canción completa
     const ph=setTimeout(()=>{if(ready||want!==token||!OLD||!OLD._r)return;try{swapTo(OLD._r(OLDMAP[name]?name:'cute'),900);}catch(e){}},wasPlaying?250:0);
     P.b.then(b=>{ready=true;clearTimeout(ph);if(want!==token)return;const pl=swapTo(b.url,1800);playingNew=true;if(pl&&pl.catch)pl.catch(()=>{playingNew=false;});
-      tenseLvl=0;intensityLoop();P.t.then(t=>{if(want===token&&playingNew)syncTense(t.buf);}).catch(()=>{});}).catch(e=>{ready=true;});},
+      tenseLvl=0;intensityLoop();setTimeout(()=>{if(want!==token)return;const go=()=>P.T().then(t=>{if(want===token&&playingNew)syncTense(t.buf);}).catch(()=>{});(window.requestIdleCallback||setTimeout)(go,{timeout:4000});},5000);}).catch(e=>{ready=true;});},
   stop(){want=null;stopAll(900);},
   mute(m){if(el)el.muted=m;if(elB)elB.muted=m;if(jel)jel.muted=m;if(master&&ac)master.gain.setTargetAtTime(m?0:.5,ac.currentTime,.05);OLD&&OLD.mute(m);},
   tension(v){this._force=v;},bad(){badAt=Date.now();},
   async jingle(kind){if(G.muted||(!playingNew&&kind==='lose'))return;const c=cur||songFor('cute');
     // la música baja con suavidad, suena la frase y luego se despide
     duck=kind==='win'?.3:.15;if(el&&volOK)fadeEl(el,target(),350);if(tense&&ac)try{tense.g.gain.setTargetAtTime(0.0001,ac.currentTime,.12);}catch(e){}
-    try{const buf=await renderJingle(kind,c.st,c.seed,c.cfg);jel=jel||mkEl();jel.loop=false;jel.src=wavURL(buf,.9);jel.volume=volOK?.9:1;jel.play().catch(()=>{});}catch(e){}
+    try{const buf=await renderJingle(kind,c.st,c.seed,c.cfg);jel=jel||mkEl();jel.loop=false;jel.src=await wavURL(buf,.9);jel.volume=volOK?.9:1;jel.play().catch(()=>{});}catch(e){}
     setTimeout(()=>{want=null;stopAll(kind==='win'?1600:900);},kind==='win'?700:250);},
   _dbg:()=>({state:ac&&ac.state,el:el&&!el.paused,vol:el&&+el.volume.toFixed(2),src:el&&el.src.slice(0,10),tense:!!tense,cur:cur&&cur.st,newOn:playingNew}),_force:null,_r:OLD&&OLD._r,styleOf:d=>DAYSTY[d]||'hero',
-  prerender(d){const {st,seed,cfg}=songFor('',d);const P=get(st,seed,cfg);return STY[st].tense==='none'?Promise.all([P.b,P.b]):Promise.all([P.b,P.t]);}
+  prerender(d){const {st,seed,cfg}=songFor('',d);const P=get(st,seed,cfg);return P.b;}
 };
 /* empieza a preparar la canción apenas ella toca un día (mientras lee la historia) */
 document.addEventListener('click',e=>{const d=e.target.closest&&e.target.closest('[data-d]');if(d&&DAYCFG[d.dataset.d]){const x=songFor('',+d.dataset.d);get(x.st,x.seed,x.cfg);}},true);

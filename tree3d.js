@@ -28,7 +28,7 @@ function build(){
   scene=new T.Scene();
   cam=new T.PerspectiveCamera(30,1,.1,60);
   scene.add(new T.HemisphereLight(0xeaf2ff,0x6a5c9a,1.05));
-  const key=new T.DirectionalLight(0xfff2e0,2.2);key.position.set(2.5,4.5,3.5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-2,right:2,top:3,bottom:-1,near:.5,far:14});key.shadow.radius=6;key.shadow.bias=-.0005;scene.add(key);
+  const key=new T.DirectionalLight(0xfff2e0,2.2);key.position.set(2.5,4.5,3.5);key.castShadow=true;key.shadow.mapSize.set(G.Q.map(),G.Q.map());Object.assign(key.shadow.camera,{left:-2,right:2,top:3,bottom:-1,near:.5,far:14});key.shadow.radius=6;key.shadow.bias=-.0005;scene.add(key);
   const rim=new T.DirectionalLight(0xb9a6ff,1.4);rim.position.set(-3,2,-3);scene.add(rim);
   const warm=new T.PointLight(0xffc870,0,3,2);warm.position.set(0,1.2,1.6);scene.add(warm);ui.warm=warm;
   // suelo nevado
@@ -145,7 +145,7 @@ function bindInput(el){let last=null,moved=0;
 
 /* ---------- bucle ---------- */
 let lastT=now();
-function frame(){requestAnimationFrame(frame);const t=now(),dt=Math.min(.05,(t-lastT)/1000);lastT=t;
+let skip=0;function frame(){requestAnimationFrame(frame);if(!drag&&!anims.length&&(skip=(skip+1)%2))return;const t=now(),dt=Math.min(.05,(t-lastT)/1000);lastT=t;
   const home=document.getElementById('home');if(!ok||!home||home.hidden||document.hidden)return;const r=ui.box.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
   resize();
   for(let i=anims.length-1;i>=0;i--){const a=anims[i];if(t<a.t0)continue;const k=clamp((t-a.t0)/a.dur,0,1);a.fn(k);if(k>=1){anims.splice(i,1);a.done&&a.done();}}
@@ -197,8 +197,8 @@ function update(){if(!ok)return;const lit=litDays();if(!played){played=true;play
   if(fresh.length){busy=true;const next=i=>{if(i>=fresh.length){busy=false;try{localStorage.setItem(SEEN,JSON.stringify(lit));}catch(e){}return;}newLight(fresh[i],()=>next(i+1));};setTimeout(()=>next(0),600);}}
 G.tree3d={get ok(){return ok},update,replay:()=>{played=false;update();}};
 (async()=>{try{T=await import('./three.module.min.js');
-  R=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.setClearColor(0,0);
-  R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.1;R.outputColorSpace=T.SRGBColorSpace;
+  R=new T.WebGLRenderer({antialias:G.Q.aa(),alpha:true,powerPreference:'default'});R.setPixelRatio(G.Q.pr());R.setClearColor(0,0);
+  R.shadowMap.enabled=G.Q.shadow();R.shadowMap.type=T.PCFShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.1;R.outputColorSpace=T.SRGBColorSpace;
   if(!R.getContext())throw 0;build();mount();ok=true;requestAnimationFrame(frame);
   const tryStart=()=>{const home=document.getElementById('home');if(home&&!home.hidden&&G.ctl)update();else setTimeout(tryStart,300);};tryStart();
 }catch(e){console.warn('Árbol 3D no disponible',e);}})();

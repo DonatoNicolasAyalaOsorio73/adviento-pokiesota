@@ -25,7 +25,7 @@ function snowTex(w,base='#eef2ff'){return w.canvasTex(256,256,(c,W,H)=>{c.fillSt
 function gearMesh(w,s=1,col='#ffd166'){const{T,M,mesh,grp}=w;const g=grp(0,0,0);const m=M(col,{metalness:.55,roughness:.3,emissive:'#7a5a10',emissiveIntensity:.35});
   const d=mesh(new T.CylinderGeometry(.3*s,.3*s,.12*s,20),m,0,0,0,g);d.rotation.x=Math.PI/2;for(let i=0;i<8;i++){const a=i/8*TT;const tth=mesh(w.rbox(.12*s,.14*s,.12*s,.02),m,Math.cos(a)*.34*s,Math.sin(a)*.34*s,0,g);tth.rotation.z=a;}
   const hub=mesh(new T.CylinderGeometry(.09*s,.09*s,.16*s,12),w.M('#7a4a20'),0,0,0,g);hub.rotation.x=Math.PI/2;return g;}
-function snowfall(w,n=300,area=14,cxp=0,czp=0){const{T,scene}=w;const p=[];for(let i=0;i<n;i++)p.push(cxp+R(-area,area),R(0,12),czp+R(-area,area));const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(p,3));
+function snowfall(w,n=300,area=14,cxp=0,czp=0){n=Math.round(n*[.4,.7,1][G.Q.lvl]);const{T,scene}=w;const p=[];for(let i=0;i<n;i++)p.push(cxp+R(-area,area),R(0,12),czp+R(-area,area));const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(p,3));
   scene.add(new T.Points(geo,new T.PointsMaterial({color:'#ffffff',size:.09,transparent:true,opacity:.85})));
   return(dt,wind=0)=>{const a=geo.attributes.position.array;for(let i=0;i<a.length;i+=3){a[i+1]-=dt*(1+(i%5)*.15);a[i]+=wind*dt+Math.sin(a[i+1]+i)*dt*.15;if(a[i+1]<0){a[i+1]=12;}}geo.attributes.position.needsUpdate=true;};}
 const ALLYN={cat:'el gato negro',ham:'el hámster',dragon:'el dragoncito de azúcar'};

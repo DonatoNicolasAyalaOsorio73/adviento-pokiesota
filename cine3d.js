@@ -69,10 +69,10 @@ function sky(K,scene,top,bot,stars=true){const{T}=K;scene.background=new T.Color
   const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;scene.add(new T.Mesh(g,new T.MeshBasicMaterial({map:tx,side:T.BackSide,fog:false,depthWrite:false})));
   if(stars){const pts=[];for(let i=0;i<260;i++){const a=Math.random()*Math.PI*2,e=R(.12,1.2);pts.push(Math.cos(a)*Math.cos(e)*70,Math.sin(e)*70,Math.sin(a)*Math.cos(e)*70);}
     const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pts,3));scene.add(new T.Points(geo,new T.PointsMaterial({color:'#ffffff',size:.35,fog:false,transparent:true,opacity:.85})));}}
-function snowfall(K,scene,n=500,area=26){const{T}=K;const p=[];for(let i=0;i<n;i++)p.push(R(-area,area),R(0,16),R(-area,area));const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(p,3));
+function snowfall(K,scene,n=500,area=26){n=Math.round(n*[.4,.7,1][G.Q.lvl]);const{T}=K;const p=[];for(let i=0;i<n;i++)p.push(R(-area,area),R(0,16),R(-area,area));const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(p,3));
   const m=new T.Points(geo,new T.PointsMaterial({color:'#ffffff',size:.12,transparent:true,opacity:.9}));scene.add(m);
   return dt=>{const a=geo.attributes.position.array;for(let i=0;i<a.length;i+=3){a[i+1]-=dt*(1+(i%7)*.12);a[i]+=Math.sin(a[i+1]+i)*dt*.2;if(a[i+1]<0)a[i+1]=16;}geo.attributes.position.needsUpdate=true;};}
-function lights(K,scene,o={}){const{T}=K;scene.add(new T.HemisphereLight(o.sky||'#b9c6ff',o.gnd||'#3a2f6a',o.hi||1.1));const sun=new T.DirectionalLight(o.sun||'#dfe6ff',o.si||1.6);sun.position.set(...(o.pos||[6,12,8]));sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+function lights(K,scene,o={}){const{T}=K;scene.add(new T.HemisphereLight(o.sky||'#b9c6ff',o.gnd||'#3a2f6a',o.hi||1.1));const sun=new T.DirectionalLight(o.sun||'#dfe6ff',o.si||1.6);sun.position.set(...(o.pos||[6,12,8]));sun.castShadow=G.Q.shadow();sun.shadow.mapSize.set(G.Q.map(),G.Q.map());
   Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14,near:1,far:50});sun.shadow.bias=-.0004;scene.add(sun);return sun;}
 function ground(K,scene,col,size=60,tex){const{T,mesh}=K;const g=mesh(new T.CircleGeometry(size,48),new T.MeshStandardMaterial({color:col,roughness:.95,map:tex||null}),0,0,0,scene,false);g.rotation.x=-Math.PI/2;g.receiveShadow=true;return g;}
 function bigTree(K,scene,lit,x=0,z=0){const{T,M,mesh,grp}=K;const g=grp(x,0,z,scene);mesh(new T.CylinderGeometry(.35,.5,1.4,12),M('#6a4428'),0,.7,0,g);
@@ -164,7 +164,7 @@ G.cine3d=function(scenes,done){
   let closed=false,rd=null,raf=0,scene=null,K=null,cur=null,snow=null,clock=0,last=0,si=-1,li=0,typing=null,full='',shown=0,speaker='',sceneT=0,dur=10,camIx=0;
   const end=()=>{if(closed)return;closed=true;cancelAnimationFrame(raf);ov.classList.add('out');setTimeout(()=>{try{rd&&rd.dispose();}catch(e){}ov.remove();G.paused=!!document.querySelector('.sheet,.dlg,.c3');},500);done&&done();};
   load3().then(T=>{if(closed)return;try{
-    rd=new T.WebGLRenderer({antialias:true});rd.setPixelRatio(Math.min(1.5,devicePixelRatio||1));rd.setSize(innerWidth,innerHeight);rd.shadowMap.enabled=true;rd.shadowMap.type=T.PCFSoftShadowMap;
+    rd=new T.WebGLRenderer({antialias:G.Q.aa()});rd.setPixelRatio(G.Q.pr());rd.setSize(innerWidth,innerHeight);rd.shadowMap.enabled=G.Q.shadow();rd.shadowMap.type=T.PCFShadowMap;
     rd.toneMapping=T.ACESFilmicToneMapping;rd.toneMappingExposure=1.1;rd.outputColorSpace=T.SRGBColorSpace;cvHost.append(rd.domElement);
     const cam=new T.PerspectiveCamera(40,innerWidth/innerHeight,.1,200);const onR=()=>{rd.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();};addEventListener('resize',onR);
     const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;

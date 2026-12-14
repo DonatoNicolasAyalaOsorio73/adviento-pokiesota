@@ -29,7 +29,7 @@ function build(){
   scene=new T.Scene();
   cam=new T.PerspectiveCamera(26,W/H,.1,50);cam.position.set(0,1.55,6.4);cam.lookAt(0,1.24,0);
   scene.add(new T.HemisphereLight(0xfdf7ff,0x8f86b8,1.15));
-  const key=new T.DirectionalLight(0xfff3e6,2.6);key.position.set(2.2,4.2,3.6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+  const key=new T.DirectionalLight(0xfff3e6,2.6);key.position.set(2.2,4.2,3.6);key.castShadow=true;key.shadow.mapSize.set(512,512);
   Object.assign(key.shadow.camera,{left:-1.6,right:1.6,top:3,bottom:-.4,near:.5,far:12});key.shadow.bias=-.0006;key.shadow.normalBias=.02;key.shadow.radius=5;scene.add(key);
   const rim=new T.DirectionalLight(0xc8b6ff,1.6);rim.position.set(-3,2.5,-3);scene.add(rim);
   const fill=new T.DirectionalLight(0xffd6e6,.55);fill.position.set(-3,1,3);scene.add(fill);
@@ -295,15 +295,15 @@ function animate(el,now,dt){
 let last=performance.now(),acc=0,FPS=30,ema=8;
 function visible(el){if(!el.isConnected||!el.offsetParent)return false;const r=el.getBoundingClientRect();return r.width>8&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth;}
 function ensureCanvas(el){let c=el.querySelector(':scope>canvas.b3d');if(!c){c=document.createElement('canvas');c.className='b3d';el.prepend(c);el.classList.add('has3d');}return c;}
-function frame(now){requestAnimationFrame(frame);if(document.hidden)return;const dt=Math.min(.1,(now-last)/1000);acc+=dt;last=now;const playing=!document.querySelector('#play')?.hidden&&!document.querySelector('.dlg,.sheet,.drx');const fps=playing?Math.min(FPS,15):FPS;if(acc<1/fps)return;const d=acc;acc=0;
+function frame(now){requestAnimationFrame(frame);if(document.hidden)return;const dt=Math.min(.1,(now-last)/1000);acc+=dt;last=now;const playing=!document.querySelector('#play')?.hidden&&!document.querySelector('.dlg,.sheet,.drx');const heavy=!!document.querySelector('.a3 canvas, .c3');const fps=heavy?6:playing?Math.min(FPS,12):FPS;if(acc<1/fps)return;const d=acc;acc=0;
   const list=[...document.querySelectorAll('.buddy')].filter(e=>visible(e)&&e.getBoundingClientRect().width>=62);if(!list.length)return;const t0=performance.now();
-  for(const el of list){const c=ensureCanvas(el);const r=el.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);
+  for(const el of list){const c=ensureCanvas(el);const r=el.getBoundingClientRect(),dpr=G.Q.pr();
     const cw=Math.round(r.width*dpr),ch=Math.round(cw*H/W);if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch;}
     animate(el,now,d);R.render(scene,cam);const g=c.getContext('2d');g.clearRect(0,0,cw,ch);g.drawImage(R.domElement,0,0,cw,ch);}
   ema=ema*.9+(performance.now()-t0)/list.length*.1;if(ema>16&&FPS>15)FPS=15;if(ema>32&&R.shadowMap.enabled){R.shadowMap.enabled=false;FPS=10;}
 }
 (async()=>{try{T=await import('./three.module.min.js');
   R=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});R.setPixelRatio(1);R.setSize(W,H,false);R.setClearColor(0x000000,0);
-  R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;R.outputColorSpace=T.SRGBColorSpace;
+  R.shadowMap.enabled=G.Q.lvl>1;R.shadowMap.type=T.PCFShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;R.outputColorSpace=T.SRGBColorSpace;
   if(!R.getContext())throw 0;build();ok=true;G.buddy3d=true;requestAnimationFrame(frame);}catch(e){console.warn('DonaRta 3D no disponible; se usa el dibujo 2D.');}})();
 })();

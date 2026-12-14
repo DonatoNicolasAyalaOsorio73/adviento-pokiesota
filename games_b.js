@@ -151,7 +151,7 @@ G.games.rhythm=cx=>{
   const wAt=y=>{const k=(y-TOP)/(BOT-TOP);return (TW+(BW-TW)*k)/NL;};
   const yOf=p=>TOP+(hitY-TOP)*Math.pow(Math.max(0,p),1.35);
   const fretX=l=>xAt(l,hitY);
-  const cv=h('canvas',{width:W*2,height:H*2,style:`width:${W}px;height:${H}px;touch-action:none;border-radius:20px;display:block`});const c=cv.getContext('2d');c.scale(2,2);
+  const DPR=Math.min(2,Math.max(1,G.Q?G.Q.pr()+.25:2));const cv=h('canvas',{width:W*DPR|0,height:H*DPR|0,style:`width:${W}px;height:${H}px;touch-action:none;border-radius:20px;display:block`});const c=cv.getContext('2d',{alpha:false});c.scale(DPR,DPR);
   const ptr=new Map();const laneOfX=(x,y)=>{if(y<HUD)return -1;let b=0,bd=1e9;for(let l=0;l<NL;l++){const d=Math.abs(x-xAt(l,Math.max(y,hitY-40)));if(d<bd){bd=d;b=l;}}return b;};
   const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height];};
   cv.addEventListener('pointerdown',e=>{e.preventDefault();const[x,y]=pos(e);if(y<HUD&&x>W*.55){useStar();return;}const l=laneOfX(x,y);if(l<0)return;ptr.set(e.pointerId,l);try{cv.setPointerCapture(e.pointerId);}catch(_){}press(l);});
