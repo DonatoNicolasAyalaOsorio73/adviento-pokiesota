@@ -208,7 +208,7 @@ function swapTo(url,fadeIn=1400){const old=el;el=(elB&&elB!==old)?elB:mkEl();elB
   const p=el.play();if(p&&p.catch)p.catch(()=>{});if(old)fadeOutStop(old,fadeIn);fadeEl(el,target(),fadeIn);return p;}
 G.music={
   start(name,day){const wasPlaying=el&&!el.paused;want=null;clearInterval(timer);playingNew=false;if(tense&&ac){try{tense.g.gain.setTargetAtTime(0.0001,ac.currentTime,.2);tense.s.stop(ac.currentTime+1);}catch(e){}tense=null;}
-    if(!name){stopAll();return;}try{A();}catch(e){}duck=1;const {st,seed,cfg}=songFor(name,day);const token={};want=token;cur={st,seed,cfg};
+    if(!name){stopAll();return;}try{A();}catch(e){}duck=1;const {st,seed,cfg}=(name&&typeof name==='object')?{st:name.st,seed:name.seed||131,cfg:name}:songFor(name,day);const token={};want=token;cur={st,seed,cfg};
     const P=get(st,seed,cfg);let ready=false;
     // si la canción aún no está lista, entra con suavidad un tema corto y luego se funde con la canción completa
     const ph=setTimeout(()=>{if(ready||want!==token||!OLD||!OLD._r)return;try{swapTo(OLD._r(OLDMAP[name]?name:'cute'),900);}catch(e){}},wasPlaying?250:0);

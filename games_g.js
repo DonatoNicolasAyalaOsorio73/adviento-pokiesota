@@ -26,7 +26,7 @@ G.cine=function(scenes,done){const ov=h('div',{class:'cine'});const stage=h('div
   let si=0,li=0,closed=false,busy=false;
   const end=()=>{if(closed)return;closed=true;ov.classList.add('out');setTimeout(()=>{ov.remove();G.paused=!!document.querySelector('.sheet,.dlg');},450);done&&done();};
   function showScene(){busy=false;const S=scenes[si];if(!S)return end();stage.innerHTML=sceneSVG(S.bg);const C=CHAR();
-    (S.chars||[]).forEach((c,i)=>{const el=h('div',{class:`cine-char ${c.side||'l'}`,style:`animation-delay:${.3+i*.25}s`});el.innerHTML=C[c.k]||'';stage.append(el);});
+    (S.chars||[]).forEach((c,i)=>{const el=h('div',{class:`cine-char ${c.side||'l'}`,style:`animation-delay:${.3+i*.25}s`});if(c.k==='mouse'||c.k==='donarta')el.append(h('div',{class:'buddy'}));else el.innerHTML=C[c.k]||'';stage.append(el);});
     if(S.title){const t=h('div',{class:'cine-title'},h('small',{},S.kicker||''),h('b',{},S.title));stage.append(t);}
     li=0;line();G.tone(392,.3,'sine',.06);G.tone(523,.4,'sine',.05,.2);}
   function line(){const S=scenes[si],L=S.lines[li];const isObj=typeof L==='object';who.textContent=isObj?L.who:'';who.style.display=isObj?'':'none';p.textContent=isObj?L.t:L;p.classList.remove('in');void p.offsetWidth;p.classList.add('in');}
@@ -34,89 +34,123 @@ G.cine=function(scenes,done){const ov=h('div',{class:'cine'});const stage=h('div
   skip.onclick=e=>{e.stopPropagation();end();};showScene();};
 
 /* ---------- La aventura ---------- */
+const MUS={pro:{st:'mystery',lead:'musicbox',arp:'celesta',root:62,bpm:84,seed:2401},muelle:{st:'ocean',lead:'ocarina',arp:'harp',root:64,bpm:88,seed:2402},
+  cave:{st:'suspense',lead:'flute',arp:'harp',root:57,bpm:76,seed:2403},bridge:{st:'playful',lead:'flute',arp:'marimba',root:67,bpm:120,seed:2404},
+  town:{st:'adventure',lead:'accordion',arp:'guitar',root:65,bpm:112,mode:'major',seed:2405},slope:{st:'snow',lead:'flute',arp:'celesta',root:67,bpm:100,seed:2406},
+  jars:{st:'dream',lead:'musicbox',arp:'harp',root:65,bpm:80,seed:2407},boss:{st:'battle',lead:'horn',arp:'stacc',root:62,bpm:132,seed:2408},end:{st:'hero',lead:'ocarina',arp:'harp',root:65,bpm:104,seed:2409}};
+let musNow='';function music(k){if(musNow===k||!G.music||!MUS[k])return;musNow=k;try{G.music.start(MUS[k]);}catch(e){}}
+const ch=(k,x,z,ry,name,mode)=>({k,x,z,ry:ry||0,name:name||'',mode:mode||'idle'});
+const ALLYV={cat:'Gato negro',ham:'Hámster',dragon:'Dragoncito'};
 G.games.epic=cx=>{
   const easy=!!cx.opts.easy;
-  let S=load()||{n:'pro',F:{k:0},seen:{}};const F=S.F;let subs=[];
+  let S=load()||{n:'pro',F:{k:0},seen:{}};if(S.v!==3)S={v:3,n:'pro',F:{k:0},seen:{}};const F=S.F;let subs=[];musNow='';
   const clean=()=>{subs.forEach(f=>{try{f();}catch(e){}});subs=[];};cx.on(clean);
   const save=()=>store(S);
-  const AL={cat:'el gato negro',ham:'el hámster',dragon:'el dragoncito'};
+  const AL={cat:'el gato negro',ham:'el hámster',dragon:'el dragoncito de azúcar'};
+  const A=()=>F.ally||'cat',AN=()=>ALLYV[A()];
+  const cop=()=>F.copito==='friend'?[ch('copito',2.3,1.6,-.6,'Copito')]:[];
   const N={
-    pro:{ch:'Prólogo',cine:()=>[
-      {bg:'village',kicker:'Día 24',title:'La noche en que se apagó la Navidad',lines:[
-        'En la isla de San Cascabel las luces de Navidad no se compraban: crecían. Nacían cada diciembre en las ramas del árbol de la plaza, tibias como frutas, y la gente las cosechaba al amanecer para colgarlas en las ventanas.',
-        'Ese año, la noche del veintitrés, el árbol amaneció pelado. Ni una luz. Solo un rastro de escarcha que subía, derechito y sin pedir permiso, hacia la montaña.',
-        'Los viejos dijeron que había sido Don Escarcha, un mago que llevaba tanto tiempo solo que se le había congelado la risa, y que desde entonces odiaba todo lo que brillara.']},
-      {bg:'village',chars:[{k:'mouse',side:'r'}],lines:[{who:'DonaRta',t:'Pokiesota… si el árbol no enciende antes de medianoche, no habrá último regalo. Ni para ti ni para nadie en la isla.'},{who:'DonaRta',t:'No vas sola: voy contigo. Yo pongo los músculos, tú pones el cerebro. Y el bolsillo, que hace frío.'}]}],
-      choice:{title:'¿A quién despiertas para que te acompañe?',text:'Tres amigos duermen en la plaza. Solo uno cabe en tu bolsillo de aventuras. Lo que elijas te seguirá hasta la última página.',
-        opts:[{t:'Al gato negro',s:'Ve en la oscuridad. Una vida extra en cada prueba.',set:{ally:'cat'},go:'muelle'},{t:'Al hámster',s:'Carga provisiones: pociones y caminos más cortos.',set:{ally:'ham'},go:'muelle'},{t:'Al dragoncito de azúcar',s:'Más daño en el duelo final. Y calienta las manos.',set:{ally:'dragon'},go:'muelle'}]}},
-    muelle:{ch:'Capítulo 1 · El muelle de los que sueñan',cine:()=>[{bg:'sea',kicker:'Capítulo 1',title:'El muelle de los que sueñan',lines:[
-        'En el muelle, los pescadores dormían de pie, con los ojos abiertos, soñando con peces que nunca picaban. Así llevaban once Navidades.',
-        'Solo uno estaba despierto: el barquero, que no dormía desde el día en que el viento se llevó su sombrero de la suerte.',
-        {who:'Barquero',t:'Si me traes un pescado, te llevo en mi bote hasta la cueva bajo el mar. Si me encuentras el sombrero… te regalo el mapa del Puente de Galletas. Tú escoges.'}]}],
+    pro:{ch:'Prólogo',mus:'pro',cine:()=>[
+      {bg:'village',kicker:'Día 24',title:'La noche en que se apagó la Navidad',cam:0,lines:[
+        'En la isla de San Cascabel las luces de Navidad no se compraban: crecían. Nacían cada diciembre en las ramas del árbol de la plaza, tibias como frutas, y la gente las cosechaba al amanecer.',
+        'Ese año, la noche del veintitrés, el árbol amaneció pelado. Ni una luz. Solo un rastro de escarcha que subía, derechito y sin pedir permiso, hacia la montaña.']},
+      {bg:'village',cam:1,chars:[ch('hero',-.8,3,.4,'Pokiesota'),ch('donarta',.7,3.1,-.4,'DonaRta'),ch('alcaldesa',2,2.2,-.9,'Alcaldesa Pingüina')],lines:[
+        {who:'Alcaldesa Pingüina',t:'¡Pokiesota! Menos mal que llegaste. Si el árbol no enciende antes de medianoche, la isla entera se queda sin Navidad.'},
+        {who:'DonaRta',t:'Y sin último regalo. No es por presionar, pero es el número veinticuatro.'},
+        {who:'DonaRta',t:'Yo voy contigo. Pongo los músculos y el sarcasmo. Tú pones todo lo demás.'}]}],
+      game:'e24plaza',gopt:()=>({easy}),go:'muelle'},
+    muelle:{ch:'Capítulo 1 · El muelle de los que sueñan',mus:'muelle',cine:()=>[{bg:'sea',kicker:'Capítulo 1',title:'El muelle de los que sueñan',chars:[ch('hero',-.5,2.3,.3,'Pokiesota'),ch(A(),.5,2.8,-.2,AN()),ch('barquero',1.2,1.1,-.7,'Barquero')],lines:[
+        'En el muelle, los pescadores dormían de pie, soñando con peces que nunca picaban. Así llevaban once Navidades.',
+        {who:'Barquero',t:'Yo no duermo desde que el viento se llevó mi sombrero de la suerte. Y sin sombrero, no zarpo.'},
+        {who:'Barquero',t:'Llévate mi bote hasta la Cueva bajo el Mar, si sabes remar entre icebergs. O devuélveme mi sombrero y te doy el mapa del Puente de Galletas.'},
+        {who:'DonaRta',t:'Remar o perseguir un sombrero. Los dos caminos llevan a la montaña. Solo uno moja.'}]}],
       choice:{title:'¿Cómo convences al barquero?',text:'Cada camino abre una ruta distinta hacia la montaña.',
-        opts:[{t:'Remar el bote del barquero entre icebergs',s:'Lo llevas tú misma hasta la Cueva bajo el Mar.',set:{route:'cave'},game:'row',gopt:()=>({goal:easy?320:450,lives:F.ally==='cat'?4:3}),win:'Llegas a la boca de la cueva con los brazos temblando. El barquero, desde el muelle, por fin bosteza.',go:'cruce'},
-              {t:'Atrapar el sombrero que se lleva el viento',s:'Si lo recuperas, te regala el mapa del Puente de Galletas.',set:{route:'bridge'},inc:1,game:'hatwind',gopt:()=>({goal:easy?5:7,time:F.ally==='ham'?46:40}),win:'El barquero se pone el sombrero y llora de felicidad. Te da el mapa… y un abrazo que huele a sal.',go:'cruce'}]}},
-    cruce:{ch:'Capítulo 2 · El camino a la montaña',cine:()=>F.route==='cave'?[{bg:'cave',kicker:'Capítulo 2',title:'La Cueva bajo el Mar',lines:['El bote los dejó en una cueva donde el mar se había quedado quieto de tanto frío. Las paredes sudaban hielo y en el fondo algo respiraba despacio.',{who:'DonaRta',t:'La salida está sellada con un cristal que solo se abre con luz. Gira los espejos de hielo y guía el rayo de tu linterna hasta él.'}]}]
-        :[{bg:'town',kicker:'Capítulo 2',title:'El Puente de Galletas',lines:['El mapa marcaba un puente de galletas de jengibre, pero el puente se había roto en pedazos que flotaban sobre el mar de leche helada.',{who:'DonaRta',t:'Salta de galleta en galleta. Mantén para cargar, suelta para saltar. Y no te quedes quieta: se desmoronan.'}]}],
-      game:()=>F.route==='cave'?'mirrors':'cookiejump',gopt:()=>F.route==='cave'?{rows:7,cols:6,min:easy?3:5,decoys:easy?2:5}:{goal:easy?7:(F.ally==='ham'?8:10),lives:F.ally==='cat'?4:3},
-      win:()=>F.route==='cave'?'Saliste de la cueva con el corazón en la garganta y los pies mojados.':'Cruzaste el puente. Detrás de ti, se derrumbó en migajas.',go:'pueblo'},
-    pueblo:{ch:'Capítulo 3 · El pueblo de los relojes',cine:()=>[{bg:'town',kicker:'Capítulo 3',title:'El pueblo de los relojes sin horas',lines:['Al pie de la montaña estaba un pueblo donde todos los relojes marcaban la misma hora: la hora en que Don Escarcha pasó por allí.','Los soldados de nieve del mago rodeaban la plaza. Los niños miraban desde las ventanas empañadas.',{who:'Alcaldesa Pingüina',t:'¡Ayúdanos! Puedes enfrentarlos con tu escudo… o distraerlos con música. Dicen que los soldados de nieve bailan cuando nadie los ve.'}]}],
+        opts:[{t:'Remar entre los icebergs',s:'Te llevas el bote hasta la Cueva bajo el Mar.',set:{route:'cave'},game:'e24row',gopt:()=>({goal:easy?320:450,lives:A()==='cat'?4:3}),say:'Remos al agua. Si ves un iceberg, no lo saludes: esquívalo.',go:'cruce'},
+              {t:'Atrapar el sombrero que se lleva el viento',s:'Si lo recuperas, te regala el mapa del Puente de Galletas.',set:{route:'bridge'},inc:1,game:'e24hat',gopt:()=>({goal:easy?5:7,time:A()==='ham'?85:70}),say:'Ayudar primero, viajar después. Eso dice mucho de ti.',go:'cruce'}]}},
+    cruce:{ch:'Capítulo 2 · El camino a la montaña',mus:()=>F.route==='cave'?'cave':'bridge',cine:()=>F.route==='cave'?[{bg:'cave',kicker:'Capítulo 2',title:'La Cueva bajo el Mar',chars:[ch('hero',-.6,3,.2,'Pokiesota'),ch(A(),.6,3.3,-.2,AN())],lines:[
+          'El bote los dejó en una cueva donde el mar se había quedado quieto de tanto frío. Las paredes sudaban hielo y al fondo brillaba un cristal enorme.',
+          {who:'DonaRta',t:'La salida está sellada con ese cristal. Solo se abre con luz. Y casualmente aquí hay espejos y una linterna. Qué conveniente es esta cueva.'}]}]
+        :[{bg:'cookies',kicker:'Capítulo 2',title:'El Puente de Galletas',chars:[ch('hero',-.6,5,.2,'Pokiesota'),ch(A(),.6,5.3,-.2,AN())],lines:[
+          'El mapa marcaba un puente de galletas de jengibre. Lo que no decía es que el puente se había roto en pedazos que flotaban sobre un mar de leche helada.',
+          {who:'DonaRta',t:'Salta de galleta en galleta y no te quedes quieta. Se desmoronan. Como todas las buenas galletas.'}]}],
+      game:()=>F.route==='cave'?'e24mirror':'e24cookie',gopt:()=>F.route==='cave'?{time:easy?300:240}:{lives:A()==='cat'?4:3,easy,time:easy?190:150},go:'reloj'},
+    reloj:{ch:'Capítulo 3 · El pueblo de los relojes',mus:'town',cine:()=>[{bg:'town',kicker:'Capítulo 3',title:'El pueblo de los relojes sin horas',chars:[ch('relojero',1.6,1.2,-.6,'Relojero'),ch('hero',-.6,2.6,.3,'Pokiesota'),ch(A(),.4,3,-.1,AN()),ch('soldier',-3,-2.5,.4),ch('soldier',3,-2.5,-.4)],lines:[
+        'Al pie de la montaña había un pueblo donde todos los relojes marcaban la misma hora: las once y cuarenta y siete. La hora exacta en que pasó Don Escarcha.',
+        {who:'Relojero',t:'Desde entonces nadie envejece, nadie despierta y nadie cumple años. Suena bien, hasta que te das cuenta de que tampoco llega la Navidad.'},
+        {who:'Relojero',t:'La torre perdió tres engranajes. Devuélvelos y toca la campana. Los soldados de nieve del mago no te lo van a poner fácil.',cam:1}]}],
+      game:'e24clocks',gopt:()=>({easy}),go:'pueblo'},
+    pueblo:{ch:'Capítulo 3 · La plaza de los soldados',mus:'town',cine:()=>[{bg:'town',cam:1,chars:[ch('relojero',1.4,1.4,-.5,'Relojero'),ch('hero',-.6,2.6,.3,'Pokiesota'),ch('soldier',-2,-.6,.2,'Soldado de nieve'),ch('soldier',0,-1.2,0),ch('soldier',2,-.6,-.2)],lines:[
+        {who:'Relojero',t:'¡El pueblo despertó! Pero los soldados se reagruparon en la plaza y no se piensan mover.'},
+        {who:'Soldado de nieve',t:'¡Por orden de Don Escarcha, esta plaza es de hielo! ¡Y el hielo no se negocia!'},
+        {who:'Relojero',t:'Puedes sacarlos a bolazos… o hacerlos bailar con bengalas. Dicen que los soldados de nieve bailan cuando nadie los ve.'}]}],
       choice:{title:'¿Cómo salvas la plaza?',text:'Una decisión de fuerza o de corazón. Alguien en la montaña se va a enterar.',
-        opts:[{t:'Guerra de bolas de nieve',s:'Derriba a los soldados con tu resortera.',set:{plaza:'fight'},game:'sling',gopt:()=>({shots:easy?18:(F.ally==='dragon'?15:13)}),win:'Los soldados se rinden. Uno de ellos, el más chiquito, no se va.',go:'copito'},
-              {t:'Distraerlos con fuegos artificiales',s:'Enciende bengalas a tiempo y ponlos a bailar.',set:{plaza:'music'},inc:1,game:'sparkler',gopt:()=>({goal:easy?7:10,total:14}),win:'Los soldados bailan hasta derretirse de risa. Uno, el más chiquito, se queda mirándote.',go:'copito'}]}},
-    copito:{ch:'Capítulo 3 · El pueblo de los relojes',cine:()=>[{bg:'town',chars:[{k:'snowman',side:'l'}],lines:[{who:'Copito',t:F.plaza==='music'?'Nunca había bailado… ¿eso que sentí era alegría? Don Escarcha nos prohibió sentir cosas.':'No me derritas, por favor. Yo solo seguía órdenes. Don Escarcha me hizo de nieve y me puso a trabajar sin pagarme.'},{who:'Copito',t:'Sé dónde guardó las luces. Pero si te ayudo… me va a convertir en agua.'}]}],
+        opts:[{t:'Guerra de bolas de nieve',s:'Haz bolas y derríbalos mientras se esconden tras sus muros.',set:{plaza:'fight'},game:'e24fight',gopt:()=>({need:easy?1:2,dragon:A()==='dragon',time:easy?190:150}),say:'Guerra de nieve. Que nadie diga que no te avisaron.',go:'copito'},
+              {t:'Hacerlos bailar con bengalas',s:'Repite la secuencia de bengalas pisando las plataformas.',set:{plaza:'music'},inc:1,game:'e24dance',gopt:()=>({rounds:easy?4:5,lives:A()==='cat'?4:3}),say:'Ganar sin pelear. Eso sí es de heroína.',go:'copito'}]}},
+    copito:{ch:'Capítulo 3 · Copito',mus:'town',cine:()=>[{bg:'town',cam:1,chars:[ch('copito',.3,1.4,0,'Copito'),ch('hero',-.8,2.8,.4,'Pokiesota'),ch(A(),1.2,2.9,-.4,AN())],lines:[
+        {who:'Copito',t:F.plaza==='music'?'Nunca había bailado… ¿eso que sentí era alegría? Don Escarcha nos prohibió sentir cosas.':'No me derritas, por favor. Yo solo seguía órdenes. Don Escarcha me hizo de nieve y me puso a vigilar sin preguntarme.'},
+        {who:'Copito',t:'Sé dónde guardó las luces: en una cueva de caramelo en la ladera. Pero si te ayudo… me va a convertir en agua.'}]}],
       choice:{title:'¿Qué haces con Copito?',text:'El muñeco tiembla. Le falta un botón y le sobra miedo.',
-        opts:[{t:'Darle tu bufanda y llevarlo contigo',s:'Un amigo más. Quizás vale más que cualquier ventaja.',set:{copito:'friend'},inc:1,go:'luces'},
-              {t:'Encerrarlo en un bloque de hielo',s:'Uno menos. Tenía una poción en el bolsillo.',set:{copito:'frozen'},go:'luces'}]}},
-    luces:{ch:'Capítulo 4 · Las luces en frascos',cine:()=>[{bg:'mountain',kicker:'Capítulo 4',title:'Las luces en frascos',lines:['En la ladera, dentro de una cueva de caramelo, estaban las luces del árbol: encerradas en frascos de dulce congelado, latiendo como luciérnagas tristes.',F.copito==='friend'?{who:'Copito',t:'Hay dos formas: derretir los frascos con chocolate caliente… o llevar una chispa por el cable mágico que va hasta el árbol. Yo te ayudo con cualquiera.'}:{who:'DonaRta',t:'Sin nadie que conozca el truco, tendrás que escoger tú. Chocolate o cable. Rápido, que se apagan.'}]}],
-      choice:{title:'¿Cómo liberas las luces?',text:'Las dos funcionan. Una es de suerte, otra es de cabeza.',
-        opts:[{t:'Derretir los frascos con chocolate caliente',s:'Llena cada frasco justo hasta la franja.',set:{lights:'candy'},game:'pour',gopt:()=>({goal:easy?4:6,fails:F.copito==='friend'?4:3}),win:'Los frascos se derriten y las luces salen volando como abejitas de colores.',go:'cima'},
-              {t:'Llevar la chispa por el cable de luces',s:'Recorre el cable sin tocar los bordes.',set:{lights:'wire'},game:'buzz',gopt:()=>({lives:F.copito==='friend'?4:3}),win:'El cable chispea y las luces se encienden una por una, en fila, rumbo al árbol.',go:'cima'}]}},
-    cima:{ch:'Capítulo 5 · La cima',cine:()=>[{bg:'mountain',kicker:'Capítulo 5',title:'La cima de Don Escarcha',chars:[{k:'wizard',side:'r'}].concat(F.copito==='friend'?[{k:'snowman',side:'l'}]:[]),lines:[
+        opts:[{t:'Darle tu bufanda y llevarlo contigo',s:'Un amigo más. En la cima te cubrirá con un escudo de nieve.',set:{copito:'friend'},inc:1,say:'Una bufanda menos, un amigo más. Buen negocio.',go:'ladera'},
+              {t:'Encerrarlo en un bloque de hielo',s:'Uno menos que vigilar. Llevaba una poción en el bolsillo: un corazón extra.',set:{copito:'frozen'},say:'Práctico. Frío, pero práctico.',go:'ladera'}]}},
+    ladera:{ch:'Capítulo 4 · La ladera de hielo',mus:'slope',cine:()=>[{bg:'mountain',kicker:'Capítulo 4',title:'La ladera de hielo',chars:[ch('hero',-.6,2.6,.3,'Pokiesota'),ch(A(),.5,2.9,-.2,AN())].concat(cop()),lines:[
+        'La montaña de Don Escarcha no tiene caminos: tiene abismos, témpanos que se mueven y carámbanos con mala puntería. Bueno, con buena puntería.',
+        F.copito==='friend'?{who:'Copito',t:'En la subida se le cayeron tres frascos de luz al mago. Si los juntas, la puerta de la cima te reconoce.'}:{who:'DonaRta',t:'Dicen que en la subida hay tres frascos de luz perdidos. Sin ellos, la puerta de la cima ni se entera de que existes.'}]}],
+      game:'e24slope',gopt:()=>({easy}),go:'luces'},
+    luces:{ch:'Capítulo 4 · Las luces en frascos',mus:'jars',cine:()=>[{bg:'mountain',cam:1,o:{jars:true},chars:[ch('hero',-.6,2.6,.3,'Pokiesota'),ch(A(),.5,2.9,-.2,AN())].concat(cop()),lines:[
+        'En la cueva de caramelo estaban las luces del árbol: encerradas en frascos de dulce congelado, latiendo como luciérnagas tristes.',
+        F.copito==='friend'?{who:'Copito',t:'Hay dos formas: derretir los frascos con chocolate caliente… o llevar una chispa por el cable de luces hasta el árbol. Yo te ayudo con cualquiera.'}:{who:'DonaRta',t:'Chocolate caliente o cable de luces. Las dos funcionan. Una pide pulso, la otra equilibrio.'}]}],
+      choice:{title:'¿Cómo liberas las luces?',text:'Las dos funcionan. Una es de pulso, la otra de equilibrio.',
+        opts:[{t:'Derretir los frascos con chocolate caliente',s:'Llena cada frasco justo entre la línea verde y la roja.',set:{lights:'candy'},game:'e24choco',gopt:()=>({goal:easy?4:6,fails:F.copito==='friend'?4:3}),say:'Chocolate caliente. La solución a la mitad de los problemas del mundo.',go:'cima'},
+              {t:'Llevar la chispa por el cable de luces',s:'Camina por el cable sobre el vacío y salta las chispas rojas.',set:{lights:'wire'},game:'e24wire',gopt:()=>({lives:(F.copito==='friend'?4:3)+(easy?1:0)}),say:'Equilibrio sobre el vacío. Respira y no mires abajo. Mentira: sí mira, ahí está el camino.',go:'cima'}]}},
+    cima:{ch:'Capítulo 5 · La cima',mus:'boss',cine:()=>[{bg:'summit',kicker:'Capítulo 5',title:'La cima de Don Escarcha',chars:[ch('escarcha',0,-3,0,'Don Escarcha'),ch('hero',-1.2,2,Math.PI*.85,'Pokiesota'),ch(A(),1.1,2.3,-Math.PI*.85,AN())].concat(F.copito==='friend'?[ch('copito',2.3,1.4,-2.4,'Copito')]:[]),lines:[
         {who:'Don Escarcha',t:'¿Tú? ¿Una muchacha y un ratón con gorro? La Navidad es ruido, luces y abrazos innecesarios.'},
-        {who:'Don Escarcha',t:F.plaza==='music'?'Mis soldados me contaron que los hiciste bailar. Bailar. Qué cosa más ridícula… y qué cosa más… no. No importa.':'Mis soldados me contaron que los venciste. Eres fuerte. Yo también lo fui, antes de quedarme solo.'},
-        F.copito==='friend'?{who:'Copito',t:'Señor… ella me dio su bufanda. Nadie me había dado nada nunca.'}:{who:'DonaRta',t:'Ahora sí, Pokiesota. Lo que hiciste hasta aquí cuenta.'}]}],
-      choice:()=>{const kind=(F.k||0)>=2;return{title:'El duelo final',text:kind?'Tu bondad llegó hasta aquí: si lo debilitas lo suficiente, quizás puedas ofrecerle algo distinto a una pelea.':'No hay atajos. Esquiva su hielo y devuélvele la luz.',
-        opts:[{t:'Enfrentar a Don Escarcha',s:'Esquiva el hielo, lanza luces y resiste sus tres fases.',set:{final:'duel'},game:'frostboss',gopt:()=>({hp:easy?70:(F.copito==='friend'&&F.plaza==='music'?85:F.copito==='frozen'?115:100),lives:(F.ally==='cat'?6:5)+(F.copito==='frozen'?1:0),bonus:F.ally==='dragon'?2:0,shield:F.copito==='friend',kind}),go:'fin'}]};}},
+        {who:'Don Escarcha',t:F.plaza==='music'?'Mis soldados me contaron que los hiciste bailar. Bailar. Qué cosa más ridícula… y qué cosa más… no. No importa.':'Mis soldados me contaron que los venciste. Eres fuerte. Yo también lo fui, antes de quedarme solo.',cam:1},
+        F.copito==='friend'?{who:'Copito',t:'Señor… ella me dio su bufanda. Nadie me había dado nada nunca.'}:{who:'DonaRta',t:'Ahora sí, Pokiesota. Todo lo que hiciste hasta aquí cuenta. Literalmente: tengo una libreta.'}]}],
+      game:'e24boss',gopt:()=>({ally:A(),copito:F.copito,plaza:F.plaza,kind:(F.k||0)>=2,easy,lives:(A()==='cat'?6:5)+(F.copito==='frozen'?1:0)}),go:'fin'},
     fin:{end:true}
   };
-  function dndOpts(){const calm=F.copito==='friend'&&F.plaza==='music';
-    return{foes:[{k:'guard',name:'Guardia de escarcha',hp:easy?12:16,ac:11,atk:3,dn:6,db:1},{k:'wizard',name:'Don Escarcha',hp:easy?26:calm?28:F.copito==='frozen'?38:34,ac:14,atk:F.copito==='frozen'?6:5,dn:10,db:1,dc:calm?12:F.copito==='frozen'?18:15}],
-      bonus:F.ally==='dragon'?2:0,acBonus:F.ally==='cat'?1:0,potBonus:(F.ally==='ham'?1:0)+(F.copito==='frozen'?1:0),block:F.copito==='friend',blockText:'¡Copito se interpone y recibe la ventisca por ti! Queda un poquito más flaco, pero sonríe.',rest:8};}
   const box=h('div',{class:'epic'});
   const status=t=>cx.say(`${(N[S.n]||{}).ch||''}${t?' · '+t:''}`);
   function frame(){clean();cx.host.innerHTML='';box.innerHTML='';cx.host.append(box);}
   function goto(n){S.n=n;save();run();}
+  function cine(sc,done){(G.cine3d||G.cine)(sc,done);}
   function choice(c){frame();status('Decisión');const sc=h('div',{class:'epic-card'},h('div',{class:'epic-ch'},N[S.n].ch),h('h3',{},c.title),h('p',{},c.text));const list=h('div',{class:'st-choices'});
     c.opts.forEach((o,k)=>{const b=h('button',{class:'st-ch epic-opt',style:`animation-delay:${k*90}ms`},h('b',{},o.t),h('small',{},o.s));
-      b.onclick=()=>{if(list.dataset.done)return;list.dataset.done=1;Object.assign(F,o.set);F.k=(F.k||0)+(o.inc||0);save();G.sfx.ok();G.talk(G.fresh&&G.fresh(['Anotado en mi libreta. Esto va a tener consecuencias.','Ok… no sé si fue buena idea. Ya veremos.','Interesante decisión. Yo hubiera hecho lo mismo. O no.','Una mariposa acaba de mover un ala en algún lado.'])||'Anotado.','',2600);
-        if(o.game){S.pend={game:o.game,go:o.go,win:o.win,oi:k};save();play();}else goto(o.go);};list.append(b);});
+      b.onclick=()=>{if(list.dataset.done)return;list.dataset.done=1;Object.assign(F,o.set);F.k=(F.k||0)+(o.inc||0);save();G.sfx.ok();if(o.say)G.talk(o.say,'',2800);
+        if(o.game){S.pend={game:o.game,go:o.go,oi:k};save();play();}else goto(o.go);};list.append(b);});
     sc.append(list);box.append(sc);}
   function play(){const P=S.pend,node=N[S.n];const opt=node.choice?(typeof node.choice==='function'?node.choice():node.choice).opts[P.oi]:node;
     const name=typeof opt.game==='function'?opt.game():opt.game;clean();cx.host.innerHTML='';
-    const sub=Object.assign({},cx,{opts:opt.gopt?opt.gopt():{},say:t=>status(t),on:fn=>subs.push(fn),report:r=>{F.spared=r.spared;save();},
-      win:()=>{clean();G.sfx.ok();const w=typeof opt.win==='function'?opt.win():opt.win;S.pend=null;save();
-        if(w)G.cine([{bg:S.n==='luces'||S.n==='cima'?'mountain':S.n==='muelle'?'sea':'town',lines:[w]}],()=>goto(opt.go));else goto(opt.go);},
+    if(!G.games[name]){S.pend=null;save();return goto(opt.go);}
+    const sub=Object.assign({},cx,{opts:opt.gopt?opt.gopt():{},say:t=>status(t),on:fn=>subs.push(fn),report:r=>{Object.assign(F,r);save();},
+      win:()=>{clean();G.sfx.ok();S.pend=null;save();goto(opt.go);},
       lose:(t,m)=>{cx.lose(t,(m||'')+' Tu aventura está guardada en este capítulo.',()=>{document.querySelectorAll('.veil.lose').forEach(e=>e.remove());play();});}});
     G._subwin=sub.win;G.games[name](sub);}
-  function ending(){const kind=F.final==='riddle'||(F.spared||[]).includes('wizard')?'paz':F.copito==='friend'?'copito':F.k>=1?'tibia':'fria';
+  function ending(){const kind=F.final==='peace'?'paz':F.copito==='friend'?'copito':F.k>=1?'tibia':'fria';
     const T={paz:'La risa descongelada',copito:'La estrella de Copito',tibia:'El invierno tibio',fria:'La victoria de hielo'}[kind];
-    const lines={paz:['Don Escarcha dejó caer su bastón. Primero le temblaron los labios, después los hombros, y al final, por primera vez en doscientos años, se rió. Era una risa oxidada, que crujía como hielo en primavera.','Devolvió las luces una por una, y pidió permiso para bajar al pueblo. Esa noche bailó con los soldados de nieve en la plaza, muy mal, y a nadie le importó.'],
-      copito:['Don Escarcha cayó sobre la nieve, vencido. Copito se acercó, se quitó la bufanda y se la puso al mago. Nadie dijo nada durante un rato largo.','Luego Copito trepó al árbol de la plaza y colocó la estrella en la punta. Dijo que era el mejor día de su vida. Tenía dos días de vida, pero igual lo dijo en serio.'],
-      tibia:['Don Escarcha se rindió, cansado. Las luces volvieron al árbol y la isla encendió sus ventanas una por una.','No hubo abrazos con el mago, pero alguien le dejó un plato de natilla en la puerta. A la mañana siguiente el plato estaba vacío.'],
-      fria:['Don Escarcha cayó y su castillo se deshizo en neblina. Las luces escaparon de su bastón y volaron hacia el árbol.','Ganaste, y eso es lo que importa. Aunque en la montaña quedó un frío raro, como de algo que se pudo arreglar de otra manera.']}[kind];
-    const alias={cat:'El gato negro se acurrucó a tus pies, satisfecho de haberte cuidado toda la noche.',ham:'El hámster repartió semillas a todo el pueblo como si fueran regalos.',dragon:'El dragoncito de azúcar encendió la última vela de un estornudo y pidió perdón tres veces.'}[F.ally]||'';
-    G.cine([{bg:'tree',kicker:'Epílogo',title:T,chars:[{k:'mouse',side:'r'}],lines:lines.concat([alias,'Y a medianoche, el árbol de San Cascabel se encendió entero. Toda la isla brilló. Y alguien, que llevaba todo diciembre esperando este momento, también.'].filter(Boolean))},
-      {bg:'dawn',lines:[{who:'DonaRta',t:'Lo hiciste, Pokiesota. Veinticuatro días, veinticuatro retos.'},{who:'DonaRta',t:`Fuiste con ${AL[F.ally]||'alguien'}, ${F.route==='cave'?'cruzaste la cueva':'cruzaste el puente'}, ${F.plaza==='music'?'hiciste bailar a los soldados':'defendiste la plaza'} y ${F.copito==='friend'?'perdonaste a Copito':'congelaste a Copito'}. Final: «${T}».`},{who:'DonaRta',t:'Ahora sí: ven a buscarme. El último regalo te está esperando.'}]}],
+    const lines={paz:['Don Escarcha bajó de la montaña con su luz en la mano, despacito, como quien carga algo que se puede romper. Pidió permiso para entrar a la plaza.','Esa noche bailó con los soldados de nieve. Muy mal. A nadie le importó.'],
+      copito:['Copito trepó al árbol de la plaza con su bufanda nueva y colocó la estrella en la punta. Dijo que era el mejor día de su vida.','Tenía apenas dos días de vida, pero igual lo dijo en serio.'],
+      tibia:['Las luces volvieron al árbol y la isla encendió sus ventanas una por una.','No hubo abrazos con el mago, pero alguien le dejó un plato de natilla en la puerta. A la mañana siguiente el plato estaba vacío.'],
+      fria:['Las luces volvieron al árbol, y eso es lo que importa.','Aunque en la montaña quedó un frío raro, como de algo que se pudo arreglar de otra manera.']}[kind];
+    const ally={cat:'El gato negro se acurrucó a tus pies, satisfecho de haberte cuidado toda la noche.',ham:'El hámster repartió semillas a todo el pueblo como si fueran regalos.',dragon:'El dragoncito de azúcar encendió la última vela de un estornudo y pidió perdón tres veces.'}[A()];
+    const dancers=[ch('hero',0,4.2,0,'Pokiesota','dance'),ch('donarta',-1.4,4.4,.3,'DonaRta','dance'),ch(A(),1.4,4.4,-.3,AN(),'dance'),ch('alcaldesa',-2.8,3.6,.5,'Alcaldesa Pingüina','dance'),ch('relojero',2.8,3.6,-.5,'Relojero','dance'),ch('barquero',-4,2.4,.7,'Barquero','dance')]
+      .concat(F.copito==='friend'?[ch('copito',4,2.4,-.7,'Copito','dance')]:[]).concat(kind==='paz'?[ch('escarcha',0,1.8,0,'Don Escarcha','dance')]:[]);
+    music('end');
+    cine([{bg:'tree',kicker:'Epílogo',title:T,cam:0,chars:dancers,lines:lines.concat([ally,'Y a medianoche, el árbol de San Cascabel se encendió entero. Toda la isla brilló. Y alguien, que llevaba todo diciembre esperando este momento, también.'])},
+      {bg:'tree',cam:1,chars:dancers,lines:[{who:'DonaRta',t:'Lo hiciste, Pokiesota. Veinticuatro días, veinticuatro retos.'},
+        {who:'DonaRta',t:`Fuiste con ${AL[A()]}, ${F.route==='cave'?'cruzaste la cueva de los espejos':'cruzaste el puente de galletas'}, ${F.plaza==='music'?'hiciste bailar a los soldados':'ganaste la guerra de nieve'} y ${F.copito==='friend'?'te hiciste amiga de Copito':'congelaste a Copito'}. Final: «${T}».`},
+        {who:'DonaRta',t:'Ahora sí: ven a buscarme. El último regalo te está esperando. Y esta vez, de verdad, no hay ningún jefe final.'}]}],
       ()=>{try{localStorage.removeItem(KEY);}catch(e){}cx.win();});}
-  function run(){const node=N[S.n];if(!node){S={n:'pro',F:{k:0},seen:{}};Object.assign(F,S.F);save();return run();}
+  function run(){const node=N[S.n];if(!node){S={v:3,n:'pro',F:{k:0},seen:{}};Object.assign(F,S.F);save();return run();}
     if(node.end)return ending();
+    const mk=typeof node.mus==='function'?node.mus():node.mus;music(mk);
     if(S.pend)return play();
     frame();status();
     const next=()=>{const c=node.choice?(typeof node.choice==='function'?node.choice():node.choice):null;
-      if(c)return choice(c);if(node.game){S.pend={game:node.game,go:node.go,win:node.win,oi:0};save();return play();}goto(node.go);};
-    if(node.cine&&!S.seen[S.n]){S.seen[S.n]=1;save();G.cine(node.cine(),next);}else next();}
+      if(c)return choice(c);if(node.game){S.pend={game:node.game,go:node.go,oi:0};save();return play();}goto(node.go);};
+    if(node.cine&&!S.seen[S.n]){S.seen[S.n]=1;save();cine(node.cine(),next);}else next();}
   if(S.n!=='pro')G.talk('Seguimos donde quedamos: '+((N[S.n]||{}).ch||'')+'.','',3200);
   run();
 };
+G.epicDbg={get S(){return load();}};
 })();

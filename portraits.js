@@ -33,6 +33,12 @@ const CHARS={
   'Nuez':C({col:'#e0894a',belly:'#ffe3c4',ears:'pointy',tail:'squirrel',snout:true,snoutCol:'#ffe3c4',nose:'#5a3a2a'}),
   'Ulises':C({col:'#a07a5a',belly:'#e8d4b8',beak:'#ffb02e',hat:'guard',bigEyes:1.4,wings:true}),
   'Misha':C({col:'#9aa1b8',belly:'#e8ebf5',ears:'pointy',tail:'cat',glasses:true,snout:true,snoutCol:'#e8ebf5',nose:'#ff8fa6'}),
+  'Relojero':C({col:'#a08a74',belly:'#efe0cc',ears:'round',snout:'long',snoutCol:'#efe0cc',nose:'#3a2a2a',hat:'top',hatCol:'#6a5040',glasses:true}),
+  'Soldado de nieve':C({col:'#ffffff',belly:'#f2f6ff',hat:'guard',hatCol:'#3a4a8a',snout:true,snoutCol:'#ffffff',nose:'#ff8c2a'}),
+  'Gato negro':C({col:'#2a2933',belly:'#3d3b48',ears:'pointy',tail:'cat',snout:true,snoutCol:'#3d3b48',nose:'#ff8fa6',scarf:'#ffd23f'}),
+  'Hámster':C({col:'#f0b46a',belly:'#fff1dc',ears:'round',snout:true,snoutCol:'#fff1dc',nose:'#ff8fa6'}),
+  'Dragoncito':C({col:'#ff9ec8',belly:'#ffe0ee',ears:'pointy',wings:true,snout:true,snoutCol:'#ffd0e4',nose:'#ff5f9e'}),
+  'Máscara':C({col:'#c2186b',belly:'#ffd166',ears:'pointy',snout:false}),
   'Pilón':C({col:'#74d462',belly:'#c8f0b0',ears:'goblin',hat:'santa'})
 };
 /* personajes que no son animalitos: dibujados a mano en vector */

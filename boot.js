@@ -27,7 +27,7 @@ const DAYS=[
  {d:6,game:'ice',title:'Pingüino resbaloso',rule:'Guía al pingüino sobre el hielo hasta la barra de mantequilla congelada. Solo se detiene al chocar. Movimientos contados y hielo que se rompe si pasas dos veces. Tres lagos.',opts:{rows:9,cols:7},prize:'Squishy barra de mantequilla'},
  {d:22,game:'story',title:'Las lámparas de San Lucerito',rule:'Un cuento de decisiones: cada elección cambia lo que viene y el final. Lee con calma… y a veces hay que ser rápida.',opts:{},prize:'Sorpresa del día 22'},
  {d:23,game:'wordle',title:'Palabra de la isla',rule:'Adivina la palabra secreta de la isla en seis intentos.',opts:{word:'FOSIL',hint:'Se desentierra con la pala y se lo llevas al búho del museo.'},prize:'Estuche de Nintendo Switch 2 de Animal Crossing',secret:'Pista: viene de la isla de los vecinos animalitos y cuida algo que llevas a todas partes.'},
- {d:24,game:'epic',title:'La noche en que se apagó la Navidad',rule:'La gran aventura final: cinco capítulos, decisiones que cambian el final y un jefe. Tu progreso se guarda en cada capítulo.',opts:{},prize:'Juego de Animal Crossing',secret:'Pista: la isla te espera… pero esta vez la construyes tú.'}
+ {d:24,game:'epic',title:'La noche en que se apagó la Navidad',rule:'La gran aventura final en 3D: cinco capítulos, ocho caminos distintos, decisiones que cambian el final y un duelo contra Don Escarcha. Tu progreso se guarda en cada capítulo.',opts:{},prize:'Juego de Animal Crossing',secret:'Pista: la isla te espera… pero esta vez la construyes tú.'}
 ];
 const ORDER=window.DAYMAP.order;
 DAYS.forEach(x=>{x.d=ORDER.indexOf(x.game)+1;});DAYS.sort((a,b)=>a.d-b.d);
@@ -107,7 +107,7 @@ let SAID=new Set();try{SAID=new Set(JSON.parse(localStorage.getItem('adv26said')
 const remember=t=>{SAID.add(t);try{localStorage.setItem('adv26said',JSON.stringify([...SAID].slice(-3000)));}catch(e){}};
 function fresh(pool,data={}){if(!pool)return null;const opts=shuffleA(pool.map(x=>{try{return typeof x==='function'?x(data):x;}catch(e){return null;}}).filter(Boolean)).filter(t=>!SAID.has(t));const t=opts[0];if(t)remember(t);return t||null;}
 function shuffleA(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-const BADEV=new Set(['seen','shell_bad','mini_hit','wave_hit','dive_hit','lantern_bad','mask_escape','miss2','ignored','talkfail','stolen','waste','giftweird','perfect','bad','dog','fakedog','hurt','hit_bad','combolost','escape','streakbad','fumble','lost','wrong','near']);
+const BADEV=new Set(['e_snowhit','e_berg','e_gullhit','e_milk','e_drop','e_patrol','e_fall','e_icicle','e_throwmiss','e_dance_bad','e_choco_over','e_choco_low','e_zap','e_wirefall','e_bhurt','e_spikehit','e_wavehit','seen','shell_bad','mini_hit','wave_hit','dive_hit','lantern_bad','mask_escape','miss2','ignored','talkfail','stolen','waste','giftweird','perfect','bad','dog','fakedog','hurt','hit_bad','combolost','escape','streakbad','fumble','lost','wrong','near']);
 const FREQ=new Set(['ok','bad','hit','push','move','slide','pair','flag','row','wrong','undo']);
 function watch(evt,data={}){if($('#play').hidden||won||!current)return;const now=Date.now();evCount[evt]=(evCount[evt]||0)+1;data.count=evCount[evt];
   if(FREQ.has(evt)){if(now-lastReact<6500||Math.random()>.4)return;}else if(now-lastReact<2200)return;
