@@ -75,7 +75,7 @@ let lastIn=Date.now(),taps=[],dead=[],bads=[],idleLevel=0,offerAt=0,offered={},l
 addEventListener('pointerdown',e=>{if(!playing())return;const now=Date.now();lastIn=now;idleLevel=0;
   if(busy())return;
   taps.push(now);taps=taps.filter(t=>now-t<1800);
-  if(taps.length>=11&&started()&&MASHG[game()]){const n=taps.length;taps=[];say(MASHG[game()].concat(MASH),{n,s:'dos'},Math.random()<.4,'shock');}
+  if(taps.length>=11&&started()&&MASHG[game()]&&!(e.target.closest&&e.target.closest('.bk-tap,.st-tap'))){const n=taps.length;taps=[];say(MASHG[game()].concat(MASH),{n,s:'dos'},Math.random()<.4,'shock');}
   const tg=e.target;const inGame=tg.closest&&tg.closest('#stage,.dpad,.a3-btn,.a3-joy,.joy,.btn,button,input,.talkbox,.toast,#tree');
   if(!inGame&&tg.closest&&!tg.closest('.talkbox,#mute,.back,header')){const r=innerHeight,y=e.clientY,x=e.clientX;const where=y<r*.25?'arriba, en el título':y>r*.82?'abajo, donde no hay nada':x<innerWidth/2?'el borde izquierdo':'el borde derecho';
     dead.push(now);dead=dead.filter(t=>now-t<6000);if(dead.length>=3){dead=[];say(DEAD,{where},false,'smug');}}

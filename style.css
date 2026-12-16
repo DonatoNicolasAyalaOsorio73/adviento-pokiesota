@@ -1043,3 +1043,57 @@ body{background:linear-gradient(#cfe4ff 0%,#eaf3ff 50%,#fff0f4 100%) fixed}
 .oc-keys{display:flex;gap:8px;justify-content:center;width:100%;max-width:440px}
 .oc-key{flex:1 1 0;max-width:58px;height:50px;border-radius:50%/44%;border:0;background:radial-gradient(circle at 50% 38%,#1a1838 0 32%,var(--c) 34% 62%,#2b59c3 64%);box-shadow:0 4px 0 #1d3f8f,0 8px 14px -6px #2b2a6a88;touch-action:none;transition:transform .08s,filter .15s}
 .oc-key:active,.oc-key.on{transform:translateY(3px) scale(.96);filter:brightness(1.45) drop-shadow(0 0 10px var(--c));box-shadow:0 1px 0 #1d3f8f}
+/* ===== día 16: libro ilustrado ===== */
+.bk{width:min(100%,420px);margin:0 auto;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#fffaf0;box-shadow:0 0 0 4px #fff,0 0 0 7px #ffd6e7,0 18px 30px -12px #3d386955}
+.bk-art{position:relative;flex:0 0 40%;min-height:150px;max-height:260px;overflow:hidden;background:#2a2448;transition:flex-basis .6s cubic-bezier(.3,.8,.3,1)}
+.bk.bk-wide .bk-art{flex-basis:52%}
+.bk-pic{position:absolute;inset:0;animation:bkIn .7s ease both}.bk-pic.out{animation:bkOut .6s ease both}
+.bk-pic svg{width:100%;height:100%;display:block;animation:bkKen 14s ease-in-out infinite alternate}
+@keyframes bkIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}@keyframes bkOut{to{opacity:0}}
+@keyframes bkKen{from{transform:scale(1)}to{transform:scale(1.07) translate(-1.5%,-1%)}}
+.bk-lamps{position:absolute;top:8px;left:8px;display:flex;gap:2px;font-size:15px;background:#0006;padding:3px 7px;border-radius:12px;z-index:2}
+.bk-lamps span{filter:grayscale(1) opacity(.35)}.bk-lamps span.on{filter:none}.bk-lamps.pulse{animation:stPulse .6s}
+.bk-cap{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;color:#fff;font:italic 700 16px/1.2 Georgia,'Times New Roman',serif;text-align:center;background:linear-gradient(transparent,#000a);opacity:0;z-index:2;pointer-events:none}
+.bk-cap.show{animation:bkCap 3.2s ease both}@keyframes bkCap{0%{opacity:0;transform:translateY(10px)}15%,75%{opacity:1;transform:none}100%{opacity:0}}
+.bk-ch{font:italic 600 11.5px Georgia,serif;color:#a0603a;text-align:center;padding:8px 12px 0;letter-spacing:.3px}
+.bk-text{flex:1 1 auto;overflow-y:auto;padding:6px 18px 8px;font:16px/1.55 Georgia,'Times New Roman',serif;color:#3a2a20;-webkit-overflow-scrolling:touch;cursor:pointer}
+.bk-text p{margin:0 0 .7em;text-wrap:pretty}.bk-text p:first-child::first-letter{font-size:1.9em;font-weight:700;color:#a03a2a;float:left;line-height:.95;margin:.08em .12em 0 0}
+.bk-text.turn{animation:bkTurn .5s ease both}@keyframes bkTurn{from{opacity:0;transform:perspective(600px) rotateY(-12deg) translateX(14px)}to{opacity:1;transform:none}}
+.bk-bad{font-style:italic;color:#b03a4a;border-left:3px solid #ff9fb2;padding-left:8px}
+.bk-recap{font:italic 13px/1.4 Georgia,serif;color:#7a5a4a;background:#fff1e0;border-radius:12px;padding:8px 10px}
+.bk-act{flex:0 0 auto;padding:8px 12px 12px;display:flex;flex-direction:column;gap:7px;background:linear-gradient(#fffaf000,#fff1e0 30%);max-height:55%;overflow-y:auto}
+.bk-act .st-ch{width:100%;margin:0}.bk-next{width:100%}
+.bk-q{background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 2px 0 #f0d8c0}.bk-q small{display:block;font-size:11px;font-weight:900;color:#c0566a;text-transform:uppercase;letter-spacing:.5px}.bk-q b{font:600 14px/1.35 Georgia,serif;color:#3a2a20}
+.bk-mirrorbtn{border:0;border-radius:12px;padding:8px;font-weight:800;background:#e8f4ff;color:#2a4a8a}
+.bk-tap{min-height:86px}.bk-timer{height:8px;border-radius:6px;background:#f0d8c8;overflow:hidden}.bk-timer i{display:block;height:100%;background:linear-gradient(90deg,#ff6b9d,#ffb030);animation:bkTime linear both}@keyframes bkTime{from{width:100%}to{width:0}}
+/* animaciones de las ilustraciones */
+.bk-rain line{animation:bkRain .6s linear infinite}@keyframes bkRain{from{transform:translate(0,-20px)}to{transform:translate(-6px,24px)}}
+.bk-sway{animation:bkSway 2.6s ease-in-out infinite alternate}@keyframes bkSway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.bk-breathe{animation:bkBreathe 3s ease-in-out infinite}@keyframes bkBreathe{50%{transform:scaleY(1.03)}}
+.bk-bob{animation:bkBob 2.4s ease-in-out infinite}@keyframes bkBob{50%{transform:translateY(-4px)}}
+.bk-pop{animation:bkPop .5s cubic-bezier(.2,1.5,.4,1) both}@keyframes bkPop{from{opacity:0;transform:scale(.6)}}
+.bk-hand{animation:bkSpin linear infinite}@keyframes bkSpin{to{transform:rotate(360deg)}}
+.bk-rev{animation:bkRev 4s linear infinite;transform-origin:0 0}@keyframes bkRev{to{transform:rotate(-360deg)}}
+.bk-steam{animation:bkSteam 2s ease-in-out infinite}@keyframes bkSteam{0%{opacity:0;transform:translateY(6px)}50%{opacity:.7}100%{opacity:0;transform:translateY(-8px)}}
+.bk-cuckoo{animation:bkCuckoo 3s ease-in-out infinite}@keyframes bkCuckoo{0%,20%{transform:translateX(0)}30%,70%{transform:translateX(14px)}80%,100%{transform:translateX(0)}}
+.bk-keyglow{animation:bkGlowP 1.8s ease-in-out infinite}@keyframes bkGlowP{50%{opacity:.75;transform:translateY(-2px)}}
+.bk-glint .bk-shine{animation:bkShine 2.4s ease-in-out infinite}@keyframes bkShine{0%,60%{opacity:0}70%{opacity:1}100%{opacity:0}}
+.bk-tail{animation:bkTail 2.2s ease-in-out infinite alternate}@keyframes bkTail{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
+.bk-blink{animation:bkBlink 4s infinite}@keyframes bkBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.bk-door{transition:transform .25s cubic-bezier(.2,1.2,.4,1)}
+.bk-flyletter{animation:bkFly 3.4s ease-in-out infinite}@keyframes bkFly{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(-18px,-30px) rotate(-14deg)}100%{transform:translate(0,0) rotate(0)}}
+.bk-gust{animation:bkGust 1.8s linear infinite}@keyframes bkGust{from{transform:translateX(40px);opacity:0}30%{opacity:.6}to{transform:translateX(-260px);opacity:0}}
+.bk-paper{animation:bkPaper 2.6s linear infinite}@keyframes bkPaper{from{transform:translate(0,0) rotate(0)}to{transform:translate(-330px,-30px) rotate(-540deg)}}
+.bk-walk{animation:bkBob 1s ease-in-out infinite}
+.bk-paperfloat{animation:bkBob 3.4s ease-in-out infinite}
+.bk-mirror{transition:transform .7s cubic-bezier(.4,1.4,.4,1)}.bk-mirror:not(.flip){transform:scaleX(-1)}
+.bk-mouth{animation:bkTalk 1.2s ease-in-out infinite}.bk-mouth.laugh{animation:bkLaugh .25s ease-in-out infinite}@keyframes bkTalk{50%{transform:scaleY(1.15)}}@keyframes bkLaugh{50%{transform:scale(1.12) rotate(4deg)}}
+.bk-word{font:italic 700 14px Georgia,serif;fill:#a0603a;animation:bkWord 9s linear infinite}@keyframes bkWord{from{transform:translateY(0);opacity:0}15%{opacity:.9}to{transform:translateY(-190px);opacity:0}}
+.bk-star{animation:bkStar 2.2s ease-in-out infinite}@keyframes bkStar{50%{opacity:.25}}
+.bk-win.on,.bk-glow{animation:bkLight .9s ease both}@keyframes bkLight{from{opacity:0}to{opacity:1}}
+.bk-siren rect{animation:bkSiren .5s steps(1) infinite}.bk-siren rect+rect{animation-delay:.25s}@keyframes bkSiren{50%{opacity:.2}}
+.bk-spark{animation:bkStar .7s ease-in-out infinite}
+.bk-evidence{animation:bkBob 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.bk-pic svg,.bk-rain line{animation:none}}
+.bk.ask .bk-art{flex-basis:24%;min-height:96px}.bk.ask .bk-act{max-height:64%}
+@media (max-height:700px){.bk-text{font-size:15px;line-height:1.5}.bk-art{min-height:120px}}

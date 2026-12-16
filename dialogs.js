@@ -60,7 +60,7 @@ window.DLG={
    ok:[],bad:['Esa nota desafinó. Jajaja.','Mis orejas… digo, casi.'],win:['¡Melodía perfecta! Hasta el bosque se quedó en silencio para escucharte.']},
  ice:{intro:['Hoy eres un pingüino. Sí, un pingüino. Con gorro y todo.','Sobre el hielo solo te detienes al chocar con una roca o el borde. Llega al agujero de pesca. Son tres lagos.','El hielo se agrieta por donde pasas. A la tercera pasada se rompe y el pingüino se baña. Y hay límite de movimientos. Bienvenida al ballet sobre hielo.'],
    ok:['¡Nivel superado!'],bad:['Resbalón. Jeje.'],win:['¡Dominaste el hielo! Ni un pingüino lo hace mejor.']},
- story:{intro:['Te voy a contar un cuento, pero tú decides lo que pasa.','Cada decisión cambia lo que viene. Algunas no se notan hasta el final.','Y a veces hay que ser rápida. Lee con calma.'],
+ story:{intro:['Hoy te toca un libro, y tú decides lo que pasa.','Pasa las páginas a tu ritmo con «Siguiente». Cada decisión cambia lo que viene, y algunas no se notan hasta el final.','Cuando haya que ser rápida, te aviso antes. Lee con calma.'],
    ok:[],bad:[],win:['Qué bonito final. Me dio sentimiento. Fue el polvo. Era polvo.']},
  wordle:{intro:['Adivina la palabra secreta de la isla.','Verde: letra en su lugar. Amarillo: está, pero en otro sitio. Gris: no está.','Tienes seis intentos. Piensa como un búho de museo.'],
    ok:[],bad:[],win:['¡Esa era! Pues sí, sabes muchísimo de la isla.']},
