@@ -1097,3 +1097,11 @@ body{background:linear-gradient(#cfe4ff 0%,#eaf3ff 50%,#fff0f4 100%) fixed}
 @media (prefers-reduced-motion:reduce){.bk-pic svg,.bk-rain line{animation:none}}
 .bk.ask .bk-art{flex-basis:24%;min-height:96px}.bk.ask .bk-act{max-height:64%}
 @media (max-height:700px){.bk-text{font-size:15px;line-height:1.5}.bk-art{min-height:120px}}
+.bk-3d{position:absolute;inset:0;display:block;touch-action:manipulation}
+.bk-art.is3d .bk-pic{display:none}
+.bk-art.is3d::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 40px #0006}
+.bk.bk-wide .bk-art.is3d::before{content:'';position:absolute;left:0;right:0;top:0;height:7%;background:#000;z-index:1;pointer-events:none;animation:bkBars .8s ease both}
+@keyframes bkBars{from{height:0}}
+.bk-hint{position:absolute;right:8px;top:8px;z-index:2;background:#fffc;color:#3d3869;font:800 11px Nunito,sans-serif;padding:4px 9px;border-radius:10px;pointer-events:none;transition:opacity .6s;animation:bkPop .5s .8s both}
+.bk-hint.gone{opacity:0}
+.bk-text p.bk-dl::first-letter{font-size:inherit;float:none;color:inherit;margin:0;font-weight:inherit}

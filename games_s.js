@@ -95,7 +95,7 @@ function story(F,log){return{
     {art:'clocks',t:'Te recibió con una taza de chocolate tan espeso que la cuchara se quedaba parada sola, como un soldado de guardia, y antes de dejarte sentar te puso a prueba, como hacía con todos los que entraban a su casa por primera vez en el año.\n\n—El reloj del comedor se adelanta cinco minutos cada hora —dijo, soplando el chocolate—. Lo puse en hora al mediodía en punto.'}],
     q:{id:'s2',t:'¿Qué hora marca ese reloj cuando de verdad son las tres de la tarde?',o:['Las tres y cuarto','Las tres en punto','Las tres y cinco','Las tres y media'],ok:0,f:'cucu',log:'Resolviste el reloj del comedor',
       good:()=>[{art:'clocks',t:'—Eso —dijo la tía, satisfecha, y te dejó darle cuerda al reloj de cucú, que no se había abierto en once años porque, según ella, el pajarito estaba bravo con la familia desde un bautizo.'},
-        {art:'cuckoo',t:'La puertecita se abrió con un chirrido de bisagra antigua. El pajarito salió, te miró con una seriedad de juez de pueblo y dijo con toda claridad: «nueve y nueve». Después se escondió, avergonzado de haber hablado delante de una visita.'+(F.farol?'\n\nEra exactamente lo mismo que había gritado el loro del mercado. Te lo guardaste en la memoria, que es donde se guardan las cosas que todavía no sirven.':'')}],
+        {art:'cuckoo',t:'La puertecita se abrió con un chirrido de bisagra antigua. El pajarito salió, te miró con una seriedad de juez de pueblo y dijo con toda claridad: «nueve y nueve». Después se escondió, avergonzado de haber hablado delante de una visita.'+'\n\nEra exactamente lo mismo que había gritado el loro del mercado. Te lo guardaste en la memoria, que es donde se guardan las cosas que todavía no sirven.'}],
       bad:['La tía dejó la taza en el plato con un ruido que hizo callar a los ochenta y siete relojes al mismo tiempo. —Son tres horas, mija. Tres veces cinco.','—No, no —dijo la tía—. Ese reloj miente, pero miente con orden. Cuenta cuántas horas pasaron desde el mediodía.']}},
   s2b:{ch:2,pages:[{art:'vitrina',t:'Mientras la tía iba a la cocina por más chocolate, viste brillar en la vitrina una llave dorada que nunca te había dejado tocar. Era una llave pequeña, tibia como un huevo recién puesto, y tenía grabada una boca sonriente en lugar de dientes. Se decía en la familia que abría una puerta que no estaba en ninguna parte, y que el último en usarla había sido el abuelo de los relojes, una noche en que volvió de quién sabe dónde con el pelo blanco y una sonrisa que no se le borró en cuarenta años.'}],
     c:[{t:'Guardarte la llave en el bolsillo',f:'llave',n:'s3',log:'Te guardaste la llave dorada sin pedir permiso',after:[{art:'vitrina',t:'La llave estaba fría, al contrario de lo que parecía. Por un segundo largo, todos los relojes de la casa se quedaron callados, como si te hubieran visto. Uno, el más chismoso, dio media campanada y se arrepintió.'}]},
@@ -121,7 +121,7 @@ function story(F,log){return{
       bad:['Lo leíste otra vez, más despacio, y las letras se reacomodaron con timidez. Léela de la última a la primera.','Botón, si estaba contigo, carraspeó. Si no, carraspeó la casa. En todo caso, no era eso.']}},
   s6:{ch:6,auto:()=>F.llave?null:{n:'s7',pages:[{art:'clocks',t:'La tía Odilia volvió con el chocolate, se sentó frente a sus relojes y se quedó dormida con uno en cada mano. Roncaba exactamente a las nueve y nueve, que en esa casa era la hora de las cosas importantes, y tú aprovechaste para seguir buscando la puerta que mencionaba la carta.'}]},
     pages:[{art:'aunt',t:'La tía Odilia volvió con el chocolate, miró la vitrina vacía y después te miró a ti por encima de los lentes, con esa mirada que en la familia llamaban la de los inventarios, porque con ella sabía cuántas cucharas faltaban en una casa sin necesidad de contarlas, y una vez descubrió que el cura había cambiado de colonia solo con verlo cruzar la plaza.\n\n—¿Alguien tocó mi llave?'}],
-    c:[{t:'Decirle la verdad',f:'verdad',n:'s7',lamp:1,log:'Le dijiste la verdad a la tía',after:[{art:'aunt',t:'La tía se rió con la boca llena de chocolate y te devolvió la llave con las dos manos, como se entregan las cosas sagradas.\n\n—Ya era hora de que alguien se la llevara. Úsala bien. Y si ves a tu abuelo del otro lado, dile que me debe un baile.'}]},
+    c:[{t:'Decirle la verdad',f:'verdad',n:'s7',lamp:1,log:'Le dijiste la verdad a la tía',after:[{art:'aunt',t:'La tía se rió con la boca llena de chocolate y te cerró la mano sobre la llave con las dos suyas, como se entregan las cosas sagradas.\n\n—Ya era hora de que alguien se la llevara. Úsala bien. Y si ves a tu abuelo del otro lado, dile que me debe un baile.'}]},
        {t:'Decir que fue Botón',f:'mentira',n:'s7',lamp:-1,log:'Le echaste la culpa a Botón',after:()=>[{art:'aunt',t:'La tía le hizo al gato un discurso de media hora sobre la honradez de los antepasados, con fechas, nombres y un ejemplo muy largo de un tío que devolvió una gallina en 1932.'+(F.boton?' Botón te miró como se mira a un pariente que vendió la casa, y se fue a dormir al techo. Ya no te va a seguir.':' Botón ni se inmutó, pero lo anotó en la libreta mental donde los gatos anotan las cosas para siempre.')}],fx:()=>{F.boton=0;}}]},
   s7:{ch:7,pages:[{art:'hall',o:{boticario:true},t:'Al fondo de la casa apareció un pasillo que el día anterior no estaba, porque en casa de la tía Odilia los pasillos aparecían y desaparecían según el humor de los relojes. Era tan largo que al final se veía la noche aunque fuera de día, y en la entrada estaba sentado el boticario Teodomiro Rosales, que vendía remedios para el olvido y nunca se acordaba de cobrarlos.'},
     {art:'hall',o:{boticario:true},t:'—Para pasar —dijo, ofreciéndote un caramelo de menta que llevaba en el bolsillo desde hacía varios gobiernos— tienes que decirme qué cosa… qué cosa… —se quedó callado, buscó en todos los bolsillos y por fin encontró un papelito donde lo tenía anotado—. Ah, sí: qué cosa se hace más grande mientras más le quitas.'}],
@@ -155,22 +155,25 @@ G.games.story=cx=>{
     text=h('div',{class:'bk-text'}),act=h('div',{class:'bk-act'});
   art.append(meter,cap);box.append(art,chT,text,act);cx.host.append(box);
   box.style.height=Math.max(380,AV.h+10)+'px';
+  let V3=null;
+  G.A3&&G.A3.load().then(TM=>{if(!alive)return;try{V3=G.Book3D(TM,art,F);art.classList.add('is3d');const k=artName;artName='';const cur=lastArt;if(cur)setArt(cur[0],cur[1],cur[2],cur[3]);}catch(e){console.warn('libro 3D no disponible',e);V3=null;}}).catch(()=>{});
+  let lastArt=null;
   const showL=()=>{meter.innerHTML='';for(let i=0;i<LMAX;i++)meter.append(h('span',{class:i<lamps?'on':''},'🏮'));};showL();
   const val=v=>typeof v==='function'?v():v;
   const recap=()=>log.length?'\n\nTu camino: '+log.join(' → '):'';
   function lamp(d){if(!d)return;lamps=Math.max(0,Math.min(LMAX,lamps+d));showL();meter.classList.remove('pulse');void meter.offsetWidth;meter.classList.add('pulse');
     if(d>0){G.tone(880,.12,'triangle',.06);G.tone(1175,.15,'triangle',.05,.08);}else G.tone(220,.25,'sine',.06);}
-  function setArt(name,o,cine){const key=name+JSON.stringify(o||{});box.classList.toggle('bk-wide',!!cine);
+  function setArt(name,o,cine,talk){lastArt=[name,o,cine,talk];const key=name+JSON.stringify(o||{});box.classList.toggle('bk-wide',!!cine);if(V3){try{V3.show(name,o||{},cine,talk);}catch(e){console.warn(e);}}
     if(key===artName)return;artName=key;const old=art.querySelector('.bk-svg');const wrap=h('div',{class:'bk-pic'});wrap.innerHTML=ART[name]?ART[name](F,o||{}):'';
     art.insertBefore(wrap,meter);if(old){const op=old.parentNode;op.classList.add('out');setTimeout(()=>op.remove(),600);}}
   function chapter(n){if(!n||n===chap)return;chap=n;chT.textContent=CH[n];cap.textContent=CH[n];cap.classList.remove('show');void cap.offsetWidth;cap.classList.add('show');G.tone(523,.2,'sine',.04);G.tone(784,.3,'sine',.035,.12);}
   // texto con máquina de escribir; tocar el texto lo completa
-  function write(t,extra){clearInterval(typing);text.scrollTop=0;text.innerHTML='';const parts=String(t).split('\n\n');const ps=parts.map(()=>h('p'));ps.forEach(p=>text.append(p));
+  function write(t,extra){clearInterval(typing);text.scrollTop=0;text.innerHTML='';const parts=String(t).split('\n\n');const ps=parts.map(x=>h('p',{class:/^[—«]/.test(x)?'bk-dl':''}));ps.forEach(p=>text.append(p));
     let i=0,k=0;const full=()=>{clearInterval(typing);typing=null;ps.forEach((p,j)=>p.textContent=parts[j]);if(extra)text.append(extra);};
     text.classList.remove('turn');void text.offsetWidth;text.classList.add('turn');
     typing=setInterval(()=>{if(!alive){clearInterval(typing);return;}for(let s=0;s<3;s++){if(k>=parts.length){full();return;}ps[k].textContent=parts[k].slice(0,++i);if(i>=parts[k].length){k++;i=0;}}},16);
     text.onclick=()=>{if(typing)full();};return full;}
-  function page(p,label){return new Promise(res=>{if(!alive)return;box.classList.remove('ask');setArt(p.art,p.o,p.cine);const full=write(p.t);act.innerHTML='';
+  function page(p,label){return new Promise(res=>{if(!alive)return;box.classList.remove('ask');setArt(p.art,p.o,p.cine,/—/.test(p.t));const full=write(p.t);act.innerHTML='';
     const b=h('button',{class:'btn primary bk-next'},label||'Siguiente ▸');b.onclick=()=>{if(typing){full();return;}G.tone(660,.05,'triangle',.04);res();};act.append(b);});}
   async function pages(list){list=val(list)||[];for(let i=0;i<list.length;i++){if(!alive)return;await page(list[i]);}}
   function lose(L){if(!alive)return;cx.lose(L[0],L[1]+recap());}
@@ -187,7 +190,7 @@ G.games.story=cx=>{
     if(N.c){await page(last,'Decidir ▸');return choose(id,N);}
     await page(last);return run(N.n);}
   function riddle(id,N){const q=N.q;act.innerHTML='';box.classList.add('ask');const box2=h('div',{class:'bk-q'},h('small',{},'Acertijo'),h('b',{},q.t));act.append(box2);let miss=0;
-    if(N.mirror){const mb=h('button',{class:'bk-mirrorbtn'},'🪞 Ponerla frente al espejo');mb.onclick=()=>{setArt('letter',{flip:!art.querySelector('.bk-mirror.flip')});G.tone(990,.1,'sine',.05);};act.append(mb);}
+    if(N.mirror){let mf=false;const mb=h('button',{class:'bk-mirrorbtn'},'🪞 Ponerla frente al espejo');mb.onclick=()=>{mf=!mf;mb.textContent=mf?'🪞 Volver a la carta':'🪞 Ponerla frente al espejo';setArt('letter',{flip:mf});G.tone(990,.1,'sine',.05);};act.append(mb);}
     q.o.map((t,k)=>({t,k})).sort(()=>Math.random()-.5).forEach((o,i)=>{const b=h('button',{class:'st-ch',style:`animation-delay:${i*90}ms`},o.t);
       b.onclick=async()=>{if(b.disabled||!alive)return;
         if(o.k===q.ok){G.sfx.ok();if(q.f)F[q.f]=1;if(q.log)log.push(q.log);lamp(q.lamp||0);G.watch('riddle_ok',{id:q.id});act.innerHTML='';await pages(q.good);return run(N.n||nextOf(id));}
@@ -201,14 +204,14 @@ G.games.story=cx=>{
     ready.onclick=()=>{act.innerHTML='';let n=0,done=false;const btn=h('button',{class:'st-tap bk-tap'},h('b',{},T.label),h('span',{},`0 / ${T.n}`));const bar=h('div',{class:'bk-timer'},h('i',{style:`animation-duration:${T.secs}s`}));act.append(bar,btn);
       const door=()=>art.querySelector('.bk-door');
       btn.addEventListener('pointerdown',e=>{e.preventDefault();if(done)return;n++;btn.lastChild.textContent=`${n} / ${T.n}`;btn.style.setProperty('--p',n/T.n);G.tone(300+n*30,.04,'square',.05);G.sfx.vib(8);
-        const d=door();if(d)d.style.transform=`perspective(400px) rotateY(${-62*(1-n/T.n)}deg)`;
+        const d=door();if(d)d.style.transform=`perspective(400px) rotateY(${-62*(1-n/T.n)}deg)`;if(V3)V3.door(n/T.n);
         if(n>=T.n){done=true;clearTimeout(timer);F[T.f]=1;log.push(T.log);G.sfx.ok();act.innerHTML='';pages(T.win).then(()=>run(N.n));}});
       timer=setTimeout(()=>{if(done||!alive)return;done=true;log.push(T.failLog);G.sfx.bad();lamp(-1);act.innerHTML='';pages(T.fail).then(()=>run(N.n));},T.secs*1000);};}
   const SEQ=['s1','s2','s2b','s3','s4','s4b','s5','s6','s7','s8','s9'];const nextOf=id=>SEQ[SEQ.indexOf(id)+1];
   const STORY=story(F,log);
   // al resolver la carta, el texto del espejo se ve al derecho
   if(window.__T)window.__T.st={F,get lamps(){return lamps},STORY,run:id=>run(id)};
-  cx.on(()=>{alive=false;clearInterval(typing);clearTimeout(timer);});
+  cx.on(()=>{alive=false;clearInterval(typing);clearTimeout(timer);V3&&V3.dispose();});
   run('s1');
 };
 })();
