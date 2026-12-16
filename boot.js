@@ -9,7 +9,7 @@ const DAYS=[
  {d:14,game:'darkmaze',title:'Gato a oscuras',rule:'Encuentra la llave y libera al gato negro. Cuidado: hay sombras que te persiguen y púas que suben y bajan. Hay más de un camino y solo 3 vidas.',opts:{cols:11,rows:14,ghosts:3,spikes:6,lives:3},prize:'Peluche de gato negro'},
  {d:4,game:'dnd',title:'Dados del aventurero',rule:'Una aventura de rol con tus dados: tira el d20 para pegar y vence a tres monstruos. Los monstruos vienen con más vida y pegan más duro: elige bien cuándo usar hechizos, pociones y defensa.',opts:{hard:true},prize:'Juego de 7 dados púrpura'},
  {d:15,game:'rushhour',title:'Don Quesito atascado',rule:'Desliza los bloques para sacar a Don Quesito, el queso pegajoso, por la salida antes de que se derrita.',opts:{melt:[150,230]},prize:'Squishy de queso pegajoso'},
- {d:16,game:'adv6',title:'El taller de los cartuchos mágicos',rule:'Una aventura en 3D: explora el taller, encuentra los 12 cartuchos de juego mágicos, atrapa al gato Botones y llena el estuche antes de que se acabe el tiempo.',opts:{time:420},prize:'Estuche de 24 ranuras para juegos'},
+ {d:16,game:'adv6',title:'El taller de los cartuchos mágicos',rule:'Una aventura en 3D: explora el taller, encuentra los 12 cartuchos de juego mágicos, atrapa al gato Botones y llena el estuche antes de que se acabe el tiempo.',opts:{time:420},prize:'Estuche para 24 juegos de Nintendo Switch'},
  {d:7,game:'match3',title:'Chocolatería derretida',rule:'Junta 3 chocolates iguales para que cuajen; 4 en fila enfrían la línea entera. Llega a 1300 puntos en 22 movimientos, antes de que suene la campana del festival.',opts:{goal:1300,moves:22},prize:'Squishy de chocolate'},
  {d:8,game:'sokoban',title:'Queso para la rata',rule:'Empuja los quesos hasta los círculos. Solo puedes empujar, nunca jalar.',opts:{},prize:'Pin de la rata'},
  {d:9,game:'adv9',title:'La gorra y el Viento del Norte',rule:'Una aventura en la plaza del pueblo: junta cuatro hilos, ayuda al pequeño Topín y atrapa la gorra bordada que se robó el Viento del Norte.',opts:{time:420},prize:'Gorra bordada de Perro Canela'},
@@ -43,9 +43,11 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 /* ---------- Estado ---------- */
 let state={done:{},claimed:{},fails:{},mocked:{},easy:{},seen:{},punished:{},offered:{},bribe:{},cheese:{}};
 try{const s=JSON.parse(localStorage.getItem('adv26')||'{}');if(s&&typeof s==='object')state=Object.assign(state,s);}catch(e){}
-function migrate(state){mig6(state);try{if((state.v||1)===6){const A=['catcats','adv2','runner','ice','dnd','shield','adv14','sokoban','adv11','match3','simon','monkeys','rhythm','darkmaze','rushhour','adv6','dial','words','adv19','adv9','clue','story','vispera','epic'],B=window.DAYMAP.order;
+const ORDERS={6:['catcats','adv2','runner','ice','dnd','shield','adv14','sokoban','adv11','match3','simon','monkeys','rhythm','darkmaze','rushhour','adv6','dial','words','adv19','adv9','clue','story','vispera','epic'],
+  7:['catcats','adv2','runner','ice','dnd','shield','adv14','sokoban','adv11','match3','simon','monkeys','rhythm','darkmaze','rushhour','adv6','story','adv9','adv19','clue','words','dial','vispera','epic']};
+function migrate(state){mig6(state);try{const vv=state.v||1;if(ORDERS[vv]){const A=ORDERS[vv],B=window.DAYMAP.order;
     ['seen','fails','mocked','easy','punished','offered','bribe','cheese','pf','pranked','done','claimed','lock'].forEach(k=>{const o=state[k];if(!o)return;const n={};Object.keys(o).forEach(d=>{const g=A[+d-1];const nd=g?B.indexOf(g)+1:+d;n[nd>0?nd:d]=o[d];});state[k]=n;});
-    state.v=7;localStorage.setItem('adv26',JSON.stringify(state));}}catch(e){}}
+    state.v=8;localStorage.setItem('adv26',JSON.stringify(state));}}catch(e){}}
 function mig6(state){try{const prev={1:['catcats','runner','darkmaze','dnd','rushhour','adv6','match3','sokoban','adv9','monkeys','adv11','rhythm','breakout','adv14','words','clue','dial','shield','adv19','simon','ice','story','wordle','epic'],
     2:['breakout','runner','adv14','dnd','shield','ice','match3','sokoban','adv9','monkeys','adv11','rhythm','catcats','darkmaze','rushhour','adv6','dial','words','adv19','simon','clue','story','wordle','epic']};
   const v=state.v||1;if(v>=6)return;const to=['catcats','adv2','runner','ice','dnd','shield','adv14','sokoban','adv11','match3','simon','monkeys','rhythm','darkmaze','rushhour','adv6','dial','words','adv19','adv9','clue','story','vispera','epic'],K=['seen','fails','mocked','easy','punished','offered','bribe','cheese','pf','pranked'];
