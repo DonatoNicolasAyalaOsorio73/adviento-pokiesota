@@ -25,8 +25,8 @@ const DAYS=[
  {d:19,game:'adv19',title:'El prado de los sueños',rule:'Arrea las seis ovejas soñadoras hasta el corral. Tienes 3 corazones: cada pesadilla que te toque te quita uno, y si los pierdes todos, empiezas de nuevo.',opts:{time:360,lives:3},prize:'Antifaz de Perro Canela'},
  {d:20,game:'simon',title:'Melodía de ocarina',rule:'Aprende la Canción del Deshielo: repite la frase de la ocarina nota por nota. Cada ronda agrega una más. Llega a 11 notas para despertar al bosque.',opts:{len:11},prize:'Collar de ocarina'},
  {d:6,game:'ice',title:'Pingüino resbaloso',rule:'Guía al pingüino sobre el hielo hasta la barra de mantequilla congelada. Solo se detiene al chocar. Movimientos contados y hielo que se rompe si pasas dos veces. Tres lagos.',opts:{rows:9,cols:7},prize:'Squishy barra de mantequilla'},
- {d:22,game:'story',title:'Las lámparas de San Lucerito',rule:'Un cuento largo de acertijos y decisiones. Cada acertijo fallado apaga una lámpara; si se apagan todas, el pueblo se queda a oscuras. Recuerda lo que te dicen: todo vuelve a aparecer.',opts:{},prize:'Sorpresa del día 22'},
- {d:23,game:'vispera',title:'La víspera de las luces',rule:'Aventura 3D: la noche del 23 las luces del árbol maduran y caen. Guárdalas en el estuche de la víspera hasta la medianoche y persigue a los duendes de escarcha que intentan robarlas.',opts:{},prize:'Estuche de Nintendo Switch 2 de Animal Crossing',secret:'Pista: viene de la isla de los vecinos animalitos y cuida algo que llevas a todas partes.'},
+ {d:22,game:'story',title:'Las lámparas de San Lucerito',rule:'Un cuento largo de acertijos y decisiones. Cada acertijo fallado apaga una lámpara; si se apagan todas, el pueblo se queda a oscuras. Recuerda lo que te dicen: todo vuelve a aparecer.',opts:{},prize:'Regalo incautado por la Policía Rata',seized:'Era un squishy tóxico: soltaba brillantina radiactiva y olía a limón de laboratorio. La Policía Rata lo confiscó en la puerta, por la seguridad de la Pokiesota. Te quedas con la luz del árbol y con la historia, que no son tóxicas.'},
+ {d:23,game:'vispera',title:'La víspera de las luces',rule:'Aventura 3D: la noche del 23 las luces del árbol maduran y caen. Guárdalas en el estuche de la víspera hasta la medianoche y persigue a los duendes de escarcha que intentan robarlas.',opts:{},prize:'Libro de historia de Hyrule (grande, físico, en inglés)',secret:'Pista: pesa más que cualquier otro regalo, está escrito en otro idioma y cuenta, desde el principio, la historia de un reino que ya conoces de memoria.'},
  {d:24,game:'epic',title:'La noche en que se apagó la Navidad',rule:'La gran aventura final en 3D: cinco capítulos, ocho caminos distintos, decisiones que cambian el final y un duelo contra Don Escarcha. Tu progreso se guarda en cada capítulo.',opts:{},prize:'Juego de Animal Crossing',secret:'Pista: la isla te espera… pero esta vez la construyes tú.'}
 ];
 const ORDER=window.DAYMAP.order;
@@ -43,9 +43,12 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 /* ---------- Estado ---------- */
 let state={done:{},claimed:{},fails:{},mocked:{},easy:{},seen:{},punished:{},offered:{},bribe:{},cheese:{}};
 try{const s=JSON.parse(localStorage.getItem('adv26')||'{}');if(s&&typeof s==='object')state=Object.assign(state,s);}catch(e){}
-function migrate(state){try{const prev={1:['catcats','runner','darkmaze','dnd','rushhour','adv6','match3','sokoban','adv9','monkeys','adv11','rhythm','breakout','adv14','words','clue','dial','shield','adv19','simon','ice','story','wordle','epic'],
+function migrate(state){mig6(state);try{if((state.v||1)===6){const A=['catcats','adv2','runner','ice','dnd','shield','adv14','sokoban','adv11','match3','simon','monkeys','rhythm','darkmaze','rushhour','adv6','dial','words','adv19','adv9','clue','story','vispera','epic'],B=window.DAYMAP.order;
+    ['seen','fails','mocked','easy','punished','offered','bribe','cheese','pf','pranked','done','claimed','lock'].forEach(k=>{const o=state[k];if(!o)return;const n={};Object.keys(o).forEach(d=>{const g=A[+d-1];const nd=g?B.indexOf(g)+1:+d;n[nd>0?nd:d]=o[d];});state[k]=n;});
+    state.v=7;localStorage.setItem('adv26',JSON.stringify(state));}}catch(e){}}
+function mig6(state){try{const prev={1:['catcats','runner','darkmaze','dnd','rushhour','adv6','match3','sokoban','adv9','monkeys','adv11','rhythm','breakout','adv14','words','clue','dial','shield','adv19','simon','ice','story','wordle','epic'],
     2:['breakout','runner','adv14','dnd','shield','ice','match3','sokoban','adv9','monkeys','adv11','rhythm','catcats','darkmaze','rushhour','adv6','dial','words','adv19','simon','clue','story','wordle','epic']};
-  const v=state.v||1;if(v>=6)return;const to=window.DAYMAP.order,K=['seen','fails','mocked','easy','punished','offered','bribe','cheese','pf','pranked'];
+  const v=state.v||1;if(v>=6)return;const to=['catcats','adv2','runner','ice','dnd','shield','adv14','sokoban','adv11','match3','simon','monkeys','rhythm','darkmaze','rushhour','adv6','dial','words','adv19','adv9','clue','story','vispera','epic'],K=['seen','fails','mocked','easy','punished','offered','bribe','cheese','pf','pranked'];
   const swapD=(x,y)=>{K.concat(['done','claimed','lock']).forEach(k=>{const o=state[k];if(!o)return;const a=o[x],b=o[y];delete o[x];delete o[y];if(b!==undefined)o[x]=b;if(a!==undefined)o[y]=a;});};
   if(v===5){swapD(4,7);state.v=6;localStorage.setItem('adv26',JSON.stringify(state));return;}
   if(v===3||v===4){if(v===3){const d=to.indexOf('adv2')+1;K.forEach(k=>{if(state[k])delete state[k][d];});}swapD(11,20);swapD(4,7);state.v=6;localStorage.setItem('adv26',JSON.stringify(state));return;}
@@ -231,7 +234,9 @@ function win(){
 
 /* ---------- Premio ---------- */
 function showPrize(def){
-  cleanup();$('#prDay').textContent='Día '+def.d+' de 24';if(def.secret){$('#prItem').textContent='Regalo sorpresa';$('#prSecret').hidden=false;$('#prSecret').textContent=def.secret+' Para descubrirlo, búscame y pídemelo en persona.';}else{$('#prItem').textContent=def.prize;$('#prSecret').hidden=true;}
+  cleanup();$('#prDay').textContent='Día '+def.d+' de 24';const cl=$('.claimline'),bt=$('#claim');if(cl)cl.hidden=!!def.seized;if(bt)bt.hidden=!!def.seized;
+  if(def.seized){$('#prItem').textContent='🚨 '+def.prize;$('#prSecret').hidden=false;$('#prSecret').textContent=def.seized;}
+  else if(def.secret){$('#prItem').textContent='Regalo sorpresa';$('#prSecret').hidden=false;$('#prSecret').textContent=def.secret+' Para descubrirlo, búscame y pídemelo en persona.';}else{$('#prItem').textContent=def.prize;$('#prSecret').hidden=true;}
   $('#prMeme').textContent=state.cheese[def.d]?'Recuerda: le debes un queso a DonaRta. Se cobra en persona.':state.easy[def.d]?'Ganado en Modo fácil (no le diremos a nadie)':state.mocked[def.d]?'Ganado en Modo difícil. Respeto.':'';
   const btn=$('#claim');const set=()=>{const c=!!state.claimed[def.d];btn.textContent=c?'Reclamado (toca para deshacer)':'Ya lo reclamé';btn.className='btn '+(c?'ghost':'primary');};
   set();btn.onclick=()=>{if(state.claimed[def.d])delete state.claimed[def.d];else{state.claimed[def.d]=Date.now();G.sfx.ok();}save();set();};
