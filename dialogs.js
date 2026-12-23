@@ -366,6 +366,11 @@ E.ev=Object.assign(E.ev||{},{
   v_grab:['¡Un duende agarró una luz! Persíguelo antes de que llegue al borde de la plaza.','Ese duende tiene una luz. Va más lento cuando carga algo: alcánzalo.'],
   v_tag:[d=>d.n===1?'¡Lo tocaste y se deshizo en copos! Los duendes no soportan el calor de una mano.':null,d=>d.n>=5?`${d.n} duendes deshechos. Ya te tienen miedo.`:null],
   v_tag_save:['¡Soltó la luz! Recógela antes de que venga otro.'],
+  v_bell:[d=>d.n>=3?`¡${d.n} duendes derretidos de un solo campanazo! La Alcaldesa va a querer ponerte en una estampilla.`:null,'¡Campanazo! Se derritieron como helado junto a una chimenea.','Dong. De ese duende solo quedó un charquito con cara de ofendido.'],
+  v_bell_miss:['Campanazo al aire. Muy bonito, pero no había nadie. Espera a tenerlos cerca.'],
+  v_lamp:['Farol plantado. Ningún duende entra a esa luz sin quemarse los pies.','El farol guardián despertó. Esa zona ya es tuya.'],
+  v_full:['Maletín lleno. Ve al estuche antes de que parezcas un árbol de Navidad con patas.'],
+  v_tired:['Sin aliento. Hasta las heroínas respiran; suelta Correr un momento y se recarga.'],
   v_stolen:[d=>`Se llevaron una luz. Van ${d.n}. Cada una que se va es una ventana menos encendida mañana.`],
   v_hour:[d=>d.h===1?'Son las diez. Las luces caen más seguido y los duendes se animan.':d.h===2?'Las once. Se levantó viento y los duendes vienen más rápido.':'Última hora. Llegan en parejas. Aguanta hasta la medianoche.']}};
 window.QUEST[23]=[['Alcaldesa Pingüina','Esta noche maduran las luces del árbol, Pokiesota. El estuche de la víspera te espera en la plaza.']];

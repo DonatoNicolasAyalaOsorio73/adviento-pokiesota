@@ -1105,3 +1105,14 @@ body{background:linear-gradient(#cfe4ff 0%,#eaf3ff 50%,#fff0f4 100%) fixed}
 .bk-hint{position:absolute;right:8px;top:8px;z-index:2;background:#fffc;color:#3d3869;font:800 11px Nunito,sans-serif;padding:4px 9px;border-radius:10px;pointer-events:none;transition:opacity .6s;animation:bkPop .5s .8s both}
 .bk-hint.gone{opacity:0}
 .bk-text p.bk-dl::first-letter{font-size:inherit;float:none;color:inherit;margin:0;font-weight:inherit}
+/* día 23: herramientas */
+.v23-tools{position:absolute;right:10px;bottom:110px;display:flex;flex-direction:column;gap:8px;z-index:3}
+.v23-btn{position:relative;width:62px;height:62px;border:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font:900 10px Nunito,sans-serif;touch-action:none;
+  background:radial-gradient(circle at 35% 30%,#ffe08a,#ff9a45);box-shadow:0 5px 0 rgba(0,0,0,.18),0 8px 16px -6px #5a2a5088;overflow:hidden}
+.v23-btn b{font-size:22px;line-height:1}.v23-btn small{font-size:9.5px;margin-top:1px;text-shadow:0 1px 0 #0004}
+.v23-btn i{position:absolute;left:0;right:0;bottom:0;height:calc(var(--p,1)*100%);background:#ffffff38;pointer-events:none;transition:height .2s}
+.v23-btn.bell{background:radial-gradient(circle at 35% 30%,#fff1a8,#e0a020)}.v23-btn.lamp{background:radial-gradient(circle at 35% 30%,#ffd0a8,#ff6b3a)}
+.v23-btn.run{background:radial-gradient(circle at 35% 30%,#b8ffd8,#2ec27e)}.v23-btn.run.on{transform:scale(.92);filter:brightness(1.15)}.v23-btn.run.tired{filter:grayscale(.7)}
+.v23-btn.bell:not(.ready),.v23-btn.lamp:not(.ready){filter:grayscale(.6) brightness(.85)}.v23-btn.ready{animation:v23Ready 1.6s ease-in-out infinite}
+@keyframes v23Ready{50%{box-shadow:0 5px 0 rgba(0,0,0,.18),0 0 0 6px #ffe08a66}}
+.v23-btn[hidden]{display:none}
